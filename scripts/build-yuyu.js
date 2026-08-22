@@ -32,8 +32,9 @@ html=html.replace(/<section id="start" class="card center">[\s\S]*?<\/section>/,
  </section>`);
 html=html.replace('<button class="primary" id="retryBtn">別の10問に挑戦</button>',`<div style="display:grid;gap:10px;max-width:360px;margin:20px auto 0">
    <button class="primary" id="retryBtn">同じモードでもう一度</button>
-   <button class="choice" id="menuBtn" style="text-align:center">モード選択へ戻る</button>
+   <button class="primary" id="menuBtn">モード選択へ戻る</button>
   </div>`);
+html=html.replace('<button class="choice" id="menuBtn" style="text-align:center">モード選択へ戻る</button>','<button class="primary" id="menuBtn">モード選択へ戻る</button>');
 html=html.replace('let quiz=[],index=0,score=0,locked=false;','let quiz=[],index=0,score=0,locked=false,currentMode="normal";');
 html=html.replace('function startQuiz(){\n quiz=shuffle(QUESTION_POOL).slice(0,QUIZ_LENGTH);',`function startQuiz(mode=currentMode){
  currentMode=mode;
