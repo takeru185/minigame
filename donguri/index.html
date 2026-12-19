@@ -1,4 +1,4 @@
-<!doctype html><html lang=ja><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#395942"><title>どんぐりの家 Ver.33</title>
+<!doctype html><html lang=ja><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#395942"><title>どんぐりの家 Ver.34</title>
 <style>
 *{box-sizing:border-box;user-select:none;-webkit-tap-highlight-color:transparent}html,body{height:100%;background-color:#543724}body{margin:0;background:#543724;color:#623719;font: bold clamp(16px,2.6vmin,27px) 'Hiragino Maru Gothic ProN',sans-serif}main{position:absolute;inset:0;overflow:hidden;background:#fff0cd}canvas{width:100%;height:100%;touch-action:none}aside,footer{position:absolute;left:2%;right:2%;display:flex;align-items:center;gap:1vw;justify-content:center}aside{top:2%;justify-content:space-between}footer{bottom:2%}button,input,select,b{font:inherit;color:inherit;background:linear-gradient(#fffdf0,#ffe3aa);border:3px solid #fff6d6;box-shadow:0 4px #be8348,0 6px 9px #53260842;border-radius:2.7vmin;padding:1.2vmin 2vmin;min-height:44px;cursor:pointer;touch-action:manipulation}button:active{transform:translateY(3px)}button.on{background:#e2efa6;border-color:#8db250}button:disabled{opacity:.55}footer button{font-size:3vmin;flex:1;max-width:28vw}section{position:absolute;inset:0;background:#4b261782;display:grid;place-items:center;backdrop-filter:blur(5px)}section:empty,#toast:empty{display:none}article{width:min(94vw,121vh);max-height:94%;overflow:auto;text-align:center;background:#fff1d5;border:6px solid #b57b46;border-radius:4vmin;padding:2vmin;box-shadow:0 8px 24px #44230c77}header{display:flex;align-items:center;justify-content:space-between;font-size:3.3vmin;margin-bottom:2vmin}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2vmin;margin:2vmin auto}i{display:block;font:normal 7vmin sans-serif;margin:1vmin}small{display:block;font-size:75%}h1{font-size:5vmin;white-space:pre-line}#toast{position:absolute;top:15%;left:50%;transform:translateX(-50%);padding:1vmin 3vmin;background:#673917ed;color:white;border-radius:30px;text-align:center;pointer-events:none}input{user-select:text;width:55%}p{margin:2vmin auto}#warn{position:absolute;top:0;background:white;color:#963}
 @media(orientation:portrait){.grid{grid-template-columns:repeat(2,1fr)}footer button{padding:1vmin;font-size:3.4vw}aside button{padding:1vw}article{max-height:86vh}}
@@ -404,7 +404,10 @@ input{-webkit-user-select:text;user-select:text;font-size:max(16px,2.5vmin)}
 #panel .answers .dial33{width:min(21vmin,175px);vertical-align:middle}
 #panel .amount33{display:inline-block;font-size:.73em;border-radius:1em;background:#fffbec;color:#694121;padding:.15em .62em;white-space:nowrap}
 @media(orientation:portrait){#panel .graphic33.cols4{grid-template-columns:repeat(2,minmax(0,1fr))}#panel .lesson .answers.graphic33 button{min-height:14vmin}}
-</style><script>
+</style><style>#panel .cards32 svg.plush34,.cards32 svg.plush34{background-image:url(match34.png);background-size:400% 200%;background-repeat:no-repeat;background-origin:padding-box;background-color:#fff8e9;border-radius:19%;box-sizing:border-box;padding:0;aspect-ratio:1;overflow:hidden}
+#panel .lesson h1:has(.ask33){text-wrap:balance}
+#panel .lesson h1{line-break:strict;overflow-wrap:anywhere}
+#panel .answers button{line-break:strict}</style><script>
 const $=s=>document.getElementById(s),ctx=$('c').getContext('2d'),pi=Math.PI,
 themes=['🌳 森のコテージ','🍓 いちごミルク','🌙 星あかり'],colors=[['#9eb572','#597540','#fff2cc'],['#ffa4ac','#be5267','#fff0de'],['#8689ce','#474881','#ffdf82']],
 items=['いす','ソファ','ベッド','ランプ','かべがみ','ラグ','ほんだな'],icons=['🪑','🛋️','🛏️','💡','🪟','🧶','📚'],prices=[120,340,600,110,180,210,270],
@@ -2862,10 +2865,13 @@ return {entry,menu,start,answer,next,review,show,restore,endPrompt,abandon}
 })()
 
 
+const pets34=Array.from('🐥🐻🐸🐷🐰🐱🐼🐶')
+const petNames34=['ひよこ','くま','かえる','ぶた','うさぎ','ねこ','ぱんだ','いぬ']
 function panel32(s){
 const shape=(d,c)=>'<path d="'+d+'" fill="'+c+'"/>', dot=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>',box=(x,y,w,h,c,r=5)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>'
 const C='#673e2d',R='#ef5548',Y='#ffcc47',G='#76b553',B='#4baad8',W='#fffdf2',P='#f4a2aa',D='#423640',A='#d58a45'
 function art(u){
+if(pets34.includes(u)||u==='🐣')return 'plush34'
 let i='🐶🐱🐰🐻🐘🐸🐼🦁🦍🐨🐷🐥🐣'.match(/./gu).indexOf(u),z='',c=[W,'#ffbd65',W,'#b67445','#a5c9dc',G,W,Y,'#766870','#b5bbc1',P,Y,Y][i]
 if(i>=0){
 if(i===7)z+=dot(50,51,43,A)
@@ -2952,7 +2958,11 @@ let a=Array.from(s.replace(/[️ ]/g,'')),items=[];for(let ch of a){let im=art(c
 if(!n)return s
 let end=s.replace(/[️]/g,'').trimStart()
 for(let i=0;i<n;i++)end=end.slice(a[i].length).trimStart()
-return '<span class="cards32" style="--count:'+n+'">'+items.filter(Boolean).map((d,i)=>'<svg class="'+(a[i]==='❓'?'blank33':'tile33')+'" aria-hidden="true" viewBox="0 0 100 100" stroke="#573c34" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>').join('')+'</span>'+end
+return '<span class="cards32" style="--count:'+n+'">'+items.filter(Boolean).map((d,i)=>d==='plush34'?face34(a[i]):'<svg class="'+(a[i]==='❓'?'blank33':'tile33')+'" aria-hidden="true" viewBox="0 0 100 100" stroke="#573c34" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>').join('')+'</span>'+end
+}
+function face34(ch){
+ let i=ch==='🐣'?0:pets34.indexOf(ch)
+ return '<svg class="tile33 plush34" role="img" aria-label="'+petNames34[i]+'" viewBox="0 0 100 100" style="background-position:'+((i%4)*100/3)+'% '+(i>=4?100:0)+'%"></svg>'
 }
 const names32=['うさぎ','くま','こむぎ'],size32=o=>o?.who32===2?.73:1,slot32=o=>animals.length===1?0:animals.indexOf(o)?1:-1
 let castDraft32,actor32=null
@@ -2997,7 +3007,7 @@ function bathCast32(c,pair){
 function study(){if(edit)animals.forEach(seat);edit=false;sel=null;hud();modal('まなぶ',p.lessons.map((v,i)=>v?B(faces[i]+' '+subs[i]+'　'+(v.n+1)+'もんめから','resumeLesson('+i+')','on')+' ':'').join('')+grid(subs.map((s,i)=>B('<i>'+faces[i]+'</i>'+s+'<small>Lv.'+p.levels[i]+'　'+topics[i][p.levels[i]-1]+'</small>','level('+i+')')).join(''))+(tour?'':Adult.entry()))}
 const topics=[
 ['1〜5を かぞえる','10までの たし算・ひき算','くり上がり・おつり','九九・わり算・買い物','割合・値引き・平均'],
-['えと ことば','カタカナ','かん字の よみ','反対の言葉','慣用句の意味'],
+['えと なぞなぞ','カタカナ','かん字の よみ','反対の言葉','慣用句の意味'],
 ['どうぶつ・たべもの','いろ・みのまわり','曜日・季節・月','場所・動作','短い文を読む'],
 ['おなじ かたち・ならび','かたちの なまえ','角の数・ならび方','長方形の周りと面積','三角形・台形・体積'],
 ['えを 2こ','えを 3こ','えを 4こ','えを 5こ','えを 6こ'],
@@ -3030,10 +3040,12 @@ const extra33=[
 '駅:station 海岸:beach 博物館:museum 動物園:zoo 庭:garden 店:shop 空港:airport 農場:farm 寝室:bedroom 歩く:walk 跳ぶ:jump 眠る:sleep 飲む:drink 踊る:dance 遊ぶ:play 食べる:eat 聞く:listen 開ける:open',
 'The_cat_is_sleeping.:ねこが眠っています I_am_thirsty.:のどがかわいた Please_sit_down.:座ってください I_like_music.:音楽が好きです She_can_run_fast.:彼女は速く走れます He_is_my_brother.:彼は私の兄弟です It_is_raining.:雨が降っています I_have_two_pencils.:鉛筆を2本持っています The_ball_is_red.:ボールは赤いです I_go_to_bed_at_nine.:9時に寝ます Wash_your_hands.:手を洗って Where_is_the_station?:駅はどこですか？ Can_you_help_me?:手伝ってくれますか？ I_am_reading_a_book.:本を読んでいます Let’s_eat_lunch.:昼ごはんを食べよう My_bag_is_blue.:私のかばんは青いです There_are_three_birds.:鳥が3羽います I_play_soccer_on_Sunday.:日曜日にサッカーをします']]
 const vocab33=words.map((row,i)=>row.map((line,j)=>(line+' '+extra33[i][j]).split(' ').map(v=>v.replaceAll('_',' ').split(':'))))
+const additions34=[[["くびが ながくて もようが あるよ","きりん"],["くろと しろの しまの ある うま","しまうま"],["きいろと くろの しまの おおきな ねこなかま","とら"],["こぶが あって さばくを あるくよ","らくだ"],["あかちゃんを おなかの ふくろで そだてて ぴょん","かんがるー"],["ちいさくて ちゅーちゅー なくよ","ねずみ"],["ふわふわの しっぽで きのみを かじるよ","りす"],["せなかに はりが いっぱいの どうぶつ","はりねずみ"],["もこもこの けで めえめえ なくよ","ひつじ"],["もーもー なくよ","うし"],["ぱかぱか はしって ひひーん","うま"],["こけこっこーと なくよ","にわとり"],["かあかあ なく くろい とり","からす"],["えだに とまって ほーほー なくよ","ふくろう"],["くろと しろの からだで よちよち あるく とり","ぺんぎん"],["かたい こうらを せおって のっしのっし","かめ"],["あしが なくて にょろにょろ したを ちろちろ","へび"],["おおきな くちと するどい はの みずべの はちゅうるい","わに"],["はさみが ふたつ よこに あるくよ","かに"],["うでが はちほん すみを はくよ","たこ"],["あたまが さんかくで うでが じゅっぽん","いか"],["うみで しおを ふく おおきな どうぶつ","くじら"],["すいぞくかんで たかく じゃんぷする うみの どうぶつ","いるか"],["うみの ほしの ような いきもの","ひとで"],["うみで ゆらゆら とうめいな かさみたい","くらげ"],["からを せおって つのを だすよ","かたつむり"],["いとで あみを つくるよ","くも"],["みつを あつめて はちみつを つくるよ","みつばち"],["ひらひら はなから はなへ とぶよ","ちょうちょ"],["あかい せなかに くろい てんてんの むし","てんとうむし"],["なつに みーんみーんと なくよ","せみ"],["あきに りんりん なく むし","すずむし"],["ながい うしろあしで くさむらを ぴょん","ばった"],["つよい つので すもうを する むし","かぶとむし"],["よるに おしりが ひかる むし","ほたる"],["きいろい つぶが ぎっしりの やさい","とうもろこし"],["かわを むくと なみだが でる やさい","たまねぎ"],["みどりで ほそながい やさい かっぱの こうぶつ","きゅうり"],["しろくて ながい ねっこの やさい","だいこん"],["むらさきで へたの ある やさい","なす"],["みどりの かわに なかは おれんじの やさい","かぼちゃ"],["まるくて はっぱが なんまいも かさなる やさい","きゃべつ"],["ちいさな き みたいな みどりの やさい","ぶろっこりー"],["ぽてとちっぷすの もとに なる いも","じゃがいも"],["むらさきの かわの あまい やきいも","さつまいも"],["だいだいいろの かわを むいて ふさに わけるよ","みかん"],["きいろくて すっぱい くだもの","れもん"],["くろい しまの かわに あかい みの くだもの","すいか"],["つぶが ふさに なった くだもの","ぶどう"],["ふたつ ならんだ あかい ちいさな くだもの","さくらんぼ"],["ごはんを にぎって のりを まくよ","おにぎり"],["まんなかに あなが あいた まるい おかし","どーなつ"],["つめたくて とける あまい こおりの おかし","あいす"],["ぷるぷるで からめるが のった おやつ","ぷりん"],["ふらいぱんで やいて しろっぷを かける まるい おやつ","ほっとけーき"],["あめの ひに ひろげて さすよ","かさ"],["げんかんで はいて そとを あるくよ","くつ"],["ねるとき あたまを のせるよ","まくら"],["はを みがくときに つかうよ","はぶらし"],["てを ふく ぬの","たおる"],["じかんを しらせる どうぐ","とけい"],["かみを ちょきちょき きるよ","はさみ"],["えんぴつの じを けすよ","けしごむ"],["じを かく しんが ある ぼう","えんぴつ"],["あたまに かぶって ひざしを よけるよ","ぼうし"],["ひるの そらで ぴかぴか あついよ","たいよう"],["あめあがりの そらに かかる いろの はし","にじ"],["ふゆに そらから ふる しろい もの","ゆき"],["みずが こおって かたく なったよ","こおり"],["つちに ねを はり えだに どんぐりが なるよ","き"]],[["あいす","アイス"],["あにめ","アニメ"],["あるばむ","アルバム"],["あんてな","アンテナ"],["いやほん","イヤホン"],["いんく","インク"],["うくれれ","ウクレレ"],["えぷろん","エプロン"],["えれべーたー","エレベーター"],["おれんじ","オレンジ"],["かーてん","カーテン"],["かめら","カメラ"],["かれー","カレー"],["かれんだー","カレンダー"],["かんがるー","カンガルー"],["ぎたー","ギター"],["きりん","キリン"],["くっきー","クッキー"],["くれよん","クレヨン"],["けちゃっぷ","ケチャップ"],["こっぷ","コップ"],["こーと","コート"],["さっかー","サッカー"],["さらだ","サラダ"],["さんどいっち","サンドイッチ"],["しーる","シール"],["しゃつ","シャツ"],["じゅーす","ジュース"],["すいーとぽてと","スイートポテト"],["すかーと","スカート"],["すぷーん","スプーン"],["すりっぱ","スリッパ"],["せーたー","セーター"],["そふぁ","ソファ"],["たおる","タオル"],["たくしー","タクシー"],["ちーず","チーズ"],["ちょこれーと","チョコレート"],["てーぶる","テーブル"],["てれび","テレビ"],["どあ","ドア"],["どーなつ","ドーナツ"],["とらっく","トラック"],["どらむ","ドラム"],["ないふ","ナイフ"],["のーと","ノート"],["はんかち","ハンカチ"],["ぱとかー","パトカー"],["はんばーぐ","ハンバーグ"],["ぴざ","ピザ"],["ふぉーく","フォーク"],["ぷーる","プール"],["ぷりん","プリン"],["ぺんぎん","ペンギン"],["ぼーる","ボール"],["ぽすと","ポスト"],["まふらー","マフラー"],["ますく","マスク"],["めろん","メロン"],["よーぐると","ヨーグルト"],["らいと","ライト"],["らけっと","ラケット"],["らじお","ラジオ"],["らんどせる","ランドセル"],["りぼん","リボン"],["りゅっく","リュック"],["ろけっと","ロケット"],["ろぼっと","ロボット"],["わに","ワニ"],["わんぴーす","ワンピース"]],[["田んぼ","たんぼ"],["竹","たけ"],["草","くさ"],["花","はな"],["林","はやし"],["池","いけ"],["岩","いわ"],["虫","むし"],["貝","かい"],["犬","いぬ"],["子犬","こいぬ"],["子牛","こうし"],["小鳥","ことり"],["白鳥","はくちょう"],["水草","みずくさ"],["足音","あしおと"],["右手","みぎて"],["左足","ひだりあし"],["目玉","めだま"],["耳","みみ"],["春","はる"],["夏","なつ"],["秋","あき"],["冬","ふゆ"],["天気","てんき"],["天の川","あまのがわ"],["雨雲","あまぐも"],["月夜","つきよ"],["日光","にっこう"],["朝顔","あさがお"],["日曜日","にちようび"],["月曜日","げつようび"],["火曜日","かようび"],["水曜日","すいようび"],["木曜日","もくようび"],["金曜日","きんようび"],["土曜日","どようび"],["毎日","まいにち"],["今週","こんしゅう"],["先月","せんげつ"],["家族","かぞく"],["兄弟","きょうだい"],["姉妹","しまい"],["父","ちち"],["母","はは"],["祖父","そふ"],["祖母","そぼ"],["赤ちゃん","あかちゃん"],["名前","なまえ"],["誕生日","たんじょうび"],["国語","こくご"],["算数","さんすう"],["理科","りか"],["社会","しゃかい"],["体育","たいいく"],["給食","きゅうしょく"],["遠足","えんそく"],["休み時間","やすみじかん"],["運動会","うんどうかい"],["宿題","しゅくだい"],["駅","えき"],["飛行機","ひこうき"],["道路","どうろ"],["橋","はし"],["船","ふね"],["地図","ちず"],["病院","びょういん"],["郵便局","ゆうびんきょく"],["交番","こうばん"],["水族館","すいぞくかん"]],[["速い","遅い"],["古い","新しい"],["多い","少ない"],["明確","あいまい"],["正しい","間違っている"],["固い","やわらかい"],["美しい","みにくい"],["うれしい","悲しい"],["にぎやか","静か"],["簡単","難しい"],["内側","外側"],["上","下"],["南","北"],["東","西"],["縦","横"],["表","裏"],["始まり","終わり"],["最初","最後"],["手前","奥"],["行き","帰り"],["昼間","夜間"],["過大","過小"],["夏","冬"],["陸","海"],["天","地"],["光","闇"],["喜び","悲しみ"],["長所","短所"],["利点","欠点"],["本物","偽物"],["起きる","寝る"],["立つ","座る"],["乗る","降りる"],["貸す","借りる"],["拾う","捨てる"],["足し算","引き算"],["点ける","消す"],["教える","習う"],["進む","戻る"],["つなぐ","切りはなす"],["のばす","ちぢめる"],["広げる","たたむ"],["しめる","ゆるめる"],["かくす","見せる"],["太る","やせる"],["現れる","消える"],["ほめる","しかる"],["肯定","否定"],["拡大","縮小"],["前進","後退"],["集合","解散"],["開始","終了"],["増加","減少"],["許可","禁止"],["得意","苦手"],["公開","非公開"],["無料","有料"],["必要","不要"],["平和","戦争"],["具体的","抽象的"],["直接","間接"],["一致","不一致"],["偶然","必然"],["垂直","水平"],["上昇","下降"],["攻撃","防御"],["積極的","消極的"],["需要","供給"],["輸入","輸出"],["楽観","悲観"]],[["足が棒になる","歩き疲れる"],["足が出る","予算をこえる"],["足を引っ張る","人の成功をじゃまする"],["足を洗う","よくない仕事をやめる"],["足元を見る","弱みにつけこむ"],["頭が上がらない","相手に強く出られない"],["頭が切れる","考えが鋭い"],["頭を冷やす","気持ちを落ち着ける"],["頭に入れる","覚えておく"],["頭を抱える","ひどく悩む"],["顔を出す","少しだけ立ち寄る"],["顔から火が出る","とても恥ずかしい"],["顔が利く","人に頼みが通じやすい"],["顔を立てる","相手の名誉を守る"],["肩を持つ","味方をする"],["肩を貸す","歩けない人を体で支える"],["肩を並べる","同じくらいの実力になる"],["肩の荷が下りる","重い責任から解放される"],["気が重い","やりたくなくて心が晴れない"],["気が早い","先のことを急ぎすぎる"],["気が長い","のんびり待てる"],["気が短い","すぐいらいらする"],["気が合わない","考え方が違ってなじまない"],["気に入る","好きになる"],["気を配る","周りに注意を向ける"],["気を落とす","元気をなくす"],["気を取り直す","落ちこんだ心を立て直す"],["気を許す","警戒を解く"],["気をもむ","あれこれ心配する"],["気が利く","細かな点までよく気づく"],["口が軽い","秘密をすぐに話す"],["口がうまい","人を喜ばせる話が上手"],["口が重い","なかなか話さない"],["口をつぐむ","黙る"],["口をすべらせる","うっかり話してしまう"],["口をとがらせる","不満そうな顔をする"],["口を割る","隠していたことを話す"],["口に合う","味が好みに合う"],["歯を食いしばる","苦しくてもこらえる"],["舌を巻く","とても感心する"],["耳を傾ける","熱心に聞く"],["耳が痛い","弱点を言われてつらい"],["耳にたこができる","同じことを何度も聞かされる"],["耳が早い","情報をすぐに知る"],["耳を貸さない","人の意見を聞かない"],["鼻にかける","自慢する"],["鼻で笑う","ばかにして笑う"],["鼻を明かす","相手の予想を裏切り出し抜く"],["目がない","大好物でたまらない"],["目をつぶる","わざと見逃す"],["目を光らせる","厳しく見張る"],["目を引く","人の注意を集める"],["目と鼻の先","とても近い場所"],["目を細める","うれしそうに見る"],["目が肥える","よい物を見分けられる"],["目からうろこが落ちる","急に理解できる"],["首をかしげる","不思議に思う"],["首をつっこむ","物事に関わる"],["首を横に振る","断る"],["胸がいっぱいになる","強い感動で満たされる"],["手が足りない","働く人が不足する"],["手を抜く","必要な努力を省く"],["手を打つ","対策をとる"],["手に汗をにぎる","緊張して見守る"],["腕によりをかける","得意な力を精いっぱい使う"],["腕を振るう","十分に実力を発揮する"],["腹を割る","本音を話す"],["水を差す","盛り上がりをじゃまする"],["さじを投げる","もう無理だとあきらめる"],["花を持たせる","相手に手柄をゆずる"]],[["きりん","giraffe"],["しまうま","zebra"],["とら","tiger"],["らくだ","camel"],["かんがるー","kangaroo"],["ねずみ","mouse"],["りす","squirrel"],["はりねずみ","hedgehog"],["ひつじ","sheep"],["うし","cow"],["うま","horse"],["にわとり","chicken"],["からす","crow"],["ふくろう","owl"],["ぺんぎん","penguin"],["かめ","turtle"],["へび","snake"],["わに","crocodile"],["かに","crab"],["たこ","octopus"],["いか","squid"],["くじら","whale"],["いるか","dolphin"],["くらげ","jellyfish"],["かたつむり","snail"],["ちょうちょ","butterfly"],["みつばち","bee"],["あり","ant"],["とり","bird"],["やぎ","goat"],["きつね","fox"],["おおかみ","wolf"],["しか","deer"],["さい","rhinoceros"],["かば","hippo"],["あざらし","seal"],["こうもり","bat"],["さる","monkey"],["あひるのこ","duckling"],["こいぬ","puppy"],["みかん","mandarin"],["すもも","plum"],["まんごー","mango"],["ぱいなっぷる","pineapple"],["きうい","kiwi"],["めろん","melon"],["きゅうり","cucumber"],["じゃがいも","potato"],["たまねぎ","onion"],["かぼちゃ","pumpkin"],["まめ","beans"],["きゃべつ","cabbage"],["とうもろこし","corn"],["きのこ","mushroom"],["ぶろっこりー","broccoli"],["さつまいも","sweet potato"],["ごはん","rice"],["ちーず","cheese"],["ばたー","butter"],["はちみつ","honey"],["しお","salt"],["さとう","sugar"],["みず","water"],["おちゃ","tea"],["じゅーす","juice"],["すーぷ","soup"],["あいすくりーむ","ice cream"],["くっきー","cookie"],["ぴざ","pizza"],["さんどいっち","sandwich"]],[["つくえ","desk"],["てーぶる","table"],["まど","window"],["とびら","door"],["ゆか","floor"],["かべ","wall"],["やね","roof"],["かがみ","mirror"],["まくら","pillow"],["もうふ","blanket"],["たおる","towel"],["せっけん","soap"],["はぶらし","toothbrush"],["くし","comb"],["でんわ","phone"],["てれび","TV"],["らじお","radio"],["れいぞうこ","fridge"],["せんぷうき","fan"],["でんとう","lamp"],["おさら","plate"],["おわん","bowl"],["こっぷ","cup"],["すぷーん","spoon"],["ふぉーく","fork"],["おはし","chopsticks"],["なべ","pot"],["びん","bottle"],["はこ","box"],["かご","basket"],["かばん","bag"],["くつ","shoes"],["くつした","socks"],["しゃつ","shirt"],["すかーと","skirt"],["てぶくろ","gloves"],["こーと","coat"],["せーたー","sweater"],["めがね","glasses"],["りぼん","ribbon"],["けしごむ","eraser"],["ものさし","ruler"],["ぺん","pen"],["のーと","notebook"],["はさみ","scissors"],["えのぐ","paint"],["のり（ぶんぼうぐ）","glue"],["かみ（ぶんぼうぐ）","paper"],["ちず","map"],["しゃしん","photo"],["ぼーる","ball"],["にんぎょう","doll"],["つみき","blocks"],["こま","spinning top"],["たこ（そらに あげる）","kite"],["たいこ","drum"],["ぎたー","guitar"],["じてんしゃ","bicycle"],["でんしゃ","train"],["ふね","boat"],["ひこうき","airplane"],["き","tree"],["はっぱ","leaf"],["いし","stone"],["そら","sky"],["やま","mountain"],["かわ","river"],["うみ","sea"],["ほしぞら","starry sky"],["にじ","rainbow"]],[["今週","this week"],["来週","next week"],["先週","last week"],["今月","this month"],["来月","next month"],["先月","last month"],["今年","this year"],["来年","next year"],["去年","last year"],["毎日","every day"],["今朝","this morning"],["今夜","tonight"],["昨夜","last night"],["昨日の朝","yesterday morning"],["明日の夜","tomorrow night"],["毎週","every week"],["毎年","every year"],["週末","weekend"],["正午","noon"],["真夜中","midnight"],["1日（長さ）","one day"],["2週間","two weeks"],["3か月","three months"],["4年（長さ）","four years"],["5分","five minutes"],["6時間","six hours"],["7秒","seven seconds"],["8日間","eight days"],["9週間","nine weeks"],["10か月","ten months"],["月曜日の朝","Monday morning"],["火曜日の午後","Tuesday afternoon"],["水曜日の夜","Wednesday night"],["木曜日の朝","Thursday morning"],["金曜日の夕方","Friday evening"],["土曜日の夜","Saturday night"],["日曜日の午後","Sunday afternoon"],["毎週月曜日","every Monday"],["今度の金曜日","this coming Friday"],["先週の日曜日","last Sunday"],["晴れた","sunny"],["雨降りの","rainy"],["くもった","cloudy"],["雪の降る","snowy"],["風の強い","windy"],["霧の深い","foggy"],["暑い","hot"],["寒い","cold"],["暖かい","warm"],["涼しい","cool"],["天気","weather"],["気温","temperature"],["雪だるま","snowman"],["雪の結晶","snowflake"],["氷","ice"],["雨","rain"],["台風","typhoon"],["嵐","storm"],["雷の音","thunder"],["稲妻","lightning"],["花見","cherry blossom viewing"],["桜の花","cherry blossoms"],["夏休み","summer vacation"],["花火","fireworks"],["紅葉した葉","autumn leaves"],["冬休み","winter break"],["お正月","New Year"],["誕生日","birthday"],["季節","season"],["カレンダー","calendar"]],[["映画館","movie theater"],["本屋","bookstore"],["パン屋","bakery"],["郵便局","post office"],["消防署","fire station"],["警察署","police station"],["銀行","bank"],["交差点","intersection"],["歩道","sidewalk"],["橋","bridge"],["港","harbor"],["村","village"],["町","town"],["都市","city"],["森","forest"],["湖","lake"],["島","island"],["丘","hill"],["畑","field"],["池","pond"],["遊び場","playground"],["水族館","aquarium"],["遊園地","amusement park"],["競技場","stadium"],["体育館","gym"],["職員室","teachers’ room"],["保健室","school nurse’s office"],["居間","living room"],["浴室","bathroom"],["玄関","entrance"],["探す","look for"],["見つける","find"],["見せる","show"],["教える","teach"],["学ぶ","learn"],["練習する","practice"],["考える","think"],["知っている","know"],["忘れる","forget"],["覚えている","remember"],["立つ","stand"],["座る","sit"],["起きる","wake up"],["閉める","close"],["洗う","wash"],["掃除する","clean"],["運ぶ","carry"],["選ぶ","choose"],["買う","buy"],["売る","sell"],["押す","push"],["引く","pull"],["投げる","throw"],["受け止める","catch"],["ける","kick"],["乗る","ride"],["飛ぶ","fly"],["登る","climb"],["止まる","stop"],["曲がる","turn"],["助ける","help"],["待つ","wait"],["笑う","laugh"],["泣く","cry"],["話す","speak"],["たずねる","ask"],["答える","answer"],["数える","count"],["絵をかく","draw"],["作る","make"]],[["I like bananas.","バナナが好きです"],["I don’t like carrots.","にんじんが苦手です"],["I want some water.","水がほしいです"],["I eat bread for breakfast.","朝ごはんにパンを食べます"],["I drink milk every day.","毎日牛乳を飲みます"],["My father is cooking.","父が料理をしています"],["My mother likes flowers.","母は花が好きです"],["My little sister is singing.","妹が歌っています"],["My grandpa can swim.","祖父は泳げます"],["My grandma made a cake.","祖母がケーキを作りました"],["The dog is under the table.","犬はテーブルの下です"],["The cat is on the chair.","ねこは椅子の上です"],["The ball is in the box.","ボールは箱の中です"],["The school is near the park.","学校は公園の近くです"],["The bike is by the door.","自転車はドアのそばです"],["Please open your book.","本を開いてください"],["Please be quiet.","静かにしてください"],["Please come here.","ここに来てください"],["Please wait here.","ここで待ってください"],["Please stand up.","立ってください"],["Do you like dogs?","犬は好きですか？"],["Do you have a pen?","ペンを持っていますか？"],["Can you play the piano?","ピアノを弾けますか？"],["Can I sit here?","ここに座ってもいいですか？"],["Are you ready?","準備はできましたか？"],["How old are you?","何歳ですか？"],["What is your name?","名前は何ですか？"],["What color is it?","何色ですか？"],["How many cats are there?","ねこは何匹いますか？"],["When is your birthday?","誕生日はいつですか？"],["Today is Monday.","今日は月曜日です"],["Tomorrow is Sunday.","明日は日曜日です"],["Yesterday was Friday.","昨日は金曜日でした"],["We eat lunch at twelve.","私たちは12時に昼食を食べます"],["I get up at seven.","7時に起きます"],["It is cold today.","今日は寒いです"],["It is hot in summer.","夏は暑いです"],["It is snowing now.","今は雪が降っています"],["Look at the rainbow.","虹を見て"],["The sky is blue.","空は青いです"],["I have a little rabbit.","小さなうさぎを飼っています"],["We have three dogs.","私たちは犬を3匹飼っています"],["She has a yellow hat.","彼女は黄色い帽子を持っています"],["He has a green bag.","彼は緑のかばんを持っています"],["This is my new bike.","これは私の新しい自転車です"],["Let’s go to the park.","公園へ行こう"],["Let’s make a snowman.","雪だるまを作ろう"],["Let’s read a book.","本を読もう"],["Let’s play baseball.","野球をしよう"],["Let’s go home.","家に帰ろう"],["I am happy.","うれしいです"],["I am sleepy.","眠いです"],["I am tired.","疲れています"],["I am fine.","元気です"],["I am not hungry.","おなかはすいていません"],["We are good friends.","私たちは仲良しです"],["They are playing tennis.","あの人たちはテニスをしています"],["We are watching TV.","私たちはテレビを見ています"],["He is writing a letter.","彼は手紙を書いています"],["She is walking to school.","彼女は学校へ歩いて行きます"],["I went to the zoo.","動物園へ行きました"],["I saw a big elephant.","大きなぞうを見ました"],["We ate pizza yesterday.","私たちは昨日ピザを食べました"],["I lost my key.","かぎをなくしました"],["I found a shell.","貝がらを見つけました"],["Thank you for the gift.","プレゼントをありがとう"],["Have a nice day!","よい一日を！"],["See you tomorrow.","また明日"],["Good night.","おやすみなさい"],["Happy birthday!","お誕生日おめでとう！"]]]
+for(let j=0;j<10;j++)vocab33[Math.floor(j/5)][j%5].push(...additions34[j])
 const forms33=Array.from('●▲■★♥◆⬟⬡▰◖'),labels33='まる さんかく ましかく ほし ハート ひしがた ごかくけい ろっかくけい ちょうほうけい はんえん'.split(' ')
 const pictures33=Array.from('🍎🐥🥕🍓🌰🐰🐶🐱🐻🐸🍌🍅🐼🚌🐷🍋🍑🍉🎈🍐')
 const memory33=Array.from('🐥🐻🐸🐷🐰🐱🐼🐶')
-const amounts33=[[100,90,99,192,400],[30,30,30,30,30],[30,30,30,30,30],[100,30,100,128,680],[112,1008,6720,33600,120960],[24,24,132,7200,23856]]
+const amounts33=[[100,90,99,192,400],[100,100,100,100,100],[100,100,100,100,100],[100,30,100,128,680],[112,1008,6720,33600,120960],[24,24,132,7200,23856]]
 function rng33(seed){
  let t=seed>>>0
  return n=>{t=(t+0x6D2B79F5)>>>0;let z=Math.imul(t^t>>>15,1|t);z^=z+Math.imul(z^z>>>7,61|z);return Math.floor(((z^z>>>14)>>>0)/4294967296*n)}
@@ -3041,6 +3053,16 @@ function rng33(seed){
 function mix33(a,rnd){
  for(let j=a.length-1;j>0;j--){let k=rnd(j+1),t=a[j];a[j]=a[k];a[k]=t}
  return a
+}
+function migrate34(profile){
+ if(!profile||profile.learn34)return
+ let h=profile.history33||{}
+ for(let k=5;k<15;k++){
+  let b=h[k];if(!b)continue
+  let recent=Array.from(order33(b,30).slice(Math.max(0,b.at-25),b.at))
+  h[k]={seed:rnd(1e9),at:0,tail:recent}
+ }
+ profile.learn34=true
 }
 let lastOrder33
 function order33(b,n){
@@ -3054,6 +3076,7 @@ function order33(b,n){
  lastOrder33={bag:b,ids};return ids
 }
 function deal33(i,l){
+ migrate34(p)
  let n=amounts33[i][l-1],k=i*5+l-1,h=p.history33??={},b=h[k],out=[]
  while(out.length<5){
   if(!b||b.at>=n){
@@ -3099,8 +3122,24 @@ function card33(i,l,id,seed){
  if(i===1||i===2){
   let rows=vocab33[i-1][l-1],[q,v]=rows[id]
   let title=(i===1?['なまえは どれ？','カタカナで どれ？','なんと よむ？','反対の言葉は？','どんな意味？']:['えいごで どれ？','えいごで どれ？','英語で どれ？','英語で どれ？','どんな意味？'])[l-1]
+  let riddle=i===1&&l===1&&id>=30
+  if(riddle)title='なあに？'
+  if(i===1&&l===2&&id>=30)title='カタカナで どう かく？'
   let group=i===2&&l===2?(id<7||id>=12&&id<15?rows.slice(0,7).concat(rows.slice(12,15)):rows.slice(7,12).concat(rows.slice(15))):rows
-  return card(q+'\n'+title,v,group.map(x=>x[1]),'「'+v[0]+'」から はじまるよ',{voice:i===2&&l===5?q:v,lang:i===2?'en-US':'ja-JP'})
+  if(i===1&&l===2&&id>=30){
+   let n=Array.from(v),similar={'シ':'ツ','ツ':'シ','ン':'ソ','ソ':'ン','リ':'ル','ル':'レ','レ':'ラ','ラ':'フ','カ':'ガ','キ':'ギ','コ':'ゴ','テ':'デ','サ':'ザ','ト':'ド','ハ':'バ','ホ':'ボ','ロ':'コ','ク':'ケ','ケ':'ク','タ':'ナ','ナ':'タ','エ':'ユ','オ':'ア','ア':'マ','ス':'ヌ','マ':'ム','ム':'マ','ウ':'ワ','ワ':'ウ','フ':'ワ','イ':'ノ','ノ':'メ','メ':'ヌ','ヘ':'ヒ'}
+   let miss=n.flatMap((c,j)=>similar[c]?[n.map((x,k)=>j===k?similar[c]:x).join('')]:[])
+   let near=rows.map(x=>x[1]).filter(x=>x!==v&&x.length===v.length&&!miss.includes(x));if(near.length<2)near=rows.map(x=>x[1]).filter(x=>x!==v&&!miss.includes(x))
+   return card(q+'\n'+title,v,[...mix33(miss,random).slice(0,1),...mix33(near,random).slice(0,2-Math.min(1,miss.length))],'ひらがなと おなじ おとを さがそう',{voice:v,lang:'ja-JP'})
+  }
+  if(i===2&&l===1&&id>=30)group=rows.slice(id<70?30:70,id<70?70:100)
+  if(i===2&&l===3&&id>=30)group=rows.slice(30+10*Math.floor((id-30)/10),40+10*Math.floor((id-30)/10))
+  if(i===2&&l===4)group=rows.filter((_,k)=>(k<6||k>=30&&k<60)===(id<6||id>=30&&id<60))
+  if(i===1&&l===5){
+   let conflict=[[6,45],[20,55],[3,70],[7,47],[8,42],[94,95],[15,75],[21,22],[62,63],[32,97],[60,64],[26,93],[4,69],[38,13]]
+   group=rows.filter((_,k)=>!conflict.some(pair=>pair.includes(id)&&pair.includes(k)&&k!==id))
+  }
+  return card(q+'\n'+title,v,group.map(x=>x[1]),'「'+v[0]+'」から はじまるよ',{voice:riddle?q+'。なあに？':i===2&&l===5?q:v,lang:i===2?'en-US':'ja-JP'})
  }
  if(i===3){
   let x=id%10,y=floor(id/10),f=forms33
@@ -3166,6 +3205,7 @@ function prompt33(card){
  return t
 }
 function read33(v,z,arr,num,check){
+ z.learn34=v.learn34===true
  z.history33={}
  for(let k=0;k<30;k++){
   let b=v.history33?.[k];if(!b)continue
