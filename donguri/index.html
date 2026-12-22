@@ -1,4 +1,4 @@
-<!doctype html><html lang=ja><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#395942"><title>どんぐりの家 Ver.57</title><style>#g44{width:min(97%,142vh,1100px);max-height:96%;overflow:auto;border-radius:3vmin;background:#fff8e4;color:#5d361d;box-shadow:0 0 0 3px #f8d89c,0 8px 22px #29110066;font:750 clamp(13px,2.65vmin,24px)/1.3 'Hiragino Maru Gothic ProN','Yu Gothic',system-ui;text-align:center}
+<!doctype html><html lang=ja><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#395942"><title>どんぐりの家 Ver.57.1</title><style>#g44{width:min(97%,142vh,1100px);max-height:96%;overflow:auto;border-radius:3vmin;background:#fff8e4;color:#5d361d;box-shadow:0 0 0 3px #f8d89c,0 8px 22px #29110066;font:750 clamp(13px,2.65vmin,24px)/1.3 'Hiragino Maru Gothic ProN','Yu Gothic',system-ui;text-align:center}
 #g44 .head44,#g44 .line44,#g44 .split44,#g44 .info44,#g44 .display44,#g44 .opening44{display:flex;align-items:center;justify-content:center;gap:1.5vmin}
 #g44 .line44{flex-wrap:wrap}
 #g44 .head44{background:#f6e3bd;justify-content:space-between;padding:1.4vmin 2vmin;border-bottom:2px solid #d5aa75}
@@ -695,13 +695,30 @@ input{-webkit-user-select:text;user-select:text;font-size:max(16px,2.5vmin)}
 .cake36{position:relative;width:min(48vmin,40%);aspect-ratio:1;margin:auto}
 .taste57,.gazette57{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6em;margin:.7em auto}
 .taste57{max-width:28em}.taste57 span{display:inline-block;width:1.3em;height:1.3em;border-radius:50%;border:2px solid #99562366;vertical-align:middle;margin-right:.3em}
-.gazette57 section{background:#fffdf3;border:2px solid #eace99;border-radius:1em;padding:.7em;text-align:left;line-height:1.45}
-.newsZoom57{position:relative}.newsZoom57:after{position:absolute;content:"＋";right:.45em;bottom:.45em;background:#fff9dfed;border-radius:50%;width:1.6em;line-height:1.6em;color:#54351c}.wide57 .newsZoom57:after{content:"−"}
-.gazette57 section.wide57{grid-column:1/-1}
-#panel #ex56 .gazette57 button{display:block;width:100%;margin:.4em 0;box-shadow:none;border:0;padding:0;overflow:hidden;background:none;cursor:zoom-in}
-#panel .gazette57 .pic56{margin:0;width:100%}
+#panel #ex56 .gazette57{gap:clamp(6px,1.7vmin,12px);margin:.5em auto .65em}
+#panel #ex56 .gazetteCard57{min-width:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(6px,1.6vmin,12px);align-items:start;padding:clamp(5px,1.5vmin,12px);background:#fffdf3;border:1px solid #eace99;border-radius:.8em;text-align:left;color:#63422b;font-size:clamp(12px,2.9vmin,17px);line-height:1.32}
+#panel #ex56 .gazetteCopy57{min-width:0;overflow-wrap:anywhere}
+#panel #ex56 .gazetteCopy57 strong{display:block;margin:0}
+#panel #ex56 .gazetteCopy57 p{margin:.26em 0 0;font-size:.92em;line-height:1.34}
+#panel #ex56 .gazetteQuote57{white-space:normal;color:#795335}
+#panel #ex56 .gazetteQuote57.up56{color:#8b2d37}
+#panel #ex56 .gazetteQuote57.down56{color:#245b45}
+#panel #ex56 .gazette57 button.newsZoom57{position:relative;display:block;width:clamp(56px,17vmin,116px);min-height:0;min-width:0;margin:0;box-shadow:none;border:0;border-radius:.5em;padding:0;overflow:hidden;background:none;cursor:zoom-in}
+#panel #ex56 .gazette57 button.newsZoom57:after{position:absolute;content:"＋";right:3px;bottom:3px;background:#fff9dfed;border-radius:50%;width:17px;line-height:17px;color:#54351c;font:700 12px/17px system-ui,sans-serif}
+#panel #ex56 .gazette57 .pic56,#panel #ex56 .gazetteZoomArt57 .pic56{display:block;margin:0;width:100%;border-radius:.45em;aspect-ratio:1.5}
 #panel .issue57{background-size:200% 500%}
-@media(max-width:600px){.gazette57{grid-template-columns:1fr}.gazette57 .wide57 button{aspect-ratio:1;overflow:auto!important}#panel .gazette57 .wide57 .pic56{width:150%}}
+#panel #ex56 .gazetteZoom57{box-sizing:border-box;width:fit-content;max-width:94vw;max-height:94dvh;padding:clamp(7px,2.4vmin,16px);border:2px solid #dea96b;border-radius:1em;background:#fff8e7;color:#63422b;overflow:auto}
+#panel #ex56 .gazetteZoom57::backdrop{background:#302015bb}
+#panel #ex56 .gazetteZoomHead57{display:flex;align-items:center;justify-content:space-between;gap:1em;text-align:left;margin:0 0 .4em;font-size:clamp(14px,3.6vmin,20px)}
+#panel #ex56 .gazetteZoom57 .gazetteZoomClose57{min-height:36px;white-space:nowrap;margin:0}
+#panel #ex56 .gazetteZoomArt57{width:min(80vw,calc((94dvh - 72px)*1.5),630px);margin:auto}
+@media(orientation:landscape){
+ #panel>article:has(.gazette57){width:min(94vw,880px);padding:clamp(6px,1.5vmin,16px)}
+ #panel>article:has(.gazette57)>header{margin-bottom:.22em}
+ #panel>article:has(.gazette57) #ex56 .nav56{margin:.22em auto}
+ #panel>article:has(.gazette57) #ex56 .sum56{margin:.2em auto}
+}
+@media(orientation:portrait) and (max-width:600px){#panel #ex56 .gazette57{grid-template-columns:1fr}}
 #panel .co570{background-image:url(v57/76090bd6681dbac7f914.webp)}
 #panel .co571{background-image:url(v57/7068d409a5ff56699a51.webp)}
 #panel .co572{background-image:url(v57/a3ca0c13c8f4eb4e0227.webp)}
@@ -6580,9 +6597,19 @@ function news(k=0){
  menu('森の新聞','<div class="sum56">'+controls+'</div>'+'<div class="gazette57">'+stories.map((v,i)=>{
  let j=ev[i],variant=(((s.parity57>>(5*i+j))&1)+i+s.h.slice(0,-1-k).filter(row=>row[1][i]===j).length)%2,msg=j<5?v[j].split('|')[variant]:['お金が なくなり とうさん。かぶは ０円に。','みんなで こうじょうを なおしているよ。','新しい 会社で さいしゅっぱつ！ 前の かぶは もどらないよ。','森の なかまが あつまったよ。100円で スタート！'][j-5]
  let photo=j<5?'<span class="pic56 issue57 co57'+i+'" style="background-position:'+variant*100+'% '+j*25+'%"></span>':pic(i)
- return '<section><strong>'+names[i]+'</strong><button class="newsZoom57" type="button" aria-expanded="false" aria-label="絵を おおきく みる" onclick="Exchange56.zoom(this);this.scrollIntoView({block:&quot;nearest&quot;})">'+photo+'</button><strong class="'+(j<2?'up56':j===3||j===4?'down56':'')+'">'+labels[j]+'　'+fmt(q[i])+'円</strong><div>'+msg+'</div></section>'
- }).join('')+'</div>')
+ return '<div class="gazetteCard57" role="article"><button class="newsZoom57" type="button" aria-haspopup="dialog" aria-label="'+names[i]+'の 絵を おおきく みる" onclick="Exchange56.newsPhoto(this,'+i+')">'+photo+'</button><div class="gazetteCopy57"><strong>'+names[i]+'</strong><strong class="gazetteQuote57 '+(j<2?'up56':j===3||j===4?'down56':'')+'">'+labels[j]+'　'+fmt(q[i])+'円</strong><p>'+msg+'</p></div></div>'
+ }).join('')+'</div><dialog class="gazetteZoom57" id="gazetteZoom57" aria-labelledby="gazetteZoomTitle57"><div class="gazetteZoomHead57"><strong id="gazetteZoomTitle57"></strong><button class="gazetteZoomClose57" type="button" onclick="this.closest(&quot;dialog&quot;).close()" autofocus>とじる ×</button></div><div class="gazetteZoomArt57" id="gazetteZoomArt57"></div></dialog>')
 }
+function newsPhoto(button,i){
+ let dialog=$('gazetteZoom57'),art=$('gazetteZoomArt57'),title=$('gazetteZoomTitle57')
+ if(!dialog||!art||!title||dialog.open||!button.firstElementChild)return
+ title.textContent=names[i]
+ let image=button.firstElementChild.cloneNode(true)
+ image.setAttribute('role','img');image.setAttribute('aria-label',names[i]+'の え')
+ art.replaceChildren(image)
+ dialog.showModal()
+}
+
 function learn(){menu('ふくろうさんの かぶのお話','<div class="lesson56"><strong>かぶって なあに？</strong><p>会社の 一部を もつ しるしだよ。かった ときより 高く うれば コインが ふえて、安く うれば へるよ。</p><strong>いつ かわるの？</strong><p>０・６・12・18時に、よこばい、上下５％、上下20％の どれかに なるよ。１円に まるめるよ。ゲームを とじても 時間は すすむよ。</p><strong>とうさん すると？</strong><p>まいにち ０時、会社ごとに 100ぶんの１の かくりつで とうさんするよ。その会社の かぶは なくなるよ。24時間後に 100円で さいしゅっぱつ。</p><strong>なかよしファンド</strong><p>'+desc[4]+' とうさんを ０％とするのは このゲームだけの ルールだよ。</p></div>')}
 function refresh(){
  if(!p||tour||!p.exchange56||p.exchange56.t>=slot())return
@@ -6590,7 +6617,7 @@ function refresh(){
  if(show){ticket=null;atShop()?open():port();note('かぶかが かわったよ！')}
 }
 setInterval(refresh,15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()})
-return {zoom(el){let wide=el.parentNode.classList.toggle("wide57");el.setAttribute("aria-expanded",wide);el.setAttribute("aria-label",wide?"絵を もどす":"絵を おおきく みる")},sync,open,list,detail,trade,settle,port,news,learn,gift,claim,visit,restore}
+return {zoom(el){let wide=el.parentNode.classList.toggle("wide57");el.setAttribute("aria-expanded",wide);el.setAttribute("aria-label",wide?"絵を もどす":"絵を おおきく みる")},sync,open,list,detail,trade,settle,port,news,newsPhoto,learn,gift,claim,visit,restore}
 })()
 
 
