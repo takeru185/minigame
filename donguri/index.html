@@ -4,7 +4,7 @@
 #trip38 .dock38{flex-wrap:wrap}
 #trip38 .dock38 button[onclick^="Trip38.chooseFrame64"]{min-height:42px}
 </style>
-<title>どんぐりの家 Ver.65</title><style>#panel>article:has(#tryRoom63){width:min(94vw,870px);padding:clamp(7px,1.6vmin,16px)}
+<title>どんぐりの家 Ver.68</title><style>#panel>article:has(#tryRoom63){width:min(94vw,870px);padding:clamp(7px,1.6vmin,16px)}
 #tryRoom63{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(140px,1fr);align-items:center;gap:.65em}
 #tryRoom63 canvas{width:auto;max-width:100%;height:auto;margin:auto;max-height:calc(90dvh - 79px);object-fit:contain;cursor:crosshair;display:block;background:#f0d6ad;border-radius:.6em;touch-action:manipulation}
 .tryCtrl63{font-size:clamp(12px,3.4vmin,17px);text-align:center;display:grid;gap:.38em}
@@ -397,6 +397,28 @@ body{min-height:100vh;background:radial-gradient(ellipse,#966036,#442817)}main{m
 @media(orientation:portrait){#trip38 .land38{width:100%}#trip38 .head38{top:1%}#trip38 span,#trip38 button{font-size:3.2vw;padding:1vw 2vw}}
 #trip38 #tip39{background:#fff6deed;border-radius:60px;padding:.35em 1em;color:#59361a;font-size:clamp(12px,2.35vmin,24px)}
 #trip38 #tip39:empty{display:none}
+#trip38.photoPreview67.album68 .land38{width:min(96vw,max(265px,calc(150dvh - 275px)),1020px);gap:clamp(4px,1.1vmin,10px)}
+#trip38.photoPreview67.album68 .head38,#trip38.photoPreview67.album68 .dock38{flex-direction:column;gap:4px;color:#fff5e0}
+#trip38.photoPreview67.album68 .head38>*{pointer-events:auto}
+#trip38.photoPreview67.album68 .albumNav68,#trip38.photoPreview67.album68 .albumActions68{display:flex;align-items:center;justify-content:center;gap:clamp(4px,2vmin,12px);width:100%}
+#trip38.photoPreview67.album68 .albumNav68{justify-content:space-between}
+#trip38.photoPreview67.album68 .albumNav68 strong{font-size:clamp(13px,3.4vmin,21px);text-align:center}
+#trip38.photoPreview67.album68 .albumNav68 button{min-height:38px;font-size:clamp(12px,3vmin,16px);padding:.35em .58em}
+#trip38.photoPreview67.album68 label{font-size:clamp(13px,3vmin,18px)}
+#trip38.photoPreview67.album68 select{font:inherit;font-weight:bold;color:#533319;background:#fff5e0;border:2px solid #c49562;border-radius:8px;padding:3px 6px;min-height:36px}
+#trip38.photoPreview67.album68 .dock38 button{min-width:44px}
+#trip38.photoPreview67.album68 .dock38 small{font-size:clamp(12px,3vmin,16px);text-align:center}
+#trip38.photoPreview67.album68 .albumEmpty68{grid-row:2;align-self:stretch;justify-self:stretch;align-content:center;text-align:center;aspect-ratio:3/2;color:#6a4629;background:#fff2d8;border:2px solid #dfb784;border-radius:10px;margin:0}
+#trip38.photoPreview67.album68 #lake38[hidden]{display:none}
+
+#trip38.photoPreview67{background:radial-gradient(ellipse,#624730,#34291f)}
+#trip38.photoPreview67 .land38{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;justify-items:center;gap:clamp(6px,2vmin,14px);width:min(96vw,calc(150dvh - 185px),1020px);max-height:96dvh;aspect-ratio:auto;overflow:visible}
+#trip38.photoPreview67 #lake38{position:static;grid-row:2;width:100%;height:auto;aspect-ratio:3/2;border:2px solid #f4d6a7;border-radius:10px;outline:1px solid #39291b;box-sizing:border-box;touch-action:auto}
+#trip38.photoPreview67 .head38,#trip38.photoPreview67 .dock38{position:static;justify-content:center;width:100%}
+#trip38.photoPreview67 .head38{grid-row:1}
+#trip38.photoPreview67 .dock38{grid-row:3;gap:clamp(10px,5vw,32px)}
+#trip38.photoPreview67 .dock38 button{min-height:44px;min-width:min(34%,115px);font-size:clamp(15px,3.7vmin,20px);padding:.35em .8em}
+
 #trip38 #hint38{pointer-events:none}
 #lake38{touch-action:none}
 #trip38 #gear41{white-space:nowrap;flex-shrink:0;background:linear-gradient(#fbffff,#c6edff);color:#194562;box-shadow:0 3px #477895,0 5px 10px #13273c32}
@@ -3017,7 +3039,17 @@ function decorate(){moves=[];priorLayout=layout();edit=true;sel=null;home();note
 function finishEdit(){if(drag)return;Home48.step([],0,0);let first=!p.arranged&&priorLayout!==layout();if(first)p.arranged=true;animals.forEach(seat);edit=false;sel=null;home();if(first){bell(10);if(journey().every(Boolean))journal();else note('⭐ もようがえ できたね！')}}
 
 function place(id){if(id>=229&&id<=256)return;if(isYard23(id)&&r.kind!==5)return note('おにわに おいてね');moves=[];if(!edit)priorLayout=layout();let k=id%7;sel=null;edit=true;if(!extras[id]&&(k===4||k===5)){r[k===4?'wall':'rug']=Math.floor(id/7);if(k===4)r.paper47=-1}else{let i=p.bag.indexOf(id);if(i<0)return;let o={id,a:0};for(let n=0;n<60;n++){let j=(n+(isMini44(id)?(id>=253?13:43):id===228?13:isCar42(id)?13:isTub(id)?12:toyIds.includes(id)?52:id>=31?0:25))%60;o.x=j%10;o.z=Math.floor(j/10);if(fits(o)){p.bag.splice(i,1);r.things.push(o);sel=o;break}}if(!sel)note('あきが ないので もちものに しまったよ');else if(id>=31)note('おく ばしょを えらんで「できた」')}home()}
-function putAway(){if(!sel||drag)return;rememberMove(sel);if(sel.teddy){p.bag.push(47);delete sel.teddy}if(!isFrame23(sel.id))p.bag.push(sel.id);r.things.splice(r.things.indexOf(sel),1);sel=null;home()}
+function putAway(){
+ if(!sel||drag)return
+ let i=r.things.indexOf(sel);if(i<0)return
+ let teddy=!!sel.teddy,returned=[]
+ if(teddy)returned.push(47)
+ if(!isFrame23(sel.id))returned.push(sel.id)
+ rememberMove(sel,{teddy,returned})
+ p.bag.push(...returned)
+ if(teddy)delete sel.teddy
+ r.things.splice(i,1);sel=null;home()
+}
 function rotate(){
  if(!sel||drag)return
  let next={...sel,a:(sel.a+1)%4}
@@ -4832,16 +4864,27 @@ else note(occupied(v,o)?'いま つかっているよ':'とおりみちを あ�
 function inside(v,x,z){let [w,d]=size(v);return x>=v.x-.5&&x<v.x+w-.5&&z>=v.z-.5&&z<v.z+d-.5}
 function point(e){let b=$('c').getBoundingClientRect(),x=(e.clientX-b.left)*1200/b.width,y=(e.clientY-b.top)*820/b.height;return [x,y]}
 let moves=[]
-function rememberMove(o){moves.push({o,x:o.x,z:o.z,a:o.a});if(moves.length>20)moves.shift()}
+function rememberMove(o,stored=null){moves.push({o,x:o.x,z:o.z,a:o.a,stored});if(moves.length>20)moves.shift()}
 function undoMove(){
  if(drag||!edit)return
- let m=moves.pop();if(!m)return note('まだ うごかしていないよ')
- let {o,x,z,a}=m
- if(!r.things.includes(o)){
- if(!isFrame23(o.id)){let i=p.bag.indexOf(o.id);if(i<0)return;p.bag.splice(i,1)}
- r.things.push(o)
+ let m=moves[moves.length-1];if(!m)return note('まだ うごかしていないよ')
+ let {o,x,z,a,stored}=m
+ if(r.things.includes(o)===!!stored)return note('もとに もどせないよ')
+ if(!fits({...o,x,z,a},o))return note('もどす ばしょを あけてね')
+ if(stored){
+  // Check the full set before taking any returned items from the bag.
+  let slots=[]
+  for(let id of stored.returned){
+   let i=p.bag.length-1
+   while(i>=0&&(p.bag[i]!==id||slots.includes(i)))i--
+   if(i<0)return note('もちものが たりないよ')
+   slots.push(i)
+  }
+  for(let i of slots.sort((a,b)=>b-a))p.bag.splice(i,1)
+  if(stored.teddy)o.teddy=true
+  r.things.push(o)
  }
- Object.assign(o,{x,z,a});sel=o;save();hud()
+ moves.pop();Object.assign(o,{x,z,a});sel=o;save();hud()
 }
 function candidate(o,x,z){let [w,d]=size(o);return {...o,x:clamp(Math.round(x),0,10-w),z:clamp(Math.round(z),0,6-d)}}
 function relocate(o,dest){
@@ -6127,15 +6170,15 @@ function doll(ctx,[i,o,h],x,y,H){
 }
 function close(){token++;home()}
 function scene(mode,top,bottom,extra=''){
- phase=mode;let seq=++token;start=performance.now();hit=null
- $('panel').innerHTML='<div id="trip38"><div class="land38"><canvas width="1200" height="800" id="lake38"></canvas>'+extra+'<div class="head38">'+top+'</div><div class="dock38">'+bottom+'</div></div></div>'
+ phase=mode;if(mode!=='preview67')shotDraft67=null;let seq=++token;start=performance.now();hit=null
+ $('panel').innerHTML='<div id="trip38"'+(mode==='preview67'?' class="photoPreview67"':mode==='photo'?' class="photoPreview67 album68"':'')+'><div class="land38"><canvas width="1200" height="800" id="lake38"></canvas>'+extra+'<div class="head38">'+top+'</div><div class="dock38">'+bottom+'</div></div></div>'
  canvas=$('lake38');c=canvas.getContext('2d')
 
  let last=-100
  function loop(t){
  if(seq!==token||!canvas.isConnected)return
  if(t-last>=32){last=t;paint(Math.max(0,t-start))}
- if(seq===token&&mode!=='photo'&&mode!=='map')requestAnimationFrame(loop)
+ if(seq===token&&mode!=='photo'&&mode!=='preview67'&&mode!=='map')requestAnimationFrame(loop)
  }
  loop(start)
 }
@@ -6737,6 +6780,7 @@ function paint(t){
  else if(phase==='drive'){base();travel(t)}
  else if(phase==='play'){advance(t);if(t>4300&&!held&&selected<0&&!invite46)$('tip39').textContent=''}
  else if(phase==='photo')drawPhoto64(p.trips38?.[focus])
+ else if(phase==='preview67')drawPhoto64(shotDraft67?.memory)
 }
 
 const tracks=[
@@ -6807,22 +6851,54 @@ function activity(j,k,t,list,live){
  }
  if(k===5)for(let a=0;a<20;a++){let q=(a*.37+t/2900)%1;let X=(73+a*239)%1170,Y=85+q*570;line38(X,Y,X+3,Y+7,6,['#ffdd57','#fff','#f98e8b'][a%3])}
 }
+let shotDraft67=null
 function snap(){
- if(phase!=='play')return
- if(held)return;let memory={n46:locals46.map(o=>o.map(Math.round)),m41:remember41(),v40:true,g:game,n:0,t:Math.floor(clock),s39:actors.map(a=>a.map(Math.round)),r:roster,day:new Date().toLocaleDateString('ja-JP')}
- p.trips38=[memory,...(p.trips38||[])].slice(0,60)
- save();bell(9);prior='play';photo(0)
+ if(phase!=='play'||held)return
+ const memory={n46:locals46.map(o=>o.map(Math.round)),m41:remember41(),v40:true,g:game,n:0,t:Math.floor(clock),s39:actors.map(a=>a.map(Math.round)),r:roster.map(v=>v.slice()),day:new Date().toLocaleDateString('ja-JP')}
+ shotDraft67={owner:p,memory}
+ scene('preview67','<span>しゃしんの プレビュー</span>',
+ btn('← もどる','cancelSnap67()')+btn('📷 このまま とる','saveSnap67()',true))
+ canvas.setAttribute('aria-label','アルバムに のこる しゃしん')
+ canvas.setAttribute('role','img')
 }
+function cancelSnap67(){
+ const d=shotDraft67
+ if(phase!=='preview67'||!canvas?.isConnected||d?.owner!==p)return
+ shotDraft67=null;play(d.memory.g,true)
+}
+function saveSnap67(){
+ const d=shotDraft67
+ if(phase!=='preview67'||!canvas?.isConnected||d?.owner!==p)return
+ shotDraft67=null
+ p.trips38=[d.memory,...(p.trips38||[])].slice(0,60)
+ save();bell(9);prior='play';albumDest68=-1;photo(0)
+}
+let albumDest68=-1
 function album(yard){
- prior=yard?'garden':'map'
+ prior=yard?'garden':'map';albumDest68=-1
  if(!p.trips38?.length){token++;modal('おもいでアルバム','<p>おでかけさきで「しゃしん」を おしてね。</p>'+btn('もどる',yard?'close()':'map()'));return}
  photo(0)
 }
+function selectDest68(value){
+ const dest=Number(value)
+ if(phase!=='photo'||!canvas?.isConnected||!Number.isInteger(dest)||dest< -1||dest>=places.length)return
+ albumDest68=dest;photo(-1);$('albumDest68')?.focus({preventScroll:true})
+}
 function photo(i){
- let count=p.trips38.length;focus=(i+count)%count
- let a=p.trips38[focus],title=places[Math.floor(a.g/3)]+(a.s39?'':' ・ '+games[a.g])
- scene('photo',btn('← もどる','back()')+'<span>おもいでアルバム　'+(focus+1)+' / '+count+'</span>'+btn('おにわ','close()'),
- (count>1?btn('◀','photo('+(focus-1)+')'):'')+'<span>'+a.day+'　'+title+'</span>'+(count>1?btn('▶','photo('+(focus+1)+')'):'')+btn('かべに かざる','chooseFrame64('+focus+')',true))
+ const shots=p.trips38||[],counts=places.map((_,d)=>shots.filter(a=>Math.floor(a.g/3)===d).length)
+ const shown=shots.flatMap((s,j)=>albumDest68===-1||Math.floor(s.g/3)===albumDest68?[j]:[])
+ const count=shown.length,position=count?Math.max(0,shown.indexOf(i)):-1
+ focus=shown[position]??-1
+ const shot=shots[focus],title=shot?places[Math.floor(shot.g/3)]+(shot.s39?'':' ・ '+games[shot.g]):''
+ const options=['ぜんぶ',...places].map((label,j)=>'<option value="'+(j-1)+'"'+(albumDest68===j-1?' selected':'')+'>'+label+'（'+(j===0?shots.length:counts[j-1])+'）</option>').join('')
+ const header='<div class="albumNav68">'+btn('← もどる','back()')+'<strong>おもいでアルバム</strong>'+btn('おにわ','close()')+'</div>'+
+ '<label for="albumDest68">いきさき <select id="albumDest68" onchange="Trip38.selectDest68(this.value)">'+options+'</select></label>'
+ const arrows=count>1?btn('◀','photo('+shown[(position+count-1)%count]+')')+'<b>'+(position+1)+' / '+count+'</b>'+btn('▶','photo('+shown[(position+1)%count]+')'):'<b>'+(count?'1 / 1':'0 まい')+'</b>'
+ const footer=(shot?'<small>'+shot.day+'　'+title+'</small>':'')+
+ '<div class="albumActions68">'+arrows+(shot?btn('かべに かざる','chooseFrame64('+focus+')',true):'')+'</div>'
+ scene('photo',header,footer,shot?'':'<p class="albumEmpty68">この ばしょの しゃしんは<br>まだ ないよ</p>')
+ if(shot){canvas.setAttribute('role','img');canvas.setAttribute('aria-label',title+'の しゃしん')}
+ else canvas.hidden=true
 }
 function back(){
  if(prior==='garden')return close()
@@ -6874,7 +6950,10 @@ function wallPhoto64(ctx,a){
 function refreshPhoto64(){
  // A first render can use the lazy-loading placeholder; redraw when assets arrive.
  wallShot64=null
- if(phase==='photo'&&canvas?.isConnected)drawPhoto64(p.trips38?.[focus])
+ if(canvas?.isConnected){
+  if(phase==='photo')drawPhoto64(p.trips38?.[focus])
+  if(phase==='preview67')drawPhoto64(shotDraft67?.memory)
+ }
  const el=$('previewPhoto64')
  if(el&&p.photoFrame64?.shot)el.getContext('2d').drawImage(framedRaster64(p.photoFrame64.shot),0,0)
 }
@@ -6906,7 +6985,7 @@ function removeFrame64(){
  if(!frameIn64(r)||tour||meal||drag)return
  delete p.photoFrame64;wallShot64=null;home();note('がくを はずしたよ。アルバムは そのまま')
 }
-return {setup,select,close,board,map,drive,play,snap,album,photo,back,switch41,wallPhoto64,hitPhoto64,refreshPhoto64,chooseFrame64,hangFrame64,frameMenu64,removeFrame64}
+return {setup,select,close,board,map,drive,play,snap,cancelSnap67,saveSnap67,album,photo,selectDest68,back,switch41,wallPhoto64,hitPhoto64,refreshPhoto64,chooseFrame64,hangFrame64,frameMenu64,removeFrame64}
 })()
 
 
