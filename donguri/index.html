@@ -4,7 +4,7 @@
 #trip38 .dock38{flex-wrap:wrap}
 #trip38 .dock38 button[onclick^="Trip38.chooseFrame64"]{min-height:42px}
 </style>
-<title>どんぐりの家 Ver.80</title><style>#panel>article:has(#tryRoom63){width:min(94vw,870px);padding:clamp(7px,1.6vmin,16px)}
+<title>どんぐりの家 Ver.91</title><style>#panel>article:has(#tryRoom63){width:min(94vw,870px);padding:clamp(7px,1.6vmin,16px)}
 #tryRoom63{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(140px,1fr);align-items:center;gap:.65em}
 #tryRoom63 canvas{width:auto;max-width:100%;height:auto;margin:auto;max-height:calc(90dvh - 79px);object-fit:contain;cursor:crosshair;display:block;background:#f0d6ad;border-radius:.6em;touch-action:manipulation}
 .tryCtrl63{font-size:clamp(12px,3.4vmin,17px);text-align:center;display:grid;gap:.38em}
@@ -319,7 +319,11 @@ body{min-height:100vh;background:radial-gradient(ellipse,#966036,#442817)}main{m
 #panel .set23 .hidden23{font-size:4vmin;color:#937855}
 #panel .bath23 .prize23 canvas{height:35vmin;margin:2vmin auto;animation:prize23 .45s ease-out}
 @keyframes prize23{from{opacity:0;transform:translateY(4vmin) scale(.85)}}
-#panel .bath23 #fizz23{width:min(94%,92vmin);height:auto;aspect-ratio:740/422;border-radius:2vmin}
+#panel .bath23 #fizz23{width:min(98%,90vmin);height:auto;aspect-ratio:740/422;border-radius:2vmin;pointer-events:auto;touch-action:manipulation;cursor:pointer}
+#panel .bath23 .new86{display:inline-block;background:#fff1a8;color:#804a13;border:1px solid #d5af50;border-radius:999px;padding:.1em .55em;font-weight:bold;font-size:.85em;margin-right:.3em}
+#panel .bath23 .fizzHint86{margin:.25em auto;font-size:.85em;color:#77563d}
+#panel .bath23 .offer86{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.4em}
+@media(orientation:landscape){#panel .bath23 .prize23 canvas{height:29vmin;margin:.8vmin auto}}
 @media(orientation:portrait){.balls23{grid-template-columns:repeat(2,minmax(0,1fr))}#panel .set23 small{font-size:2.35vw}}
 
 .spa24{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:10px auto}.spa24 button{min-width:0;white-space:normal;padding:7px 3px}.spa24 canvas{display:block;width:100%;height:auto;max-width:200px;margin:auto}.bath23 .spa24 canvas{width:82px;height:auto;max-width:100%}#result24{display:block;color:#396348;margin:6px}@media(min-aspect-ratio:3/2){#c{width:min(100%,calc(var(--vh)*1.4634))}}
@@ -669,6 +673,17 @@ input{-webkit-user-select:text;user-select:text;font-size:max(16px,2.5vmin)}
 #panel .lesson h1{line-break:strict;overflow-wrap:anywhere}
 #panel .answers button{line-break:strict}</style><style>#bar.lane35 button,#panel #bake35 button,#panel .map35 button{font:bold clamp(13px,2.5vmin,24px)/1.3 system-ui;border:2px solid #fff1cc;color:#673716;border-radius:2.6vmin;background:linear-gradient(#fffcef,#f9db9f);box-shadow:0 3px 0 #98562c,0 5px 9px #431e1740;padding:.53em .86em;min-height:40px;margin:0;white-space:nowrap}
 #bar.lane35 button.on,#panel #bake35 button.on{background:#387460;color:white}
+#bar.lane35 button small{display:inline-block;font-size:.8em;line-height:1.1}
+#bar.lane35 [data-lane-dir88]{touch-action:none;user-select:none;-webkit-touch-callout:none}
+#bar.lane35 [data-lane-dir88].holding88{background:#387460;color:white}
+#bar.lane35 .route88{position:absolute;bottom:calc(100% + 5px);left:50%;transform:translateX(-50%);width:max-content;max-width:98%;box-sizing:border-box;display:flex;align-items:center;gap:6px;padding:4px 7px;border:1px solid #a5794d;border-radius:1em;background:#fff6dcf2;box-shadow:0 2px 6px #4f301750;color:#673819;pointer-events:auto;font-size:clamp(12px,2.2vmin,18px);font-weight:bold}
+#bar.lane35 .route88[hidden]{display:none}
+#bar.lane35{display:grid;grid-template-columns:minmax(40px,.8fr) minmax(60px,1.25fr) minmax(60px,1.25fr) minmax(40px,.8fr);gap:clamp(5px,1.3vmin,12px);width:min(96%,680px);left:50%;right:auto;transform:translateX(-50%)}
+#bar.lane35>button{width:100%;max-width:none;min-width:0;min-height:44px;padding:.44em .32em}
+#bar.lane35>button[data-lane-dir88]{font-size:clamp(18px,4vmin,28px)}
+@media(max-aspect-ratio:5/4){#bar.lane35{left:auto;right:auto;transform:none}}
+
+#bar.lane35 .route88 button{min-height:34px;max-width:none;min-width:max-content;flex:0 0 auto;padding:4px 8px;font-size:inherit;border-radius:.7em;white-space:nowrap}
 #panel .map35{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5vmin;margin:1vmin auto 2vmin}
 #panel .map35 button{padding:.38em;min-width:0}
 #panel .map35 canvas{display:block;width:100%;max-height:23vmin;object-fit:cover;border-radius:1.8vmin;margin-bottom:.4em}
@@ -795,6 +810,9 @@ input{-webkit-user-select:text;user-select:text;font-size:max(16px,2.5vmin)}
 #panel #ex56 .gazette57 button.newsZoom57:after{position:absolute;content:"＋";right:3px;bottom:3px;background:#fff9dfed;border-radius:50%;width:17px;line-height:17px;color:#54351c;font:700 12px/17px system-ui,sans-serif}
 #panel #ex56 .gazette57 .pic56,#panel #ex56 .gazetteZoomArt57 .pic56{display:block;margin:0;width:100%;border-radius:.45em;aspect-ratio:1.5}
 #panel .issue57{background-size:200% 500%}
+#panel .issue85{background-size:200% 200%}
+#panel .bankruptcy85{background-image:url(v91/bankruptcy.png)}
+#panel .scandal85{background-image:url(v91/scandal_v2.png)}
 #panel #ex56 .gazetteZoom57{box-sizing:border-box;width:fit-content;max-width:94vw;max-height:94dvh;padding:clamp(7px,2.4vmin,16px);border:2px solid #dea96b;border-radius:1em;background:#fff8e7;color:#63422b;overflow:auto}
 #panel #ex56 .gazetteZoom57::backdrop{background:#302015bb}
 #panel #ex56 .gazetteZoomHead57{display:flex;align-items:center;justify-content:space-between;gap:1em;text-align:left;margin:0 0 .4em;font-size:clamp(14px,3.6vmin,20px)}
@@ -919,9 +937,9 @@ input{-webkit-user-select:text;user-select:text;font-size:max(16px,2.5vmin)}
 <style>
 #panel .listenEntry72{background:#dce9d3;color:#31583f;border-color:#75986d;box-shadow:0 3px #5a7b52}
 #panel .listenEntry72>i{display:grid;place-items:center;font-style:normal;font-size:23px}
-#panel article:has(#englishListen72){width:min(94vw,650px);max-height:94dvh;overflow:auto;padding:clamp(8px,2vmin,16px)}
-#panel article:has(#englishListen72)>header{position:static;inset:auto}
-#englishListen72{background:linear-gradient(#f4f7dc,#dcebc9);color:#35503b;border:1px solid #a9c59c;border-radius:12px;text-align:center;padding:clamp(7px,2vmin,15px)}
+#panel article:has(#englishListen72){width:min(95%,650px);max-height:min(94dvh,95%);overflow:auto;overflow-x:hidden;overscroll-behavior:contain;padding:clamp(7px,1.8vmin,14px)}
+#panel article:has(#englishListen72)>header{position:static;inset:auto;margin:0 0 6px;padding:.35em .25em;min-height:44px;gap:5px;font-size:clamp(16px,4vmin,24px)}
+#englishListen72{position:static;display:block;min-width:0;background:linear-gradient(#f4f7dc,#dcebc9);color:#35503b;border:1px solid #a9c59c;border-radius:12px;text-align:center;padding:clamp(6px,1.8vmin,14px)}
 .englishPrompt72 span{font-size:clamp(11px,2.8vmin,15px);padding:2px 8px;border-radius:10px;background:#cadaaf;font-weight:800}
 #englishListen72 h2{margin:2px 0 4px;font-size:clamp(17px,4.2vmin,24px);line-height:1.3}
 .englishActions72{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:4px 0}
@@ -940,6 +958,26 @@ input{-webkit-user-select:text;user-select:text;font-size:max(16px,2.5vmin)}
 #panel #englishListen72 .quantity73 button{min-height:76px}
 #englishListen72 .quantity73 .listenPicks73{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 #englishListen72 .quantity73 canvas{height:clamp(30px,9.7vmin,60px)}
+#englishListen72 .englishActions72 button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+#englishListen72 .englishWord72 strong,#englishListen72 #englishStatus72 b{background:none;border:0;box-shadow:none;padding:0;min-height:0}
+#englishListen72 .englishWord72{overflow-wrap:anywhere}
+#englishListen72 .listenReward91{border:2px solid #b58c42;border-radius:10px;background:#fff2be;color:#6c481f;font-size:clamp(17px,4.3vmin,26px);font-weight:800;padding:8px 5px;margin:8px auto}
+@media(orientation:landscape) and (max-height:450px){
+ #panel article:has(#englishListen72){padding:5px 7px}
+ #panel article:has(#englishListen72)>header{margin-bottom:4px;padding:2px 5px;min-height:40px}
+ #panel article:has(#englishListen72)>header .close{width:40px;height:40px;min-height:40px}
+ #englishListen72{padding:5px}
+ #englishListen72 h2{font-size:17px;margin:1px 0 2px}
+ #englishListen72 .englishActions72{gap:4px;margin:3px 0}
+ #panel #englishListen72 .englishActions72 button{min-height:40px;line-height:1.25;padding:3px 10px;font-size:14px}
+ #englishListen72 .englishTiles72{gap:5px;margin:3px auto}
+ #englishListen72 .englishTiles72 canvas{height:clamp(33px,12vh,54px)}
+ #englishListen72 .quantity73 canvas{height:clamp(24px,8vh,38px)}
+ #panel #englishListen72 .quantity73 button{min-height:58px}
+ #englishListen72 .englishWord72,#englishListen72 #englishStatus72{font-size:13px;line-height:1.28;margin:2px 0}
+ #englishListen72 .listenReward91{margin:4px 0;padding:4px;font-size:18px}
+}
+
 
 </style>
 <style>
@@ -978,12 +1016,58 @@ input{-webkit-user-select:text;user-select:text;font-size:max(16px,2.5vmin)}
 #panel .a21pick span{float:none;display:inline;width:auto;font-size:1.12em;margin-right:.3em}
 #panel .a21 .a79clue{max-width:35em;margin:-.35em auto .75em;padding:.45em .6em;background:#fffaf0;border-left:3px solid #b88b4c;text-align:left;font-size:.9em;line-height:1.45}
 #panel .a21answers button,#panel .a21answers div,.a21ex,.a21summary{overflow-wrap:anywhere}
+#panel .cards19 .rack19{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,1.6vmin,16px);align-items:stretch}
+#panel .cards19 .rack19>button{width:100%;min-width:0;padding:.9vmin .2vmin;white-space:normal;font-size:clamp(12px,1.9vmin,20px)}
+#panel .rack19 .foil19{width:min(22vw,19vmin);margin-bottom:1vmin}
+#panel .rack19 .foil19 strong{font-size:clamp(10px,1.8vmin,18px);line-height:1.18;overflow-wrap:anywhere;text-wrap:balance}
+#panel .cards19 .rack19 small{display:block;font-size:clamp(10px,1.65vmin,16px)}
+#panel .cards19 .album83{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1vmin}
+#panel .album83 button{min-width:0;padding:.55em .3em;white-space:normal;font-size:clamp(12px,1.8vmin,19px);text-wrap:balance}
+#panel .album83 small{display:block}
+#panel .cards19 .lock84{background:#e7dfce;color:#5e4b38;box-shadow:none;cursor:default;opacity:1}
+@media(orientation:landscape){
+#panel .cards19:has(.lock84) .rack19{margin:1vmin auto}
+#panel .cards19:has(.lock84) .rack19 button{padding:.3vmin}
+#panel .cards19:has(.lock84) .foil19{width:min(11vw,16.4vmin)}
+#panel .cards19:has(.lock84) .progress84{margin:0 auto;padding:.1em .5em}
+#panel .cards19:has(.lock84) .progress84+b{display:none}
+#panel .cards19:has(.lock84) .rack19+b::before{content:'5まい いり　'}
+#panel .cards19:has(.lock84) .row19{margin:.4vmin auto}
+}
+#panel .lock84 .foil19{filter:saturate(.28);opacity:.75}
+#panel .progress84{margin:1vmin auto;padding:.4em .65em;border-radius:.85em;background:#fff3cc;color:#503619;border:1px solid #dca85d;font-size:clamp(13px,2.1vmin,21px)}
+.progress84 progress{display:block;width:100%;accent-color:#368254;height:1.9vmin;margin-top:.24em}
+#panel #shop36 .see84{position:absolute;bottom:8%;border-radius:2em;min-width:38%;font-size:1.16em}
+#shop36 .hello36.stock84{width:64%;left:3%;line-height:1.48;background:#fff9e9;animation:stock84 .32s ease-out}
+#shop36 .stock84 strong{color:#88522d}
+@keyframes stock84{from{transform:translateY(8px);opacity:.25}}
+@media(orientation:portrait){#shop36 .hello36.stock84{width:96%;left:2%;font-size:clamp(12px,3.55vw,22px);top:6%}}
+#panel .cards19 .pack83{display:block;color:#77422b;font-weight:bold;margin-top:.7vmin}
+@media(orientation:landscape){#panel .cards19:has(.book19){width:min(97vw,187vh)}
+#panel .book19+.side19{grid-template-columns:repeat(2,minmax(0,1fr));max-width:62%;width:60%;gap:.9vmin;align-items:center}
+#panel .book19+.side19>progress{align-self:center}
+#panel .book19+.side19 .album83,#panel .book19+.side19 .row19{grid-column:1/-1;margin:0;gap:1vmin}
+#panel .book19+.side19 button{min-height:9vmin;padding:.45vmin .7vmin;font-size:clamp(12px,2.6vmin,21px);box-shadow:0 .5vmin .7vmin #54341c33}
+#panel .album83 small{display:inline-block;margin-left:.6em}
+#panel .cards19:has(.rack19){width:min(97vw,180vh)}#panel .cards19 .rack19{grid-template-columns:repeat(6,minmax(0,1fr))}#panel .rack19 .foil19{width:min(12vw,20vmin)}}
 </style>
 <script>
 const $=s=>document.getElementById(s),ctx=$('c').getContext('2d'),pi=Math.PI,
 themes=['🌳 森のコテージ','🍓 いちごミルク','🌙 星あかり'],colors=[['#9eb572','#597540','#fff2cc'],['#ffa4ac','#be5267','#fff0de'],['#8689ce','#474881','#ffdf82']],
 items=['いす','ソファ','ベッド','ランプ','かべがみ','ラグ','ほんだな'],icons=['🪑','🛋️','🛏️','💡','🪟','🧶','📚'],prices=[120,340,600,110,180,210,270],
 subs=['かず','ことば','えいご','かたち','えあわせ','とけい'],faces=['🍎','🚂','🔤','🔺','🐥','⏰'],choose=a=>a[Math.floor(Math.random()*a.length)],rnd=n=>Math.floor(Math.random()*n),shuffle=a=>{for(let i=a.length-1;i>0;i--){let j=rnd(i+1);[a[j],a[i]]=[a[i],a[j]]}return a},clamp=(x,l,h)=>Math.max(l,Math.min(h,x)),B=(s,f,k='')=>'<button class="'+k+'" onclick="'+f+'">'+s+'</button>',grid=s=>'<div class=grid>'+s+'</div>',key='donguri-v1';
+// V89 retires only identical or near-identical old shop designs. Legacy metadata stays intact for validation of older records.
+const retiredFurniture89=new Set([8,10,13,15,17,20])
+const themeNames89=['森のコテージ','いちごミルク','星あかり']
+const furnitureOffer89=f=>f==='offer'||f==='Decor47.offer'
+const furnitureCaption89=e=>/[\u3040-\u30ff\u3400-\u9fff]/.test(e.icon||'')?e.icon:''
+function migrateFurniture89(v){
+ if(!v||typeof v!=='object')return v
+ if(Array.isArray(v.bag))v.bag=v.bag.filter(id=>!retiredFurniture89.has(id))
+ if(Array.isArray(v.rooms))for(let a of v.rooms)if(Array.isArray(a?.things))a.things=a.things.filter(o=>!retiredFurniture89.has(o?.id))
+ v.furnitureCatalog89=1
+ return v
+}
 let db={n:0,kids:[]},p,r,edit=false,sel,drag,tab=0,timer,dirty=true,quiz,animals,room=0;
 try{db=JSON.parse(localStorage.getItem(key))||db}catch{}
 for(const child of db.kids){delete child.lessons;if(child.adult)delete child.adult.session}
@@ -1060,7 +1144,7 @@ function readBackup(data){
  function check(b){if(!b)throw Error('save')}
  function num(n,min=0,max=1e9){check(Number.isSafeInteger(n)&&n>=min&&n<=max);return n}
  function arr(a,f,len){check(Array.isArray(a)&&(len===undefined||a.length===len));return a.map((v,i)=>f(v,i))}
- function item(i,frame=false){if(new48(i))return i;if(isMini44(i))return i;if(i===228)return i;if(isSpa24(i))return num(i,211,218);if(isYard23(i))return i;if(frame&&i>=52)return num(i,52,201);num(i,0,51);check(i<=20&&![4,5].includes(i%7)||!!extras[i]);return i}
+ function item(i,frame=false){if(new48(i))return i;if(isMini44(i))return i;if(i===228)return i;if(isSpa24(i))return num(i,211,218);if(isYard23(i))return i;if(frame&&isFrame23(i))return i;num(i,0,51);check(i<=20&&![4,5].includes(i%7)||!!extras[i]);return i}
  let v=data.player;check(data.donguri===1&&typeof v.name==='string')
  let z={time51:num(v.time51??0,0,4),introAt:num(v.introAt??0,0,3),introSeen:v.introSeen!==false,talk:v.talk!==false,name:safe(v.name).slice(0,8)||'こども',spa25:v.spa24===true&&v.spa25===true,spa24:v.spa24===true,coins:num(v.coins,0,Number.MAX_SAFE_INTEGER),chime:!!v.chime,gifts:true,dinner:true,gotFood:!!v.gotFood,arranged:!!v.arranged}
  if(validGoal63(v.goal63))z.goal63={day:v.goal63.day,id:v.goal63.id}
@@ -1073,9 +1157,9 @@ function readBackup(data){
  if(f.id===274&&Number.isInteger(o.track50)&&o.track50>=0&&o.track50<4)f.track50=o.track50;if(f.id===257&&o.slots45)f.slots45=arr(o.slots45,i=>num(i,-1,27),7);if(o.teddy===true&&bed43(f))f.teddy=true; if(isTub(f.id)&&o.floats){f.floats=arr(o.floats,n=>num(n,0,11));check(f.floats.length<=4&&new Set(f.floats).size===f.floats.length)}
  for(let x=f.x;x<f.x+w;x++)for(let y=f.z;y<f.z+h;y++){let c=x+10*y;check(x<10&&y<6&&!cells.has(c));cells.add(c)}
  return f})
- return {light51:num(a.light51??1,0,3),air51:!!a.air51,cover51:!!a.cover51,paper47:z.paper47.includes(a.paper47)?a.paper47:-1,deck47:z.deck47.includes(a.deck47)?a.deck47:-1,painting:a.painting==null?undefined:{id:num(a.painting.id,0,149),frame:num(a.painting.frame,0,3),side:num(a.painting.side??0,0,2)},title:a.kind===4?name28(a.title):"",symbol:a.symbol==null?undefined:num(a.symbol,0,symbols28.length-1),kind:a.kind===undefined?undefined:num(a.kind,0,5),wall:num(a.wall,0,2),rug:num(a.rug,-1,2),things}})
+ return {light51:num(a.light51??1,0,3),air51:!!a.air51,cover51:!!a.cover51,paper47:z.paper47.includes(a.paper47)?a.paper47:-1,deck47:z.deck47.includes(a.deck47)?a.deck47:-1,painting:a.painting==null?undefined:{id:num(a.painting.id,0,299),frame:num(a.painting.frame,0,3),side:num(a.painting.side??0,0,2)},title:a.kind===4?name28(a.title):"",symbol:a.symbol==null?undefined:num(a.symbol,0,symbols28.length-1),kind:a.kind===undefined?undefined:num(a.kind,0,5),wall:num(a.wall,0,2),rug:num(a.rug,-1,2),things}})
  check(z.rooms.length);z.floor=num(v.floor,0,z.rooms.length-1)
- z.bag=arr(v.bag,item);for(let k of ['walls','rugs'])z[k]=arr(v[k],n=>num(n,0,2))
+ z.bag=arr(v.bag,i=>item(i));for(let k of ['walls','rugs'])z[k]=arr(v[k],n=>num(n,0,2))
  z.closet=arr(v.closet,(s,k)=>arr(s,n=>num(n,0,styles[k].length-1)),2)
  z.look=arr(v.look,s=>arr(s,(n,i)=>{check(z.closet[i].includes(n));return num(n,0,styles[i].length-1)},2),2)
  z.cast32=arr(v.cast32??[0,1],n=>num(n,0,2))
@@ -1090,18 +1174,19 @@ function readBackup(data){
  return {j,needs,total:num(q.total),picks:needs.flatMap(s=>Array(s.goal).fill(s.id)),stored:true,stage:'paid'}})
 
  if(v.adult!==undefined)z.adult=Adult.restore(v.adult,num,arr,check)
- if(v.cards!==undefined)z.cards=arr(v.cards,n=>num(n),150)
+ if(v.cards!==undefined){check(Array.isArray(v.cards)&&[150,300].includes(v.cards.length));z.cards=arr(v.cards,n=>num(n,0,Number.MAX_SAFE_INTEGER))}migrateCards83(z)
+ if(v.stock84===true&&z.cards.slice(0,150).filter(n=>n>0).length>=120)z.stock84=true
  z.cardPoints=num(v.cardPoints??0,0,Number.MAX_SAFE_INTEGER)
- z.favorites=arr(v.favorites??[],id=>{num(id,0,149);check(z.cards?.[id]>0);return id})
+ z.favorites=arr(v.favorites??[],id=>{num(id,0,299);check(z.cards?.[id]>0);return id})
  check(new Set(z.favorites).size===z.favorites.length)
  for(let room of z.rooms){
  if(room.painting)check(room.kind!==5&&room.kind!==3&&Cards.rank(room.painting.id)===4&&z.cards?.[room.painting.id]>0)
  let used=new Set()
- for(let o of room.things)if(isFrame23(o.id)){check(z.cards?.[o.id-52]>0&&!used.has(o.id));used.add(o.id)}
+ for(let o of room.things)if(isFrame23(o.id)){check(z.cards?.[cardOfFrame83.get(o.id)]>0&&!used.has(o.id));used.add(o.id)}
  }
  if(v.bath)z.bath={stock:arr(v.bath.stock,i=>num(i),4),found:arr(v.bath.found,i=>num(i),12)}
  if(v.unsealing){
- let q=v.unsealing,ids=arr(q.ids,n=>num(n,0,149),5),fresh=arr(q.fresh,f=>{check(typeof f==='boolean');return f},5)
+ let q=v.unsealing,ids=arr(q.ids,n=>num(n,0,299),5),fresh=arr(q.fresh,f=>{check(typeof f==='boolean');return f},5)
  check(ids.every(id=>Math.floor(id/50)===Math.floor(ids[0]/50)&&z.cards?.[id]>=ids.filter(n=>n===id).length))
  z.unsealing={ids,fresh,step:num(q.step,0,5)}
  }
@@ -1129,7 +1214,7 @@ function readBackup(data){
   z.photoFrame64={room:k,shot:readTrip38(v.photoFrame64.shot)}
  }
  if(v.exchange56)z.exchange56=Exchange56.restore(v.exchange56,num,arr,check)
- return migrate45(z)
+ return migrateFurniture89(migrate45(z))
 }
 let incoming=null
 async function restoreFile(f){
@@ -1261,7 +1346,7 @@ function flush22(o,w,h){
 }
 
 function kid(){db.kids.push({introSeen:false,name:'こども'+(db.kids.length+1),coins:40,levels:Array(6).fill(1),stats:subs.map(()=>[0,0]),...newHouse()});loadKid(db.kids.length-1);settings()}
-function loadKid(n){db.n=n;p=db.kids[n];p.cast32??=[0,1];p.little32??=[0,0];p.look=p.look||[[0,0],[0,0]];p.closet=p.closet||[[0],[0]];if(!p.gifts){p.bag.push(21,22);p.gifts=true}if(!p.dinner){p.bag.push(23,24);p.dinner=true}updateHome(p);Exchange56.sync();enter(p.floor||0)}
+function loadKid(n){db.kids.forEach(migrateFurniture89);db.n=n;p=db.kids[n];migrateCards83(p);p.cast32??=[0,1];p.little32??=[0,0];p.look=p.look||[[0,0],[0,0]];p.closet=p.closet||[[0],[0]];if(!p.gifts){p.bag.push(21,22);p.gifts=true}if(!p.dinner){p.bag.push(23,24);p.dinner=true}updateHome(p);Exchange56.sync();enter(p.floor||0)}
 function enter(n){drop27();moves=[];street=null;meal=null;room=n;p.floor=n;r=p.rooms[n];priorLayout=layout();animals=team32();active=animals[0];guide=null;animals.forEach(seat);if(animals[1]&&!isTub(animals[1].sit?.id))animals[1].wait=performance.now()+14000;edit=false;sel=null;home()}
 function home(){if(edit||meal||street)drop27();recipeGame=null;if(edit&&meal)endMeal();if(edit)animals.forEach(stop);quiz=null;if(p.adult?.session)p.adult.session=null;$('panel').innerHTML='';save();hud()}
 const motifs={
@@ -1285,7 +1370,7 @@ function hud(){
  $('topbar').innerHTML=edit?'<b>もようがえ</b><span class="tip">'+(sel?'おく ばしょを タッチ':'かぐを えらんでね')+'</span>'+B('↶ もどす','undoMove()','undo'+(moves.length?'':' muted')):meal?'<b>おりょうり</b>'+wallet():
  nav('room',safe(p.name)+' ▾','families()','who')+B((r.symbol==null?'':mark28(r)+' ')+roomName(room)+' ▾','rooms()','room22')+nav('star','やること '+journey().filter(Boolean).length+'/4','journal()','book')+nav('bow','なかま','friends32()')+(tour?'':B('📖 アルバム','Cards.album()','albumBtn'))+(tour?wallet():'<button class="asset56" aria-label="コインと もっている かぶ" onclick="Exchange56.port()">'+wallet()+'</button>')+(!tour&&r.kind!==5?Day51.button():'')+'<button class="gear" aria-label="おうちの人へ" onclick="settings()">'+icon('gear')+'</button>'
  if(meal)return mealBar()
- $('bar').innerHTML=edit?B('📦 もちもの','bag()')+(!sel&&!tour&&r.kind!==5?B('かべ・ゆか','Decor47.open()'):'')+(sel?(new48(sel.id)||isMini44(sel.id)&&sel.id>=253?'':B(isFrame23(sel.id)?'🎨 がくのいろ':sel.id===228?(sel.a%2?'よこ 4マス':'たて 4マス'):'↻ まわす','rotate()'))+(bed43(sel)?B(sel.teddy?'🧸 おろす':'🧸 のせる','teddy43(sel)'):'')+B('しまう','putAway()'):'')+B('✓ できた','finishEdit()','on'):nav('book','まなぶ','study()')+(purchases().length?nav('basket','かご '+purchases().length,'kitchenHelp()','on'):'')+nav('shop','しょうてんがい','toTown()')+(r.kind===5?nav('chair','にわのみせ','Garden.shop()'):r.kind===2?nav('basket','バスボール','Bath.menu()'):nav('chair','かぐや',tour?'shop(0)':'shop(3)'))+nav('room','もようがえ','decorate()')
+ $('bar').innerHTML=edit?B('📦 もちもの','bag()')+(!sel&&!tour&&r.kind!==5?B('かべ・ゆか','Decor47.open()'):'')+(sel?(new48(sel.id)||isMini44(sel.id)&&sel.id>=253?'':B(isFrame23(sel.id)?'🎨 がくのいろ':sel.id===228?(sel.a%2?'よこ 4マス':'たて 4マス'):'↻ まわす','rotate()'))+(bed43(sel)?B(sel.teddy?'🧸 おろす':'🧸 のせる','teddy43(sel)'):'')+B('しまう','putAway()'):'')+B('✓ できた','finishEdit()','on'):nav('book','まなぶ','study()')+(purchases().length?nav('basket','かご '+purchases().length,'kitchenHelp()','on'):'')+nav('shop','しょうてんがい','toTown()')+(r.kind===5?nav('chair','かぐや','Garden.shop()'):r.kind===2?nav('chair','かぐや','Spa.shop()')+nav('basket','バスボール','Bath.menu()'):nav('chair','かぐや',tour?'shop(0)':'shop(3)'))+nav('room','もようがえ','decorate()')
 }
 function safe(s){return s.replace(/[&<>"']/g,'')}
 function heading(s){return '<header>'+wallet()+'<strong>'+s+'</strong><button aria-label="とじる" class="close" onclick="home()">×</button></header>'}
@@ -1328,7 +1413,15 @@ function drawTeddy43(v){
  let X=x+w*[.13,-.22,-.13,.22][v.a],Y=y-h*[.24,.25,.33,.25][v.a]
  if(v.id===228){X=x;Y=y-h*.345;s=w*.207}shadow(X,Y,s*.52,9);stamp(g,face(47,0),X,Y,s*.84,s)
 }
-function isFrame23(id){return id>=52&&id<=201}
+// Card numbers are persistent. Only the first 150 use the legacy frame IDs.
+const frameOfCard83=Object.freeze([...Array.from({length:150},(_,i)=>52+i),...Array.from({length:150},(_,i)=>1000+i)])
+const cardOfFrame83=new Map(frameOfCard83.map((fid,id)=>[fid,id]))
+function isFrame23(id){return cardOfFrame83.has(id)}
+function migrateCards83(v){
+ if(v.cards==null)v.cards=Array(300).fill(0)
+ if(Array.isArray(v.cards)&&v.cards.length===150)v.cards=v.cards.concat(Array(150).fill(0))
+ return v.cards
+}
 function isCar42(id){return Number.isInteger(id)&&id>=219&&id<=227}
 function lamps42(id){return [
 [[.043,.627],[.142,.703]],[[.04,.53],[.17,.58]],[[.04,.54],[.14,.61]],
@@ -1544,24 +1637,10 @@ catalog.forEach(([name,cost,cells,depth,width,hint],i)=>{
  let f=bounds[i]
  extras[202+i]={name,cost,cells,depth,width,hint,icon:['🪵','🛝','🌳','🌱','⭐','🏡','🌼','⛲','✨'][i],views:[f,f]}
 })
-let selected=null
-function shop(){
- selected=null
- modal('おにわのおみせ',B('🪑 かぐやさん','shop(3)')+' '+B('🌳 おにわへ','Garden.visit()','on')+grid([219,...catalog.map((_,i)=>202+i)].map(id=>tile(id,'Garden.offer').replace('<small>','<small>🪙 '+extras[id].cost+'　')).join('')))
-}
+function shop(){Decor47.shopList(10)}
 function visit(){let n=p.rooms.findIndex(v=>v.kind===5);if(n>=0)enter(n)}
-function offer(id){
- let e=extras[id]
- selected={id,owner:p}
- modal(e.name,'<div class="yard23">'+tile(id,'Garden.offer')+'</div>'+e.hint+'<small>'+e.cells+' × '+e.depth+' マス</small>'+balance(e.cost)+'<p>'+TryFurniture63.action(id,3)+' '+B('もどる','Garden.shop()')+' '+(p.coins>=e.cost?B('🪙 '+e.cost+' で かって おく','Garden.buy()','on'):B('まなぶ','study()'))+'</p>')
-}
-function buy(){
- if(!selected||selected.owner!==p||!isYard23(selected.id))return
- let {id}=selected;selected=null
- if(p.coins<extras[id].cost)return
- visit();if(r.kind!==5)return
- bell(8);windowBuy23(id)
-}
+function offer(id){if(id>=202&&id<=210)Decor47.offerAt(id,10)}
+function buy(){/* Former garden purchase route: no stale purchases. */}
 function cut(v,w,h,points){
  g.save();g.beginPath()
  points.forEach(([u,b],i)=>g[i?'lineTo':'moveTo']((u-.5)*w,(b-1)*h))
@@ -1711,7 +1790,7 @@ function touch(v,t){
 }
 return {shop,offer,buy,visit,render,touch,ride,pose}
 })()
-function windowBuy23(id){buy(id)}
+function windowBuy23(id){if(!isCar42(id))buy(id)}
 function isSpa24(i){return i>=211&&i<=218}
 function isTub(i){return i===22||i===211||i===212}
 function upgradeBath(v){
@@ -1746,23 +1825,9 @@ for(let [id,name,cost,cells,width,...rect] of catalog){
  let f=[32,...rect.map(v=>v*1536/1254)]
  extras[id]={name,cost,cells,width,depth:isTub(id)?3:1,views:[f,f],icon:isTub(id)?'🛁':'🫧'}
 }
-let pending=null
-function shop(){
- pending=null
- let line=a=>'<div class="spa24">'+a.map(([id,,cost])=>tile(id,'Spa.offer').replace('<small>','<small>🪙 '+cost+'　')).join('')+'</div>'
- modal('おふろの かぐ',B('かぐやさん','shop(3)')+' '+B('バスボール','Bath.shop()')+'<div class="groupTitle">ゆったり おふろ　6 × 3 マス　・　ふたりよう</div>'+line(catalog.slice(0,3))+'<div class="groupTitle">おふろの どうぐ</div>'+line(catalog.slice(3)))
-}
-function offer(id){
- let e=extras[id],n=p.rooms.findIndex(a=>a.kind===2)
- pending={id,owner:p,n}
- modal(e.name,'<canvas width="370" height="195" style="max-width:80%" data-preview="'+id+'"></canvas><p>'+e.cells+' × '+e.depth+' マス　・　おふろばに おくよ</p>'+balance(e.cost)+TryFurniture63.action(id,2)+' '+B('もどる','Spa.shop()')+' '+(p.coins>=e.cost?B('🪙 '+e.cost+' で かう','Spa.purchase()','on'):B('まなぶ','study()','on')))
-}
-function purchase(){
- if(!pending||pending.owner!==p||p.coins<extras[pending.id].cost)return
- let {id,n}=pending;pending=null
- if(n>=0&&(street||p.rooms[n]!==r))enter(n)
- buy(id)
-}
+function shop(){Decor47.shopList(6)}
+function offer(id){if(isTub(id)||isSpa24(id))Decor47.offerAt(id,6)}
+function purchase(){/* Former separate bath shop route: no stale purchases. */}
 function render(o,x,y,w,h){
  let t=performance.now(),e=t-(playing.get(o)??-9999)
  shadow(x,y-6,w*.74,18)
@@ -1810,26 +1875,59 @@ function screen(title,body){
  document.querySelectorAll('[data-bath]').forEach(el=>draw(el.getContext('2d'),+el.dataset.bath,100,84,161))
 }
 function stockGrid(buying){
- return '<div class="balls23">'+names.map((s,i)=>btn(icon(i)+s+'<small>'+(buying?'🪙 50 ・ ':'')+state().stock[i]+'こ あるよ</small>',(buying?'offer(':'chooseBall(')+i+')',!buying&&state().stock[i]?'on':'')).join('')+'</div>'
+ return '<div class="balls23">'+names.map((s,i)=>btn(icon(i)+s+'<small>'+(buying?'🪙 50 ・ ':'')+state().stock[i]+'こ あるよ</small>'+(!buying?'<small>'+(state().stock[i]?'タッチで つかう':'おもちゃやへ')+'</small>':''),(buying?'offer(':'chooseBall(')+i+')',!buying&&state().stock[i]?'on':'')).join('')+'</div>'
 }
 function shop(){
- screen('バスボールやさん','<strong>1こ 🪙 50　・　なかから 1ぴき でてくるよ</strong>'+stockGrid(true)+btn('📖 ずかん　'+num()+' / 12','album()')+' '+btn('🛁 おふろへ','go()','on')+' '+(street?B('おもちゃやさん','toyShop()'):B('とじる','home()')))
+ if(!actualShop90(7))return
+ screen('おもちゃやさん：バスボール','<strong>1こ 🪙 50　・　なかから 1ぴき でてくるよ</strong>'+stockGrid(true)+btn('📖 ずかん　'+num()+' / 12','album()')+' '+btn('🛁 おふろへ','go()','on')+' ' +B('おもちゃやさん','toyShop()'))
 }
 function lineup(i){
  return '<div class="line23">'+sets[i].map(v=>'<div>'+icon(v+4)+'<small>'+pets[v]+'</small></div>').join('')+'</div>'
 }
-function offer(i){
- screen(names[i]+'の バスボール','この なかの どれかが でるよ'+lineup(i)+'<small>おなじ こが でることも あるよ</small>'+balance(50)+(p.coins>=50?btn('🪙 50 で かう','buy()','on'):'')+' '+btn('もどる','shop()'))
- ticket={owner:p,i,buy:true}
+function playing86(){return ticket?.owner===p&&ticket?.el?.isConnected}
+ function goShop90(i){
+  if(playing86()||tour)return
+  if(!actualShop90(7)){
+   if(!street)toTown()
+   if(!street)return
+   Lane.cancelHeld88();delete street.recipe65
+   arriveShop88(street,7)
+  }
+  toyShop();if(names[i])offer(i);else shop()
+ }
+function offer(i,fromBath=false){
+ if(playing86()||!actualShop90(7)||!names[i])return
+ let ready=!!targetTub86()
+ screen(names[i]+'の バスボール','この なかの どれかが でるよ'+lineup(i)+'<small>おなじ こが でることも あるよ</small>'+balance(50)+'<div class="offer86">'+(p.coins>=50?btn('🪙 50 で かう','buy()','on')+(ready?btn('🛁 50で かってすぐ つかう','buyUse86()','on'):''):'')+'</div>'+(!ready?'<p>すぐ つかうには おうちに おふろを おいてね。</p>':'')+btn('もどる','shop()'))
+ ticket={owner:p,i,buy:true,at:street,screen:$('panel').firstElementChild}
 }
 function buy(){
- if(!ticket?.buy||ticket.owner!==p||p.coins<50)return
+ if(!ticket?.buy||ticket.owner!==p||!actualShop90(7)||ticket.at!==street||!ticket.screen?.isConnected||p.coins<50)return
  let i=ticket.i;ticket=null;p.coins-=50;state().stock[i]++;save();hud();bell(7)
  screen('バスボールを かったよ','<div class="prize23">'+icon(i)+'</div>'+names[i]+'　'+state().stock[i]+'こ<p>'+btn('🛁 おふろへ','go()','on')+' '+btn('おみせへ','shop()')+'</p>')
 }
 let chosenTub
 function selectTub(o){chosenTub=o}
 function tub(){return r.things.includes(chosenTub)?chosenTub:r.things.find(o=>isTub(o.id))}
+function targetTub86(){
+ if(!p||!Array.isArray(p.rooms))return null
+ let i=p.rooms.findIndex(a=>a.things.includes(chosenTub)&&isTub(chosenTub?.id))
+ if(i>=0)return {i,o:chosenTub}
+ i=p.rooms.indexOf(r)
+ if(i>=0&&!street&&r.things.some(o=>isTub(o.id)))return {i,o:r.things.find(o=>isTub(o.id))}
+ i=p.rooms.findIndex(a=>a.kind===2&&a.things.some(o=>isTub(o.id)))
+ if(i<0)i=p.rooms.findIndex(a=>a.things.some(o=>isTub(o.id)))
+ return i<0?null:{i,o:p.rooms[i].things.find(o=>isTub(o.id))}
+}
+function buyUse86(){
+ if(!ticket?.buy||ticket.owner!==p||!actualShop90(7)||ticket.at!==street||!ticket.screen?.isConnected||p.coins<50)return
+ let i=ticket.i,target=targetTub86();ticket=null
+ if(!target){offer(i);return note('まずは おふろを おこう！')}
+ if(street||p.rooms[target.i]!==r)enter(target.i)
+ if(!r.things.includes(target.o)||street||!isTub(target.o.id))return note('おふろを えらんでね')
+ chosenTub=target.o
+ startUse86(i,true)
+}
 function floats(){
  let o=tub()
  if(!o||street)return go()
@@ -1875,56 +1973,74 @@ function menu(){
  let other=p.rooms.findIndex(a=>a!==r&&a.things.some(o=>isTub(o.id)))
  let help=tub()?'おふろに いれる いろを えらんでね':other>=0?roomName(other)+' に おふろが あるよ':'まずは おふろを おこう！'
  let id=p.bag.find(isTub),put=(other>=0?btn('🛁 '+roomName(other)+'へ','go()','on'):'')+(id?B('🛁 '+extras[id].name+'を おく','place('+id+')','on'):'')
- screen('バスボール',B('🛁 おふろの かぐ','Spa.shop()')+' '+(tub()?B('おふろに はいる','invite25(Bath.tub(),performance.now(),true)','on')+' '+btn('🦆 おもちゃを うかべる','floats()','on'):'')+'<p>'+help+'</p>'+(tub()?stockGrid(false):'<p>'+put+'</p>')+btn('🛍 かいにいく','shop()')+' '+btn('📖 ずかん　'+num()+' / 12','album()')+' '+B('とじる','home()'))
+ screen('バスボール',B('🛁 おふろの かぐ','Spa.shop()')+' '+(tub()?B('おふろに はいる','invite25(Bath.tub(),performance.now(),true)','on')+' '+btn('🦆 おもちゃを うかべる','floats()','on'):'')+'<p>'+help+'</p>'+(tub()?stockGrid(false):'<p>'+put+'</p>')+btn('🛍 おもちゃやへ かいにいく','goShop90()')+' '+btn('📖 ずかん　'+num()+' / 12','album()')+' '+B('とじる','home()'))
 }
 function album(){
- screen('おふろずかん　'+num()+' / 12','<div class="bathbook23">'+sets.map((a,i)=>'<div class="set23" style="--paint:'+colors[i]+'">'+names[i]+a.map(v=>state().found[v]?btn(icon(v+4)+'<small>'+pets[v]+' ×'+state().found[v]+'</small>','detail('+v+')'):'<div class="hidden23">？</div>').join('')+'</div>').join('')+'</div>'+btn('バスボール','go()')+' '+btn('おみせ','shop()')+' '+B('とじる','home()'))
+ screen('おふろずかん　'+num()+' / 12','<div class="bathbook23">'+sets.map((a,i)=>'<div class="set23" style="--paint:'+colors[i]+'">'+names[i]+a.map(v=>state().found[v]?btn(icon(v+4)+'<small>'+pets[v]+' ×'+state().found[v]+'</small>','detail('+v+')'):'<div class="hidden23">？</div>').join('')+'</div>').join('')+'</div>'+btn('バスボール','go()')+' '+btn('おもちゃやへ','goShop90()')+' '+B('とじる','home()'))
 }
 function detail(v){
  if(!state().found[v])return
  screen(pets[v],'<div class="prize23">'+icon(v+4)+'</div>'+names[sets.findIndex(a=>a.includes(v))]+'の バスボール　・　'+state().found[v]+'こ<p>'+(!street&&tub()?btn('🦆 うかべる','floats()'):'')+btn('ずかんに もどる','album()','on')+'</p>')
 }
 function chooseBall(i){
- if(!tub())return menu()
- if(!state().stock[i])return offer(i)
- screen('おふろに いれる？','<div class="prize23">'+icon(i)+'</div><p>'+names[i]+'　'+state().stock[i]+'こ → '+(state().stock[i]-1)+'こ</p>'+btn('🫧 1こ つかう','use()','on')+' '+btn('やめる','menu()'))
- ticket={owner:p,i,use:true}
+ if(playing86()||!names[i])return
+ if(!tub()||street)return go()
+ if(!state().stock[i])return goShop90(i)
+ startUse86(i,false)
 }
-function use(){
- if(!ticket?.use||ticket.owner!==p||!tub()||street||!state().stock[ticket.i])return
- let i=ticket.i;ticket=null
- let d=state(),v=choose(sets[i]),fresh=!d.found[v]
- d.stock[i]--;d.found[v]++;save();bell(3)
- let who=(animals.find(o=>o.sit===tub())||active||animals[0]).bunny?0:1
- screen('しゅわ しゅわ …','<canvas id="fizz23" width="740" height="422"></canvas><br>'+btn('なかみを みる','prize()','on'))
- let el=$('fizz23'),cx=el.getContext('2d'),start=performance.now()
- ticket={owner:p,v,fresh,el}
+function use(i){chooseBall(i)}
+function startUse86(i,purchased){
+ if(playing86()||!names[i]||!tub()||street||(purchased?p.coins<50:!state().stock[i]))return
+ let d=state(),v=choose(sets[i]),fresh=!d.found[v],o=tub()
+ // The purchased ball is used immediately; decrement coin or stock and credit the same revealed collectible once, in a single save.
+ if(purchased)p.coins-=50
+ else d.stock[i]--
+ d.found[v]++;save();hud();bell(3)
+ let who=(animals.find(a=>a.sit===o)||active||animals[0]).bunny?0:1,pair=animals.filter(a=>a.sit===o).length===2
+ screen('しゅわ しゅわ …','<canvas id="fizz23" width="740" height="422" role="button" aria-label="タッチで なかみを みる" tabindex="0"></canvas><p class="fizzHint86">タッチで いつでも なかみを みられるよ</p>'+btn('なかみを みる','prize()','on'))
+ let el=$('fizz23'),cx=el.getContext('2d'),start=performance.now(),last=-100
+ ticket={owner:p,i,v,fresh,el,o}
+ el.addEventListener('click',prize)
+ el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();prize()}})
  function tick(now){
- if(!el.isConnected||ticket?.el!==el)return
- let t=clamp((now-start)/3000,0,1)
- fizz(cx,i,v,who,t)
- if(t<1)requestAnimationFrame(tick);else prize()
+  if(!el.isConnected||ticket?.el!==el||ticket.owner!==p)return
+  let t=clamp((now-start)/3700,0,1)
+  if(now-last>=32||t===1){fizz(cx,i,v,who,t,pair,o,fresh);last=now}
+  if(t<1)requestAnimationFrame(tick);else prize()
  }
  requestAnimationFrame(tick)
 }
-function fizz(c,i,v,who,t,pair=animals.filter(a=>a.sit===tub()).length===2){
+function fizz(c,i,v,who,t,pair=animals.filter(a=>a.sit===tub()).length===2,o=tub(),fresh=false){
  scene22(c,2,740,422)
- stamp(c,face(tub()?.id??22,0),370,413,640,302)
+ stamp(c,face(o?.id??22,0),370,413,640,302)
  bathCast32(c,pair)
- c.save();c.globalAlpha=.75*Math.min(1,t*4);c.fillStyle=colors[i];c.beginPath();c.ellipse(370,218,231,29,.04,0,2*pi);c.fill();c.restore()
- if(t<.72)draw(c,i,pair?370:470,60+Math.min(1,t*5)*154,92*(1-Math.max(0,t-.2)/.52))
- for(let j=0;j<54;j++){
- let a=(t*1.9+j*.618)%1,x=370+Math.sin(j*73)*198+Math.sin(a*7)*12,y=220-a*(48+(j*17)%155)
- c.save();c.globalAlpha=Math.sin(a*pi)*Math.min(1,t*4)*(1-t*.55);c.beginPath();c.arc(x,y,4+j%13,0,pi*2);c.fillStyle=j%2?colors[i]+'aa':'#ffffff99';c.fill();c.strokeStyle='white';c.lineWidth=2;c.stroke();c.restore()
+ let px=pair?370:465,py=211,q=clamp((t-.19)/.35,0,1),foam=clamp((t-.21)/.25,0,1),rise=clamp((t-.71)/.25,0,1),smooth=x=>x*x*(3-2*x)
+ // Tint the water in a slow ripple from the ball, then let the colour drift around the tub.
+ c.save();c.beginPath();c.ellipse(370,218,231,29,.04,0,pi*2);c.clip()
+ c.globalAlpha=.56*smooth(q);c.fillStyle=colors[i];c.fillRect(125,184,490,72)
+ for(let k=0;k<6;k++){let phase=t*3+k*.9,x=370+Math.cos(phase)*145,y=218+Math.sin(phase)*13;c.globalAlpha=.21*q*(1-rise*.55);c.fillStyle=k%2?colors[i]:'#fff6';c.beginPath();c.ellipse(x,y,76+k*7,7+k*2,.04,0,pi*2);c.fill()}
+ c.restore()
+ // Ball drop, splash and two soft rings (no sharp flashing).
+ if(t<.25){let u=clamp(t/.20,0,1);draw(c,i,px,49+162*u*u,90*(1-clamp((t-.19)/.06,0,1)*.68))}
+ if(t>=.18&&t<.44){let a=clamp((t-.18)/.26,0,1);c.save();c.globalAlpha=(1-a)*.75;c.strokeStyle='#fff9ee';c.lineWidth=2.4;for(let k=0;k<2;k++){let w=(14+84*a)*(1+k*.45);c.beginPath();c.ellipse(px,py+9,w,4+w*.19,0,0,pi*2);c.stroke()}for(let k=0;k<12;k++){let xx=px+Math.sin(k*8.11)*(34+88*a),yy=py-50*Math.sin(a*pi)*(0.4+(k%5)*.19);c.beginPath();c.ellipse(xx,yy,3+k%3,5+k%3,-.5+Math.sin(k),0,pi*2);c.fillStyle='#f0fbff';c.fill()}c.restore()}
+ // Cloudy emerging silhouette beneath the foam.
+ if(t>.48&&t<.77){let u=smooth(clamp((t-.48)/.25,0,1));c.save();c.globalAlpha=.30*u;draw(c,v+4,px,218-u*31,115*u);c.restore()}
+ for(let j=0;j<92;j++){
+  let a=(t*(j<42?1.15:1.75)+j*.618)%1,x=370+Math.sin(j*73)*203+Math.sin(a*7)*13,y=224-a*(j<42?42+(j*11)%45:50+(j*17)%151),sz=5+j%17
+  c.save();c.globalAlpha=Math.sin(a*pi)*foam*(1-rise*.78)*(j<42?.73:.60);c.beginPath();c.arc(x,y,sz,0,pi*2);c.fillStyle=j%4?colors[i]+'77':'#fff';c.fill();c.strokeStyle='#fffdf3';c.lineWidth=1.6;c.stroke();c.beginPath();c.arc(x-sz*.19,y-sz*.24,Math.max(1.4,sz*.19),0,pi*2);c.fillStyle='#fff';c.fill();c.restore()
  }
- if(t>.61){let u=Math.min(1,(t-.61)*4);draw(c,v+4,pair?370:465,222-u*48-22*Math.sin(pi*u),(pair?140:175)*u)}
+ if(rise>0){let u=smooth(rise),pop=Math.sin(Math.PI*rise);draw(c,v+4,px,215-u*77-20*pop,(pair?146:176)*u)
+  c.save();c.globalAlpha=.9*Math.sin(Math.PI*Math.min(.92,rise));c.fillStyle='#fff1ad'
+  for(let k=0;k<10;k++){let a=k*pi/5+rise*.35,x=px+Math.cos(a)*(50+68*u),y=145+Math.sin(a)*(33+44*u),s=4+(k%3)*2;c.beginPath();c.moveTo(x,y-s);c.lineTo(x+s*.27,y-s*.24);c.lineTo(x+s,y);c.lineTo(x+s*.27,y+s*.24);c.lineTo(x,y+s);c.lineTo(x-s*.27,y+s*.24);c.lineTo(x-s,y);c.lineTo(x-s*.27,y-s*.24);c.closePath();c.fill()}c.restore()
+  if(fresh&&rise>.67){c.save();c.globalAlpha=smooth(clamp((rise-.67)/.24,0,1));c.font='bold 23px sans-serif';c.textAlign='center';c.strokeStyle='#784d24';c.lineWidth=4;c.strokeText('NEW!',px,46);c.fillStyle='#ffefae';c.fillText('NEW!',px,46);c.restore()}
+ }
 }
 function prize(){
- if(ticket?.v===undefined||ticket.owner!==p)return
- let {v,fresh}=ticket;bell(fresh?12:7)
- screen((fresh?'✨ はじめまして！':'また あえたね！'),'<div class="prize23">'+icon(v+4)+'</div><strong>'+pets[v]+'　×'+state().found[v]+'</strong><p>ずかんに のったよ　'+num()+' / 12</p>'+btn('🦆 うかべる','floats()','on')+' '+btn('📖 ずかん','album()','on')+' '+btn('おふろへ','menu()')+' '+B('とじる','home()'))
+ if(ticket?.v===undefined||ticket.owner!==p||!ticket.el?.isConnected)return
+ let {i,v,fresh,o}=ticket;ticket=null;if(r.things.includes(o))chosenTub=o;bell(fresh?12:7)
+ screen((fresh?'✨ はじめまして！':'また あえたね！'),'<div class="prize23">'+icon(v+4)+'</div><strong>'+(fresh?'<span class="new86">NEW!</span>':'')+pets[v]+'　×'+state().found[v]+'</strong><p>ずかんに のったよ　'+num()+' / 12</p>'+(state().stock[i]?btn('🫧 もういっかい（あと '+state().stock[i]+'こ）','chooseBall('+i+')','on'):btn('🪙 50・おもちゃやへ','goShop90('+i+')','on'))+' '+btn('🦆 うかべる','floats()','on')+' '+btn('📖 ずかん','album()','on')+' '+btn('おふろへ','menu()')+' '+B('とじる','home()'))
 }
-return {tub,floats,water,selectTub,pick,toggle,menu,shop,offer,buy,chooseBall,use,prize,album,detail,go,fizz,stock}
+return {tub,floats,water,selectTub,pick,toggle,menu,shop,goShop90,offer,buy,buyUse86,chooseBall,use,prize,album,detail,go,fizz,stock}
 })()
 
 let meal=null
@@ -1962,7 +2078,7 @@ toyData.forEach(([name,cost,icon,x,y,w,h,width],i)=>{
  extras[toyIds[i]]={name,cost,icon,views:[f,f],dims:i<3?[73,73]:[width,width*h/w]}
 })
 function toyShop(id){
- let e=extras[id]
+ let e=toyIds.includes(id)?extras[id]:null
  modal('おもちゃやさん',e?'<div class="single">'+tile(id,'toyShop')+'</div>'+balance(e.cost)+(p.coins<e.cost?'':B('🪙 '+e.cost+' で かう','getToy('+id+')','on'))+' '+B('もどる','toyShop()'):B('ガチャガチャ　🪙 200','G44.lobby()','on')+' '+B('🫧 バスボール　🪙 50','Bath.shop()','on')+'<p>おうちに おいて タッチで あそぼう！</p>'+grid(toyIds.map(n=>tile(n,'toyShop').replace('<small>','<small>🪙 '+extras[n].cost+'　')).join('')))
 }
 function balance(cost){return cost?'<div>🪙 '+(p.coins>=cost?p.coins+' − '+cost+' ＝ '+(p.coins-cost)+' まい のこるよ':'あと '+(cost-p.coins)+' まい で かえるよ')+'</div>':''}
@@ -2189,7 +2305,7 @@ function wear(k,u,j){
  clothes32(u)[k]=j;active=animals.find(a=>a.who32===u);bell(9);home();note('✨ '+styles[k][j]+' に したよ！')
 }
 function getToy(id){
- if(p.coins<extras[id].cost)return
+ if(!toyIds.includes(id)||p.coins<extras[id].cost)return
  p.coins-=extras[id].cost;p.bag.push(id);save();bell(7)
  modal('🎁 '+extras[id].name,'<p>もようがえ → もちもの に いれたよ！</p>'+B('🏠 かえる','goShop(0)')+' '+B('もっと みる','toyShop()')+' '+B('しょうてんがい','home()'))
 }
@@ -2216,14 +2332,25 @@ function animateToy(o,w,h,tick=performance.now()){
 }
 
 const Cards=(()=>{
-const series=['もりのなかまたち','うみのだいぼうけん','まほうのおしろ'],inks=['#236345','#125080','#713764'],marks=['🌳','🐬','🏰'],cover=[0,77,100],ranks=['N','R','SR','UR','SSR']
-const titles=["もりのおちゃかい","くまのどくしょ","どんぐりひろい","りんごがり","きのこみっけ","ねこのけいと","おはなにおみず","だいすきチーズ","あらいぐまのあさ","あめのひよこ","うさぎのパンや","くまのシェフ","りすのゆうびん","きつねのはなや","ねずみのしたてや","たきびのよる","しかとばら","ふくろうせんせい","パンダのなえぎ","ひつじのあみもの","はなのブランコ","つりびより","きつねのカメラ","ジャムづくり","かえるのバンジョー","さくらびより","もみじのぼうし","ゆきのマフラー","ひまわりのたね","まじょのぼうし","いちごのかご","おたんじょうび","きつねサンタ","ゆきだるま","あかりのおまつり","はなのガラスやね","ねこのハープ","あかいひこうき","よるのランタン","そらのききゅう","ほしぞられっしゃ","ひみつのとしょかん","なつのはなび","かぼちゃのばしゃ","ひかりのこじか","おうごんのきのみ","くものてんし","つきのおちゃかい","オーロラのよる","にじのやくそく","うさぎのすいへい","くまのうきわ","イルカのジャンプ","ラッコのかいがら","あざらしのこ","くじらのふんすい","こおりのうえ","とうだいのとり","タツノオトシゴ","うみがめのたび","しましまさかな","たこのぼうし","ヤドカリのいえ","ピンクのヒトデ","ゆらゆらクラゲ","すなのおしろ","うみのパラソル","なみのりいぬ","すいかのおやつ","くまのボート","うみのゆうびん","カニのバケツ","あおいさかな","ココナッツジュース","セイウチせんちょう","うさぎダイバー","たからのちず","きつねのぼうえんきょう","ちいさなヨット","みなとのカモメ","ペンギンかいぞく","しんじゅのひかり","きいろいせんすいかん","ボールのきょくげい","たこのおんがくかい","さんごのおしろ","うみがめのしんでん","にんぎょねこ","きんいろのかぎ","ほしをおよぐくじら","たからばこのなか","しんじゅのおうひ","ひかるマンタ","さんごのひめ","くまのだいこうかい","うみのおうさま","にんぎょうさぎ","つきよのイルカ","おうごんのりゅう","うみのとし","うさぎひめ","くまのきし","きつねのはねぼうし","おしろのかぎ","ばらのにわ","ものしりふくろう","かえるのおうじ","こいぬのたいこ","ねこのバイオリン","おしろのてがみ","おしろのケーキ","くまのかじや","ふしぎなくすり","ねずみのししょ","はりねずみのゆみ","あかちゃんドラゴン","ひよこのようせい","ユニコーン","はとのおつかい","まほうのぼうし","すいしょうだま","そらとぶほうき","ねこのつえ","まほうのほん","あらいぐまのくすり","ぶとうかい","おうさまのマント","しろのふんすい","ダイヤのりす","とけいばん","ふくろうまどうし","ひつじのようせい","うかぶろうそく","すみれのドラゴン","こいぬのたて","あおいまほう","そらとぶじゅうたん","ひのとり","ペガサス","ほうせきのつの","ライオンおう","きんのドレス","みかづきのつえ","ガラスのばしゃ","ふたごのドラゴン","ほしのうさぎひめ","おうごんのきし","にじのドラゴン","はなのユニコーン","くものうえのおしろ"]
+const series=['もりのなかまたち','うみのだいぼうけん','まほうのおしろ','おかしのくに','きょうりゅうのせかい','うちゅうのたび'],inks=['#236345','#125080','#713764','#a93758','#397348','#213974'],marks=['🌳','🐬','🏰','🍓','🦕','🚀'],cover=[0,77,100,150,200,250],ranks=['N','R','SR','UR','SSR']
+const titles=["もりのおちゃかい","くまのどくしょ","どんぐりひろい","りんごがり","きのこみっけ","ねこのけいと","おはなにおみず","だいすきチーズ","あらいぐまのあさ","あめのひよこ","うさぎのパンや","くまのシェフ","りすのゆうびん","きつねのはなや","ねずみのしたてや","たきびのよる","しかとばら","ふくろうせんせい","パンダのなえぎ","ひつじのあみもの","はなのブランコ","つりびより","きつねのカメラ","ジャムづくり","かえるのバンジョー","さくらびより","もみじのぼうし","ゆきのマフラー","ひまわりのたね","まじょのぼうし","いちごのかご","おたんじょうび","きつねサンタ","ゆきだるま","あかりのおまつり","はなのガラスやね","ねこのハープ","あかいひこうき","よるのランタン","そらのききゅう","ほしぞられっしゃ","ひみつのとしょかん","なつのはなび","かぼちゃのばしゃ","ひかりのこじか","おうごんのきのみ","くものてんし","つきのおちゃかい","オーロラのよる","にじのやくそく","うさぎのすいへい","くまのうきわ","イルカのジャンプ","ラッコのかいがら","あざらしのこ","くじらのふんすい","こおりのうえ","とうだいのとり","タツノオトシゴ","うみがめのたび","しましまさかな","たこのぼうし","ヤドカリのいえ","ピンクのヒトデ","ゆらゆらクラゲ","すなのおしろ","うみのパラソル","なみのりいぬ","すいかのおやつ","くまのボート","うみのゆうびん","カニのバケツ","あおいさかな","ココナッツジュース","セイウチせんちょう","うさぎダイバー","たからのちず","きつねのぼうえんきょう","ちいさなヨット","みなとのカモメ","ペンギンかいぞく","しんじゅのひかり","きいろいせんすいかん","ボールのきょくげい","たこのおんがくかい","さんごのおしろ","うみがめのしんでん","にんぎょねこ","きんいろのかぎ","ほしをおよぐくじら","たからばこのなか","しんじゅのおうひ","ひかるマンタ","さんごのひめ","くまのだいこうかい","うみのおうさま","にんぎょうさぎ","つきよのイルカ","おうごんのりゅう","うみのとし","うさぎひめ","くまのきし","きつねのはねぼうし","おしろのかぎ","ばらのにわ","ものしりふくろう","かえるのおうじ","こいぬのたいこ","ねこのバイオリン","おしろのてがみ","おしろのケーキ","くまのかじや","ふしぎなくすり","ねずみのししょ","はりねずみのゆみ","あかちゃんドラゴン","ひよこのようせい","ユニコーン","はとのおつかい","まほうのぼうし","すいしょうだま","そらとぶほうき","ねこのつえ","まほうのほん","あらいぐまのくすり","ぶとうかい","おうさまのマント","しろのふんすい","ダイヤのりす","とけいばん","ふくろうまどうし","ひつじのようせい","うかぶろうそく","すみれのドラゴン","こいぬのたて","あおいまほう","そらとぶじゅうたん","ひのとり","ペガサス","ほうせきのつの","ライオンおう","きんのドレス","みかづきのつえ","ガラスのばしゃ","ふたごのドラゴン","ほしのうさぎひめ","おうごんのきし","にじのドラゴン","はなのユニコーン","くものうえのおしろ"].concat(["いちごタルト工房", "はちみつパンケーキ", "ハートのクッキー", "ねこのマカロン", "りすのモンブラン", "ミントアイス屋さん", "プリンのひよこ", "森のアップルパイ", "チョコの噴水", "ブルーベリー摘み", "ソーダの海", "わたあめひつじ", "焼きたてワッフル", "ドーナツ浮き輪", "虹色キャンディ", "シュークリームのおうち", "コアラの板チョコ", "ゼリーの傘", "いちごショート", "マシュマロココア", "三日月クッキー", "こぶたのジャム", "虹のかき氷", "キャンディの木", "カップケーキ便", "花咲くお茶会", "こじかの桃ゼリー", "ビスケットブランコ", "お菓子のピアノ", "キャラメルの川", "クッキー機関車", "氷のすべり台", "もみじカフェ", "ドーナツ飛行機", "抹茶パフェ", "ティーカップ気球", "花菓子の妖精", "星砂糖の魔法使い", "マカロン姫", "バナナボート", "いちごドラゴン", "砂糖菓子のバレエ", "金のスプーン王", "わた雲ユニコーン", "チョコの滝探検", "カラメルの不死鳥", "宝石ゼリー湖の白鳥", "いちご灯りの大行進", "チョコの海の船長", "アイス宮殿の女王", "シダにごあいさつ", "朝の水飲み場", "花とステゴサウルス", "翼竜の見晴らし台", "殻からこんにちは", "うさぎ探検隊", "くまの化石発掘", "木の実をぱくり", "こけのベッド", "水しぶきの首長竜", "ちょうちょを追って", "若葉のごちそう", "たまごのねずみ", "岩場の石頭", "夕色の背びれ", "ひまわりと三本角", "きつねのこはく", "はじめての羽ばたき", "小川のアンモナイト", "雪山のマンモス", "りすの古地図", "きのこの森で", "ハスの葉ランチ", "翼竜の魚釣り", "星降る夜の誕生", "滝のつり橋", "水晶の三本角", "雲海の巨人", "木の葉のカヌー", "太古の遺跡", "くだもの好きの王者", "真珠の入り江", "虹色の翼", "化石博士", "どろんこ遊び", "ほたるの杖", "オーロラの旅人", "黄金の化石たまご", "りすの空中散歩", "夕焼けのえりまき", "たいまつ探検", "地底湖のウーパールーパー", "若葉の王さま", "月夜の白い巨人", "火山を越えて", "黄金の三本角", "光る花の谷", "虹の滝で鼻と鼻", "くまと翼竜の大冒険", "流れ星を見上げて", "くまの月面車", "星の旗を立てよう", "宇宙のレンチ", "三日月のお昼寝", "こいぬの望遠鏡", "きつねのロケット", "ふくろうの星図", "チーズの月", "小惑星ジャンプ", "はりねずみの円盤", "宇宙の芽吹き", "無重力おにぎり", "星雲のまくら", "土星のかえる", "月のたまご", "衛星修理中", "どんぐりカプセル", "星の海のイルカ", "彗星ぎゅっ", "ロボットの友だち", "銀河の写真家", "氷の星のスケート", "太陽のランタン", "みどりの銀河", "お花をどうぞ", "銀河郵便", "星釣りのくま", "黒ねこ宇宙DJ", "月の温室", "星の鉱山", "ロケット整備士", "銀河のパティシエ", "星座の記録係", "火星の天文台", "惑星時計の番人", "土星の輪を越えて", "流星ライダー", "月の庭の女王", "黄金のロボスーツ", "虹のしっぽ", "星空鉄道の車掌", "ワープゲート", "太陽の不死鳥", "地球を抱きしめて", "銀河の白竜", "太陽の守護王", "星雲くらげ", "土星ドックを出航", "うさぎの彗星特急", "星座くじらの旅"])
 const limits=[[20,33,41,46,50],[20,33,42,47,50],[20,34,42,47,50]]
+const cardSheets83=[21,22,23,24,25,26,500,501,502,503,504,505]
+const sheet83=id=>cardSheets83[Math.floor(id/25)]
+const wideSheets83=[506,507,508]
+limits.push([25,35,42,47,50],[25,35,42,47,50],[25,35,42,47,50])
+const odds1={normal:[650,900,960,990,1000],guaranteed:[0,750,930,980,1000]}
+
+
+function oddsText82(cuts){return cuts.map((n,i)=>ranks[i]+' '+((n-(cuts[i-1]||0))/10)+'%').join(' ・ ')}
+
+
+
 const rank=id=>limits[Math.floor(id/50)].findIndex(n=>id%50<n),no=id=>'No.'+String(id+1).padStart(3,'0')
-const own=()=>p.cards||(p.cards=Array(150).fill(0)),total=()=>own().filter(Boolean).length,count=k=>own().slice(50*k,50*k+50).filter(Boolean).length
+const own=()=>migrateCards83(p),total=()=>own().filter(Boolean).length,count=k=>own().slice(50*k,50*k+50).filter(Boolean).length
 const btn=(s,fn,k)=>B(s,'Cards.'+fn,k),row=s=>'<div class="row19">'+s+'</div>'
 function draw(c,id){
- let ctx=c.getContext('2d'),lv=rank(id),i=id%25,im=art[21+Math.floor(id/25)],sw=im.naturalWidth/5,sh=im.naturalHeight/5
+ let ctx=c.getContext('2d'),lv=rank(id),i=id%25,im=art[sheet83(id)],sw=im.naturalWidth/5,sh=im.naturalHeight/5
  ctx.save();ctx.scale(c.width/360,c.height/540)
  function box(x,y,w,h,r,fill,stroke,line=2){
  ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()
@@ -2257,7 +2384,7 @@ function draw(c,id){
  ctx.restore();ctx.restore()
 }
 function gold30(c,id){
- let k=Math.floor(id/50)
+ let k=[0,1,2,1,0,2][Math.floor(id/50)]
  c.save()
  let gold=c.createLinearGradient(0,0,100,525)
  ;['#ab651d','#fff6be','#e3a331','#ffeeba','#ba6718','#fffed9','#d49935'].forEach((v,i)=>gold.addColorStop(i/6,v))
@@ -2277,7 +2404,7 @@ function gold30(c,id){
  c.restore()
  }
  c.beginPath();c.moveTo(167,26);c.lineTo(180,12);c.lineTo(193,26);c.lineTo(180,45);c.closePath();c.fill()
- c.fillStyle=['#147257','#1763a9','#9b3aa7'][k];c.beginPath();c.ellipse(180,27,6,9,0,0,pi*2);c.fill()
+ c.fillStyle=['#147257','#1763a9','#9b3aa7','#cb385c','#378145','#2283bf'][Math.floor(id/50)];c.beginPath();c.ellipse(180,27,6,9,0,0,pi*2);c.fill()
  c.restore()
 }
 function foil30(id,large){
@@ -2286,7 +2413,7 @@ function foil30(id,large){
  let x=n%2?79+(n*7%16):5+(n*9%16)
  spark+='<i style="left:'+x+'%;top:'+(18+(n*23)%65)+'%;animation-delay:-'+(n*.63)+'s;animation-duration:'+(3.5+n%4*.66)+'s"></i>'
  }
- return '<span class="foilGlow30 theme30'+k+'" aria-hidden="true">'+spark+'</span>'
+ return '<span class="foilGlow30 theme30'+[0,1,2,1,0,2][k]+'" aria-hidden="true">'+spark+'</span>'
 }
 function tilt30(node){
  let style=node.style
@@ -2361,7 +2488,11 @@ function wall30(id,i=room,frame=-1,results=false,side=-1){
  let palette=frames30.map(([s,d,m,l],j)=>btn('<i style="border-color:'+d+';background:linear-gradient(135deg,'+l+','+m+')"></i>'+s,'wall30('+[id,i,j,results,side]+')',j===frame?'on':'')).join('')
  let replace=prev&&prev.id!==id
  panel('かべに かざる','<div class="wall30"><div><canvas id="preview30" width="900" height="615"></canvas><div class="options30" style="grid-template-columns:repeat(3,1fr);margin-bottom:.6em">'+walls+'</div><small>'+(side?'まどが みえるよ':'まどが かくれるよ')+'</small><strong>'+titles[id]+'</strong><small>'+(replace?'「'+titles[prev.id]+'」と いれかえるよ。まえの えは アルバムに のこるよ。':'かざる ばしょを えらんでね。')+'</small></div><div><strong>おへや</strong><div class="options30">'+options+'</div><strong>がくの いろ</strong><div class="options30">'+palette+'</div></div></div>'+row(btn('もどる','detail('+[id,results]+')')+(prev?.id===id?btn('かべから はずす','hang30(true)'):'')+btn(replace?'いれかえる':'ここに かざる','hang30()','on')))
- let c=$('preview30').getContext('2d');c.save();c.scale(.75,.75);scene22(c,a.kind,1200,820);painting30(c,a,{id,frame,side});c.restore()
+ let preview=$('preview30'),n=views29[id][0]
+ function paintPreview83(){if(!preview.isConnected)return;let c=preview.getContext('2d');c.save();c.scale(.75,.75);scene22(c,a.kind,1200,820);painting30(c,a,{id,frame,side});c.restore()
+ }
+ paintPreview83()
+ if(art[n].pending58)loadArt58(n).then(ok=>{if(ok)paintPreview83()})
 }
 function hang30(remove=false){
  let q=draft30;if(!q)return
@@ -2379,21 +2510,36 @@ function panel(title,body){
  $('panel').innerHTML='<article class="cards19" role="dialog" aria-modal="true">'+heading(title)+body+'</article>'
  document.querySelectorAll('[data-collect]').forEach(c=>draw(c,+c.dataset.collect))
 }
+const first84=()=>own().slice(0,150).filter(n=>n>0).length
+const unlocked84=()=>p.stock84===true&&first84()>=120
+const available84=id=>id<150||unlocked84()
+function due84(){return street?.shop===8&&!tour&&!p.unsealing&&p.stock84!==true&&first84()>=120}
+function arrival84(){
+ if(!due84())return false
+ p.stock84=true;save();return true
+}
+function progress84(){
+ let n=first84()
+ return '<div class="progress84">第1弾　'+n+' / 150 しゅるい　'+(n<120?'あと <strong>'+(120-n)+'</strong> しゅるいで 第2弾！':'第2弾が にゅうか！ カードやさんへ いこう！')+'<progress value="'+Math.min(n,120)+'" max="120"></progress></div>'
+}
 function shop(){
+ if(due84())return Shops36.open()
  if(p.unsealing)return resume()
- panel('カードやさん','<b>ひとつ えらんでね　・　5まい いり</b><div class="rack19">'+series.map((s,k)=>btn(pack(k)+'🪙 100<small>'+count(k)+' / 50 しゅるい</small>','offer('+k+')')).join('')+'</div><b>⭐ かならず 1まいは レアいじょう！</b>'+row(btn('📖 アルバム　'+total()+' / 150','album()','on')+btn('🔄 こうかん','exchange()')+B('もどる','home()'))+'<details><summary>カードの でる わりあい</summary>1〜4まいめ　N 65% ・ R 25% ・ SR 7% ・ UR 2.5% ・ SSR 0.5%<br>5まいめ　R 75% ・ SR 20% ・ UR 4% ・ SSR 1%<br>おなじ カードが でることも あるよ。ゲームの コインだけで あそべます。</details>')
+ panel('カードやさん',(unlocked84()?'':progress84())+'<b>ひとつ えらんでね　・　5まい いり</b><div class="rack19">'+series.map((s,k)=>!available84(50*k)?'<button disabled class="lock84"><span class="pack83">第2弾</span>'+pack(k)+'🔒<small>第1弾 120種から</small></button>':btn('<span class="pack83">第'+(k<3?1:2)+'弾</span>'+pack(k)+'🪙 100<small>'+count(k)+' / 50 しゅるい</small>','offer('+k+')')).join('')+'</div><b>⭐ かならず 1まいは レアいじょう！</b>'+row(btn('📖 アルバム　'+total()+' / 300','album()','on')+btn('🔄 こうかん','exchange()')+B('もどる','home()'))+'<details><summary>カードの でる わりあい</summary>1〜4まいめ　'+oddsText82(odds1.normal)+'<br>5まいめ　'+oddsText82(odds1.guaranteed)+'<br>おなじ カードが でることも あるよ。ゲームの コインだけで あそべます。</details>')
 }
 function offer(k){
+ if(!available84(k*50))return shop()
  if(p.unsealing)return resume()
  panel(series[k],'<div class="scene19 offer19">'+pack(k)+'<div class="side19"><strong>5まい いり　🪙 100</strong>レアいじょう 1まい かくてい'+balance(100)+(p.coins>=100?btn('100 で かう','buy('+k+')','on'):B('🏠 おうちへ','goShop(0)'))+btn('もどる','shop()')+'</div></div>')
 }
 function roll(k,guarantee){
- let a=rnd(1000),lv=(guarantee?[0,750,950,990,1000]:[650,900,970,995,1000]).findIndex(n=>a<n)
- let start=limits[k][lv-1]||0
- return k*50+start+rnd(limits[k][lv]-start)
+ let lim=limits[k],odds=odds1
+ if(!lim)throw new RangeError('unknown card pack')
+ let a=rnd(1000),lv=(guarantee?odds.guaranteed:odds.normal).findIndex(n=>a<n),start=lim[lv-1]||0
+ return k*50+start+rnd(lim[lv]-start)
 }
 function buy(k){
- if(!street||street.shop!==8||p.unsealing||p.coins<100||![0,1,2].includes(k))return
+ if(!street||street.shop!==8||p.unsealing||p.coins<100||!Number.isInteger(k)||k<0||k>=series.length||!available84(50*k))return
  let ids=Array.from({length:5},(_,i)=>roll(k,i===4)),fresh=ids.map((id,i)=>!own()[id]&&ids.indexOf(id)===i)
  p.coins-=100;ids.forEach(id=>own()[id]++)
  p.unsealing={ids,fresh,step:0};save();hud();resume()
@@ -2431,7 +2577,7 @@ function result(){
  if(p.unsealing){last={owner:p,...p.unsealing};delete p.unsealing;save()}
  if(!last||last.owner!==p)return album()
  let k=Math.floor(last.ids[0]/50)
- panel('アルバムに いれたよ！','<div class="results19">'+last.ids.map((id,i)=>btn(card(id)+(last.fresh[i]?'<b class="note19">NEW!</b>':''),'detail('+id+',true)','bare19')).join('')+'</div><b>あたらしい カード　'+last.fresh.filter(Boolean).length+'まい</b><p>'+series[k]+'　'+count(k)+' / 50</p>'+row((street?.shop===8?(p.coins>=100?btn('おなじパックを かう　🪙 100','buy('+k+')','on'):'<small>あと '+(100-p.coins)+' まいで もう１パック</small>'):'')+btn('📖 アルバム','album('+k+','+Math.floor(last.ids[0]%50/9)+')')+(street?btn('おみせへ','shop()'):'')+B('とじる','home()')))
+ panel('アルバムに いれたよ！','<div class="results19">'+last.ids.map((id,i)=>btn(card(id)+(last.fresh[i]?'<b class="note19">NEW!</b>':''),'detail('+id+',true)','bare19')).join('')+'</div><b>あたらしい カード　'+last.fresh.filter(Boolean).length+'まい</b><p>'+series[k]+'　'+count(k)+' / 50</p>'+row((street?.shop===8&&available84(k*50)?(p.coins>=100?btn('おなじパックを かう　🪙 100','buy('+k+')','on'):'<small>あと '+(100-p.coins)+' まいで もう１パック</small>'):'')+btn('📖 アルバム','album('+k+','+Math.floor(last.ids[0]%50/9)+')')+(street?btn('おみせへ','shop()'):'')+B('とじる','home()')))
 }
 let current=0,page=0
 function album(k=0,j=0){
@@ -2443,8 +2589,8 @@ function album(k=0,j=0){
  if(!all[id])return btn('<span>'+no(id)+'</span><b>?</b><span>'+ranks[rank(id)]+'</span>','want('+id+',-1,0,true)','pocket19 blank20')
  return btn(card(id)+(heart(id)?'<span class="love20">♥</span>':'')+(all[id]>1?'<span class="note19">×'+all[id]+'</span>':''),'detail('+id+')','bare19')
  }).join('')
- let ctrls=series.map((s,i)=>btn(marks[i]+' '+s+'　'+count(i)+'/50','album('+i+')',k===i?'on':'')).join('')
- panel('アルバム　'+total()+' / 150','<div class="scene19"><div class="book19">'+pockets+'</div><div class="side19"><b>'+(n===50?'🏆 ぜんぶ あつめたよ！':series[k])+'</b><progress value="'+n+'" max="50"></progress>'+B('レシピずかん','Kitchen52.book(0)')+B('ガチャ コレクション','G44.book()','on')+ctrls+row(btn('◀','flip(-1)')+'<b>'+(j+1)+' / 6</b>'+btn('▶','flip(1)'))+row(btn('♥ おきにいり','browse(2)')+(p.unsealing?'':btn('🔄 こうかん','exchange()')))+(p.unsealing?btn('🎁 パックの つづき','resume()','on'):btn('🛍 カードやさん','visit()'))+'</div></div>')
+ let ctrls=series.map((s,i)=>btn(marks[i]+' '+s+'<small>'+count(i)+'/50</small>','album('+i+')',k===i?'on':'')).join('')
+ panel('アルバム　'+total()+' / 300','<div class="scene19"><div class="book19">'+pockets+'</div><div class="side19"><b>'+(n===50?'🏆 ぜんぶ あつめたよ！':series[k])+'</b><progress value="'+n+'" max="50"></progress>'+B('レシピずかん','Kitchen52.book(0)')+B('ガチャ コレクション','G44.book()','on')+'<div class="album83">'+ctrls+'</div>'+row(btn('◀','flip(-1)')+'<b>'+(j+1)+' / 6</b>'+btn('▶','flip(1)'))+row(btn('♥ おきにいり','browse(2)')+(p.unsealing?'':btn('🔄 こうかん','exchange()')))+(p.unsealing?btn('🎁 パックの つづき','resume()','on'):btn('🛍 カードやさん','visit()'))+'</div></div>')
  swipe(document.querySelectorAll('.cards19 .book19')[0],flip,35)
 }
 function flip(d){album(current,(page+d+6)%6)}
@@ -2455,12 +2601,14 @@ for(let i=0;i<4;i++){
  views29[46+i]=[34,x+.003,y+.003,x+.497,y+.497]
 }
 for(let i=0;i<3;i++){
+ wideSheets83.forEach((n,k)=>{views29[197+50*k+i]=[n,0,i/3,1,(i+1)/3]})
  views29[97+i]=[35,.002,[2,511,1018][i]/1536,.998,[505,1012,1534][i]/1536]
  views29[147+i]=[36,.002,[2,513,1028][i]/1536,.998,[507,1022,1534][i]/1536]
 }
 function width43(n,side){return n===34&&!side?228:374}
 function landscape29(c,id){
  let [n,x1,y1,x2,y2]=views29[id],im=art[n]
+ if(im.pending58){loadArt58(n).then(ok=>{if(ok&&c.isConnected)landscape29(c,id)});return}
  let w=(x2-x1)*im.naturalWidth,h=(y2-y1)*im.naturalHeight
  c.width=Math.round(w);c.height=Math.round(h)
  if(n===34)c.classList.add('square43');let ctx=c.getContext('2d')
@@ -2492,8 +2640,8 @@ function detail(id,results=false,portrait=false){
  node.onpointercancel=node.onpointerup=node.onpointerleave=()=>{node.classList.remove('touch19');node.style.removeProperty('--tilt');node.style.removeProperty('--shine')}
 }
 const value20=[1,3,10,30,100],cost20=[5,12,35,90,200]
-const ids20=Array.from({length:150},(_,i)=>i),points=()=>p.cardPoints||0,heart=id=>p.favorites?.includes(id),dupes=()=>ids20.filter(id=>own()[id]>1)
-const missing=()=>ids20.filter(id=>!own()[id]),valid=id=>Number.isInteger(id)&&id>=0&&id<150
+const ids20=Array.from({length:titles.length},(_,i)=>i),points=()=>p.cardPoints||0,heart=id=>p.favorites?.includes(id),dupes=()=>ids20.filter(id=>own()[id]>1)
+const missing=()=>ids20.filter(id=>!own()[id]&&available84(id)),valid=id=>Number.isInteger(id)&&id>=0&&id<titles.length
 const spare=id=>own()[id]-1,bank=()=>'<span class="bank20">✦ '+points()+' pt</span>',back20=()=>btn('📖 アルバム','album('+current+','+page+')')
 const jump=id=>'album('+Math.floor(id/50)+','+Math.floor(id%50/9)+')'
 function exchange(){
@@ -2513,11 +2661,12 @@ function browse(mode,k=-1,j=0){
  const list=all.filter(i=>k<0||Math.floor(i/50)===k),pages=Math.max(1,Math.ceil(list.length/6))
  j=clamp(j,0,pages-1)
  let call=(a,b)=>'browse('+[mode,a,b]+')'
- let nav=row([-1,0,1,2].map(a=>btn(a<0?'ぜんぶ':marks[a]+' '+['もり','うみ','おしろ'][a],call(a,0),a===k?'on':'')).join('')+(mode===2?'':bank()))
+ let nav=row([-1,0,1,2,3,4,5].map(a=>btn(a<0?'ぜんぶ':marks[a]+' '+['もり','うみ','おしろ','おかし','きょうりゅう','うちゅう'][a],call(a,0),a===k?'on':'')).join('')+(mode===2?'':bank()))
  let tiles=list.slice(j*6,j*6+6).map(id=>{
  let v=rank(id),caption=mode===2?'♥ '+no(id):mode===1?cost20[v]+' pt':'×'+own()[id]+'　＋'+value20[v]+' pt'
  return btn((mode===1?secret43(id):card(id))+'<small>'+caption+'</small>',mode===2?'detail('+id+')':mode?'want('+[id,k,j]+')':'give('+[id,k,j]+')','choice20')
  }).join('')
+ if(mode===1&&k>=3&&!unlocked84())return panel('ほしい カード',nav+progress84()+row(btn('カードやさんへ','visit()','on')+btn('こうかんへ','exchange()')))
  let info=['まだ ダブりが ないよ','ここは ぜんぶ あつめたよ！','カードを ひらいて ♡ を おしてね'][mode]
  panel(['ポイントに する','ほしい カード','♥ おきにいり'][mode],nav+(tiles?'<div class="shelf20">'+tiles+'</div>':'<p>'+info+'</p>')+
  row((pages>1?btn('◀',call(k,(j+pages-1)%pages))+ '<b>'+(j+1)+' / '+pages+'</b>'+btn('▶',call(k,(j+1)%pages)):'')+(mode===2?back20():btn('こうかんへ','exchange()'))))
@@ -2541,6 +2690,7 @@ return '<span class="tc19 '+cls+'" style="display:grid;place-content:center;back
 function want(to,k=-1,j=0,fromBook=false){
  if(p.unsealing)return resume()
  if(!valid(to)||own()[to])return exchange()
+ if(!available84(to))return panel('第2弾',progress84()+row(btn('カードやさんへ','visit()','on')+btn('もどる',fromBook?jump(to):'browse(1,'+k+','+j+')')))
  let price=cost20[rank(to)],rest=points()-price
  panel('この カードが ほしい？','<div class="scene19 trade20">'+secret43(to,'large19')+'<div class="side19">'+no(to)+' ・ '+ranks[rank(to)]+'<strong>おたのしみ！</strong>'+bank()+
  (rest<0?'あと '+(-rest)+' pt だよ'+btn('ポイントに する','browse(0)'):price+' pt つかうと '+rest+' pt のこるよ'+btn('こうかん する','accept()','on'))+
@@ -2561,8 +2711,8 @@ function friends(j=0){
  let list=offers()
  if(!list.length)return panel('ともだちと こうかん','<p>🐿️　いまは おなじ レアどで こうかん できる カードが ないよ。</p>'+row(btn('ポイントに する','browse(0)')+btn('もどる','exchange()')))
  j=clamp(j,0,list.length-1)
- let [id,to]=list[j],name=['🐿️ りす','🐧 ペンギン','🦉 ふくろう'][Math.floor(to/50)]
- panel(name+' の おさそい','<strong>「1まいずつ こうかん しよう！」</strong><div class="pair20"><div>わたす'+card(id)+'<small>'+titles[id]+'<br>'+own()[id]+'まい → '+spare(id)+'まい</small></div><b>⇄</b><div>もらう'+card(to)+'<small>'+titles[to]+'<br>あたらしい カード！</small></div></div>'+
+ let [id,to]=list[j],name=['🐿️ りす','🐧 ペンギン','🦉 ふくろう','🐰 うさぎ','🦕 きょうりゅう','🐻 くま'][Math.floor(to/50)]
+ panel(name+' の おさそい','<strong>「1まいずつ こうかん しよう！」</strong><div class="pair20"><div>わたす'+card(id)+'<small>'+titles[id]+'<br>'+own()[id]+'まい → '+spare(id)+'まい</small></div><b>⇄</b><div>もらう'+secret43(to)+'<small>'+series[Math.floor(to/50)]+'<br>あたらしい カード！</small></div></div>'+
  row(btn('もどる','exchange()')+(list.length>1?btn('ほかの おさそい','friends('+((j+1)%list.length)+')'):'')+btn('こうかん する','accept()','on')))
  pending20={player:p,id,to,n:1}
 }
@@ -2571,7 +2721,7 @@ function accept(){
  if(!q||q.player!==p||p.unsealing)return
  let {id,to,n,k,j}=q
  if(id!==undefined&&(!valid(id)||!Number.isInteger(n)||n<1||spare(id)<n))return exchange()
- if(to!==undefined&&(!valid(to)||own()[to]|| (id!==undefined?rank(id)!==rank(to):points()<cost20[rank(to)])))return exchange()
+ if(to!==undefined&&(!valid(to)||!available84(to)||own()[to]|| (id!==undefined?rank(id)!==rank(to):points()<cost20[rank(to)])))return exchange()
  if(id!==undefined)own()[id]-=n
  if(to!==undefined)own()[to]=1
  let gain=to===undefined?n*value20[rank(id)]:id===undefined?-cost20[rank(to)]:0
@@ -2587,7 +2737,7 @@ function favorite(id,results=false){
  else p.favorites.push(id)
  save();bell(5);detail(id,results)
 }
-function framed(id){return r.things.find(o=>o.id===52+id)}
+function framed(id){return r.things.find(o=>o.id===frameOfCard83[id])}
 function decorMenu(id,results){
  return btn(heart(id)?'♥ おきにいり':'♡ おきにいり', 'favorite('+[id,results]+')',heart(id)?'on':'')+
  (views29[id]?btn('🖼 かべに かざる','wall30('+[id,room,-1,results]+')','on'):'')+
@@ -2598,7 +2748,7 @@ function display(id){
  if(!valid(id)||!own()[id]||drag||meal||tour)return
  let o=framed(id)
  if(!o){
- o={id:52+id,a:0}
+ o={id:frameOfCard83[id],a:0}
  let found=false
  for(let n=0;n<60;n++){
  let cell=(n+42)%60;o.x=cell%10;o.z=Math.floor(cell/10)
@@ -2612,8 +2762,8 @@ function display(id){
 }
 const prints=new Map()
 function frameCard(o,x,y,w,h){
- let id=o.id-52,pic=prints.get(id)
- if(art[21+Math.floor(id/25)].pending58)return
+ let id=cardOfFrame83.get(o.id),pic=prints.get(id)
+ if(art[sheet83(id)].pending58)return
  if(!pic){pic=document.createElement('canvas');pic.width=240;pic.height=360;draw(pic,id);prints.set(id,pic)}
  let [dark,mid,light]=[['#663210','#bd7740','#ffdc9c'],['#634215','#dfa542','#fff9c7'],['#69333c','#d9858b','#ffe1ce'],['#184645','#4b9383','#caf3cf']][o.a]
  g.save();g.translate(x,y);g.scale(w/96,h/154)
@@ -2646,7 +2796,7 @@ function stall(x){
  rect(-175,550,350,24,'#b56d39');rect(-185,574,370,16,'#794225')
  g.restore()
 }
-return {hit31,wall30,hang30,painting30,scene29,exchange,browse,confirm20,give,want,friends,accept,favorite,display,frameCard,shop,offer,buy,resume,tear,next,result,album,flip,detail,visit,stall,rank,roll,draw,titles}
+return {arrival84,hit31,wall30,hang30,painting30,scene29,exchange,browse,confirm20,give,want,friends,accept,favorite,display,frameCard,shop,offer,buy,resume,tear,next,result,album,flip,detail,visit,stall,rank,roll,draw,titles}
 })()
 
 
@@ -2667,9 +2817,32 @@ function townUI(){if(!tour)return Lane.ui();
  $('topbar').innerHTML='<b>🌳 どんぐり商店街</b>'+wallet()+(tour?'':B('📖 アルバム','Cards.album()','albumBtn'))+nav('basket','かご '+purchases().length,'shoppingBag()')
  $('bar').innerHTML=stores.map((n,i)=>B('<em>'+marks[i]+'</em>'+n,'goShop('+i+')',(street.dest===i||street.dest===null&&Math.abs(street.x-doors[i])<2)?'on':'')).join('')
 }
-function goShop(i){
+function arriveHome87(a){
+ if(!a||street!==a)return
+ const next=a.recipe65
+ a.x=a.goal;a.dest=null;a.rate=0;street=null
+ home();if(tour)guideStep('cook');else if(Number.isInteger(next))Kitchen52.arrive65(next)
+}
+function actualShop90(i){return !!street&&street.shop===i&&street.dest===null&&Math.abs(street.x-doors[i])<2}
+function arriveShop88(a,i){
+ if(!a||street!==a||i<=0)return
+ a.x=doors[i];a.dest=null;a.rate=0;a.cam=clamp(a.x-600,0,tour?3280:3728);a.shop=i
+ $('panel').innerHTML='';townUI();bell(8);shopDoor();if(tour)guideStep('soup')
+}
+function goShop(i,recipe=null){
  if(!street)return
- $('panel').innerHTML='';recipeGame=null;delete street.recipe65;street.dest=i;street.goal=doors[i];townUI()
+ const a=street
+ if(!tour)Lane.cancelHeld88()
+ // A second tap on the same shop skips only that route; ordinary arrival opens the very same shop UI.
+ if(!tour&&i>0&&a.dest===i){arriveShop88(a,i);return}
+ // Tapping home a second time while the homeward walk is active finishes this very same return.
+ if(i===0&&a.dest===0){
+  if(Number.isInteger(recipe))a.recipe65=recipe
+  arriveHome87(a);return
+ }
+ $('panel').innerHTML='';recipeGame=null;delete a.recipe65
+ if(i===0&&Number.isInteger(recipe))a.recipe65=recipe
+ a.dest=i;a.goal=doors[i];townUI()
 }
 function townTap(x,y){if(!tour)return Neighbors46.touch(x,y)||Lane.tap(x,y);
  if(y>610){street.dest=-1;street.goal=clamp(x+street.cam,100,3610);townUI();return}
@@ -2687,8 +2860,8 @@ function streetFrame(t,dt){
  a.dist+=Math.min(Math.abs(d),v)
  if(Math.abs(d)<=v){
  a.x=a.goal;let i=a.dest;a.dest=null;a.rate=0;walking=false;townUI()
- if(i===0){const next=a.recipe65;street=null;home();if(tour)guideStep('cook');else if(Number.isInteger(next))Kitchen52.arrive65(next);return}
- if(i>0){a.shop=i;bell(8);shopDoor();if(tour)guideStep('soup')}
+ if(i===0){arriveHome87(a);return}
+ if(i>0)arriveShop88(a,i)
  }else a.x+=v*a.sign
  }
  a.cam=clamp(a.x-600,0,tour?3280:3728);if(!tour)Lane.draw(t,a);else{
@@ -2943,7 +3116,12 @@ g.globalAlpha=1
 if(e<5100){let span=5100/(meal?.recipe?.needs.length||3),i=Math.max(0,Math.floor(e/span)),a=(e%span)/span;let id=meal?.recipe?.needs[i]?.id??i,side=48*(1-a*.58);stamp(g,sprites[foodIndex52(id)],dx+(i%2?-1:1)*(1-a)*75,dy-52*(1-a)-48*Math.sin(pi*a),side,side)}
 else{x+=x>1000?-90:90;let q=dy-45+Math.sin(e/295)*3;g.shadowColor='#763d2866';g.shadowBlur=9;oval(x,q,57,35,'#fff7dc');g.shadowBlur=0;stamp(g,bowl(),x,q+26,68,56);for(let i of [-1,1])label('✦',x+i*45,q-13+Math.sin(e/145)*6,23,'#ea9921')}
 g.restore()}
-function tile(id,f){if(extras[id]){let e=extras[id];return B('<canvas class="preview" width="250" height="126" data-preview="'+id+'"></canvas>'+e.name+'<small>'+e.icon+((f==='offer'||f==='Decor47.offer')?' 🪙 '+e.cost:'')+'</small>',f+'('+id+')')}let t=Math.floor(id/7),k=id%7;return B('<canvas class="preview" width="250" height="126" data-preview="'+id+'"></canvas>'+items[k]+'<small>'+['🌳','🍓','🌙'][t]+((f==='offer'||f==='Decor47.offer')?' 🪙 '+prices[k]:'')+'</small>',f+'('+id+')')}
+function tile(id,f){
+ const selling=furnitureOffer89(f)
+ if(selling&&retiredFurniture89.has(id))return ''
+ if(extras[id]){let e=extras[id],caption=selling?furnitureCaption89(e):e.icon;return B('<canvas class="preview" width="250" height="126" data-preview="'+id+'"></canvas>'+e.name+'<small>'+caption+(selling?' 🪙 '+e.cost:'')+'</small>',f+'('+id+')')}
+ let t=Math.floor(id/7),k=id%7;return B('<canvas class="preview" width="250" height="126" data-preview="'+id+'"></canvas>'+items[k]+'<small>'+(selling?themeNames89[t]:['🌳','🍓','🌙'][t])+(selling?' 🪙 '+prices[k]:'')+'</small>',f+'('+id+')')
+}
 function previews(){document.querySelectorAll('[data-preview]').forEach(node=>{let id=+node.dataset.preview,c=node.getContext('2d'),k=id%7,t=Math.floor(id/7);if(!ready)return;if(id===22||id===25||id>=31){
  let f=face(id,Number(node.dataset.angle)||0),scale=Math.min((node.height-6)/f[4],(node.width-8)/f[3])
  c.clearRect(0,0,node.width,node.height);stamp(c,f,node.width/2,node.height-3,scale*f[3],scale*f[4]);return
@@ -2976,13 +3154,13 @@ function shop(t){
  const tabs=[...themes,'🌟 あたらしい かぐ']
  let links=(tour?'':B('うりばへ','shop(3)'))+'<div class="shelves">'+[3,0,1,2].map(j=>B(tabs[j],'shop('+j+')',j===t?'on':'')).join('')+'</div>'
  let list=t===3?'<div class="groupTitle">コレクション</div>'+grid(tile(257,'offer'))+'<div class="groupTitle">しんしつ</div>'+grid(tile(228,'offer'))+['📚 べんきょうと おしゃれ','🎵 リビング','🫧 くらしと みずべ'].map((s,k)=>'<div class="groupTitle">'+s+'</div><div class="groupItems">'+[0,1,2,3].map(j=>tile(31+4*k+j,'offer')).join('')+'</div>').join(''):grid((t===0?[257,228,23,24,21,22,25].map(i=>tile(i,'offer')).join(''):'')+items.map((_,k)=>tile(t*7+k,'offer')).join(''))
- modal('かぐやさん',(tour?'':B('🛁 おふろの かぐ','Spa.shop()','on')+' '+B('🌳 にわのみせ','Garden.shop()','on')+' '+B('🫧 バスボール','Bath.shop()'))+links+list+B('🧺 しょうてんがい','toTown()'))
+ modal('かぐやさん',links+list+B('🧺 しょうてんがい','toTown()'))
 }
-function seeProduct(id,angle=0){if(id>=275&&id<=278)return;
+function seeProduct(id,angle=0){if(retiredFurniture89.has(id)||isCar42(id)||id>=275&&id<=278)return;
  let e=extras[id],count=p.bag.filter(i=>i===id).length,placed=p.rooms.reduce((n,room)=>n+room.things.filter(v=>v.id===id).length,0)
- let picture='<div class="showcase"><canvas class="preview" data-preview="'+id+'" data-angle="'+angle+'" width="440" height="316"></canvas>'+(new48(id)||id===228||id===257?'':B(angle?'↶ まえ':'↻ よこ','seeProduct('+id+','+(1-angle)+')'))+'</div>'
- let buyButton=p.coins>=e.cost?B('🪙 '+e.cost+' で かう','buy('+id+')','on'):B('あと '+(e.cost-p.coins)+'まい ・ まなぶ','study()')
- modal(e.name,picture+(p.coins>=e.cost?balance(e.cost):'')+'<p>'+e.icon+' '+e.hint+'</p><small>'+(id===228?'4 × 2':e.cells)+'マス　・　おへやに '+placed+'こ　・　もちものに '+count+'こ</small><p>'+B('もどる','shop(3)')+' '+TryFurniture63.action(id,1,angle)+' '+(count?B('もっているものを おく','place('+id+')')+' ':'')+buyButton+'</p>')
+ let picture='<div class="showcase"><canvas class="preview" data-preview="'+id+'" data-angle="'+angle+'" width="440" height="316"></canvas>'+(new48(id)||id===228||id===257||isYard23(id)||isTub(id)||isSpa24(id)?'':B(angle?'↶ まえ':'↻ よこ','seeProduct('+id+','+(1-angle)+')'))+'</div>'
+ let specialty=isYard23(id)?'おにわ':isTub(id)||isSpa24(id)?'おふろば':'',buyButton=p.coins>=e.cost?B('🪙 '+e.cost+' で かう','buy('+id+')','on'):B('あと '+(e.cost-p.coins)+'まい ・ まなぶ','study()')
+ modal(e.name,picture+(p.coins>=e.cost?balance(e.cost):'')+'<p>'+(e.hint||'')+'</p><small>'+(id===228?'4 × 2':specialty?e.cells+' × '+e.depth:e.cells)+'マス　・　'+(specialty?specialty+'に おくかぐ　・　':'')+'おへやに '+placed+'こ　・　もちものに '+count+'こ</small><p>'+B('もどる','shop(3)')+' '+TryFurniture63.action(id,1,angle)+' '+(count?B('もっているものを おく','placeOwned90('+id+')')+' ':'')+buyButton+'</p>')
 }
 function useProduct(v,t){
  switch(v.id){
@@ -3035,7 +3213,7 @@ const TryFurniture63=(()=>{
  const label=id=>extras[id]?.name||items[id%7]
  const price=id=>extras[id]?.cost??prices[id%7]
  function valid(id){
-  return Number.isInteger(id)&&id>=0&&!(id>=275&&id<=278)&&(!!extras[id]||(id<=20&&![4,5].includes(id%7)))
+  return Number.isInteger(id)&&id>=0&&!isCar42(id)&&!retiredFurniture89.has(id)&&!(id>=275&&id<=278)&&(!!extras[id]||(id<=20&&![4,5].includes(id%7)))
  }
  function roomsFor(id){
   const kind=isYard23(id)||isCar42(id)?5:isTub(id)||isSpa24(id)?2:null
@@ -3146,12 +3324,14 @@ const TryFurniture63=(()=>{
  }
  return {action,open,choose,move,turn,draw,back,commit}
 })()
-function offer(id){if(id>=275&&id<=278)return;if(isTub(id)||isSpa24(id))return Spa.offer(id);if(id>=31)return seeProduct(id);let cost=extras[id]?.cost??(owned(id)?0:prices[id%7]);modal('かぐやさん','<h1>'+themes[tab]+'<br>'+(extras[id]?extras[id].icon+extras[id].name:icons[id%7]+items[id%7])+'</h1>'+(p.coins>=cost?balance(cost):'')+TryFurniture63.action(id)+' '+B('もどる','shop(tab)')+' '+(cost>p.coins?B('あと '+(cost-p.coins)+'まい ・ まなぶ','study()'):B(cost?'🪙 '+cost+' で かう':'つかう','buy('+id+')','on')))}
-function buy(id){if(id>=275&&id<=278)return;if(extras[id]){let cost=extras[id].cost;if(p.coins<cost)return;p.coins-=cost;p.bag.push(id);place(id);return}let k=id%7,t=Math.floor(id/7);if(!owned(id)){if(p.coins<prices[k])return;p.coins-=prices[k];if(k===4)p.walls.push(t);else if(k===5)p.rugs.push(t);else p.bag.push(id)}place(id)}
+function offer(id){if(retiredFurniture89.has(id)||isCar42(id)||id>=275&&id<=278)return;if(isTub(id)||isSpa24(id)||id>=31)return seeProduct(id);let cost=extras[id]?.cost??(owned(id)?0:prices[id%7]);modal('かぐやさん','<h1>'+(themeNames89[tab]||'')+'<br>'+(extras[id]?extras[id].name:items[id%7])+'</h1>'+(p.coins>=cost?balance(cost):'')+TryFurniture63.action(id)+' '+B('もどる','shop(tab)')+' '+(cost>p.coins?B('あと '+(cost-p.coins)+'まい ・ まなぶ','study()'):B(cost?'🪙 '+cost+' で かう':'つかう','buy('+id+')','on')))}
+function specialtyRoom90(id){let kind=isYard23(id)?5:isTub(id)||isSpa24(id)?2:null;return kind===null?room:p.rooms.findIndex(a=>a.kind===kind)}
+function placeOwned90(id){if(!p.bag.includes(id))return;let i=specialtyRoom90(id);if(i<0)return note('おく おへやを つくってね');if(street||i!==room)enter(i);place(id)}
+function buy(id){if(retiredFurniture89.has(id)||isCar42(id)||id>=275&&id<=278)return;if(extras[id]){let cost=extras[id].cost;if(p.coins<cost)return;let i=specialtyRoom90(id);if(i>=0&&(street||i!==room))enter(i);p.coins-=cost;p.bag.push(id);if(i<0){home();note('もちものに しまったよ。おく おへやを つくってね');return}place(id);return}let k=id%7,t=Math.floor(id/7);if(!owned(id)){if(p.coins<prices[k])return;p.coins-=prices[k];if(k===4)p.walls.push(t);else if(k===5)p.rugs.push(t);else p.bag.push(id)}place(id)}
 function decorate(){moves=[];priorLayout=layout();edit=true;sel=null;home();note('かぐを えらんで、みどりの しるしを タッチ！')}
 function finishEdit(){if(drag)return;Home48.step([],0,0);let first=!p.arranged&&priorLayout!==layout();if(first)p.arranged=true;animals.forEach(seat);edit=false;sel=null;home();if(first){bell(10);if(journey().every(Boolean))journal();else note('⭐ もようがえ できたね！')}}
 
-function place(id){if(id>=229&&id<=256)return;if(isYard23(id)&&r.kind!==5)return note('おにわに おいてね');moves=[];if(!edit)priorLayout=layout();let k=id%7;sel=null;edit=true;if(!extras[id]&&(k===4||k===5)){r[k===4?'wall':'rug']=Math.floor(id/7);if(k===4)r.paper47=-1}else{let i=p.bag.indexOf(id);if(i<0)return;let o={id,a:0};for(let n=0;n<60;n++){let j=(n+(isMini44(id)?(id>=253?13:43):id===228?13:isCar42(id)?13:isTub(id)?12:toyIds.includes(id)?52:id>=31?0:25))%60;o.x=j%10;o.z=Math.floor(j/10);if(fits(o)){p.bag.splice(i,1);r.things.push(o);sel=o;break}}if(!sel)note('あきが ないので もちものに しまったよ');else if(id>=31)note('おく ばしょを えらんで「できた」')}home()}
+function place(id){if(retiredFurniture89.has(id)||id>=229&&id<=256)return;if(isYard23(id)&&r.kind!==5)return note('おにわに おいてね');if((isTub(id)||isSpa24(id))&&r.kind!==2)return note('おふろばに おいてね');moves=[];if(!edit)priorLayout=layout();let k=id%7;sel=null;edit=true;if(!extras[id]&&(k===4||k===5)){r[k===4?'wall':'rug']=Math.floor(id/7);if(k===4)r.paper47=-1}else{let i=p.bag.indexOf(id);if(i<0)return;let o={id,a:0};for(let n=0;n<60;n++){let j=(n+(isMini44(id)?(id>=253?13:43):id===228?13:isCar42(id)?13:isTub(id)?12:toyIds.includes(id)?52:id>=31?0:25))%60;o.x=j%10;o.z=Math.floor(j/10);if(fits(o)){p.bag.splice(i,1);r.things.push(o);sel=o;break}}if(!sel)note('あきが ないので もちものに しまったよ');else if(id>=31)note('おく ばしょを えらんで「できた」')}home()}
 function putAway(){
  if(!sel||drag)return
  let i=r.things.indexOf(sel);if(i<0)return
@@ -3559,15 +3739,17 @@ return {material,dim51}
 const Decor47=(()=>{
 const names=[['しっくい','クリーム','はちみつの木','こばな','ギンガム','みずいろの腰板','リボン','ラベンダー','しろと金','おほしさま','にじとくも','どうぶつ','森のこみち','どんぐり','あかレンガ','ほしぞら','うみのなか','ゆきのけっしょう'],['あかるい木','くるみの木','しろい木','ヘリンボーン','だいりせき','テラコッタ','パステル','たたみ','ふわふわ','レンガ']]
 const keys=['paper47','deck47'],labels=['かべがみ','ゆか'],prices=[200,300]
-const groups=[['リビング',[269,270,271,268,267,258,259,260,261,262,1,8,15,0,7,14,24,35,36,37]],['しんしつ',[263,261,228,2,9,16,32,33]],['キッチン',[260,21,23,24,41]],['こどもべや',[266,31,6,13,20,35,257]],['かでん',[267,258,23,36,40]],['インテリア',[272,273,274,264,265,257,34,38,42,3,10,17]],['おふろ・トイレ',[22,25,39,40]],['ラグ・もとの壁',[5,12,19,4,11,18]],['ようしつ',[269,270,271,272,273,274]],['わしつ',[263,264,265,266,267,268,259,260,261,262]]]
+const groups=[['リビング',[269,270,271,268,267,258,259,260,261,262,1,8,15,0,7,14,24,35,36,37]],['しんしつ',[263,261,228,2,9,16,32,33]],['キッチン',[260,21,23,24,41]],['こどもべや',[266,31,6,13,20,35,257]],['かでん',[267,258,23,36,40]],['インテリア',[272,273,274,264,265,257,34,38,42,3,10,17]],['おふろの かぐ',[22,211,212,213,214,215,216,217,218,25,39,40]],['ラグ・もとの壁',[5,12,19,4,11,18]],['ようしつ',[269,270,271,272,273,274]],['わしつ',[263,264,265,266,267,268,259,260,261,262]],['おにわ',[202,203,204,205,206,207,208,209,210]]]
 let target=0,chosen=[],kind=0,fromEdit=false,cat=0,confirming=false
 function shopList(k=0){
  cat=k;tab=0
  let tabs=groups.map(([s],i)=>B(s,'Decor47.shopList('+i+')',k===i?'on':'')).join('')
- let items=groups[k][1].map(id=>tile(id,'Decor47.offer')).join('')
- modal('かぐやさん','<div class="nav47">'+B('かべがみ','Decor47.open(0)','mat47')+B('ゆか','Decor47.open(1)','mat47')+B('おにわ','Garden.shop()')+B('おふろの かぐ','Spa.shop()')+B('バスボール','Bath.shop()')+'</div><div class="cats47">'+tabs+'</div>'+grid(items)+'<div class="nav47">'+B('テーマで さがす','shop(0)')+B('しょうてんがい','toTown()')+'</div>')
+ let items=groups[k][1].filter(id=>!retiredFurniture89.has(id)).map(id=>tile(id,'Decor47.offer')).join('')
+ modal('かぐやさん','<div class="nav47">'+B('かべがみ','Decor47.open(0)','mat47')+B('ゆか','Decor47.open(1)','mat47')+'</div><div class="cats47">'+tabs+'</div>'+grid(items)+'<div class="nav47">'+B('テーマで さがす','shop(0)')+B('しょうてんがい','toTown()')+'</div>')
 }
+function offerAt(id,k){if(!groups[k]?.[1].includes(id))return;cat=k;product(id)}
 function product(id){
+ if(retiredFurniture89.has(id)||isCar42(id))return
  tab=extras[id]?0:Math.floor(id/7)
  offer(id)
  let back=[...$('panel').querySelectorAll('button')].find(b=>b.textContent==='もどる')
@@ -3630,7 +3812,7 @@ function render(keep=false){
  for(let o of r.things.slice().sort((a,b)=>a.z+size(a)[1]-b.z-size(b)[1]))furniture(o)
  }finally{[r,g,sel,edit]=old}
 }
-return {shopList,offer:product,open,change,switchTab,pick,back,reset,commit}
+return {shopList,offer:product,offerAt,open,change,switchTab,pick,back,reset,commit}
 })()
 
 function new48(i){return Number.isInteger(i)&&i>=258&&i<=278}
@@ -3907,7 +4089,7 @@ function choose65(j){
 function goRecipe65(j){
  if(!Number.isInteger(j)||!recipes[j]||!can(j)||tour)return
  if(!street)return arrive65(j)
- goShop(0);street.recipe65=j
+ goShop(0,j)
 }
 function arrive65(j){
  if(!recipes[j]||tour||street||edit||meal)return
@@ -4479,6 +4661,15 @@ sources.push(...["v61/6c928807f48df6ae1b24.webp","v61/401a8e6732f660c67754.webp"
 const partyHats61=sources.length
 sources.push(...["v61/4a33597658773b3fc775.webp","v61/d517a83e56907da01749.webp","v61/b06d85b26844632b6ede.webp","v61/94fc1060964c13d65983.webp","v61/7c566d125f0967386841.webp","v61/6e05f9b400b2172440b7.webp","v61/e50ba6629214cb29bfc2.webp","v61/5bafdced26b9b8507838.webp","v61/d45d0e4d135572f46f5e.webp","v61/5db4f2c91699cd56b1ef.webp","v61/b71a881cc1e305d585e6.webp","v61/272d7d9d205462336a7b.webp","v61/3e3c85a88c791f3295cc.webp","v61/3e966249d558f906537c.webp","v61/56ac94b57a0584497347.webp","v61/d9e516905c49ff520df4.webp","v61/d23aa4d619629b4fe4ea.webp","v61/b92edd69b571320885f8.webp","v61/aae391212168caa38b5f.webp","v61/e6b6cb1c52524b5eeb2d.webp","v61/c138663aaafde31e6468.webp","v61/08c89479d6e3fb483629.webp","v61/55dfaa22703cea890cda.webp","v61/03ed70b38b5204696d5c.webp"])
 const partyHatCrops61=[[133,206,376,321],[143,205,371,326],[136,204,376,324],[121,204,390,331],[139,208,382,340],[118,209,393,336],[113,194,396,344],[121,202,395,367],[115,197,399,343],[99,178,412,356],[106,178,405,364],[100,176,412,359]]
+if(sources[500]!==undefined)throw Error('card art index');sources[500]='v91/donguri2_sweets_01-25.jpg'
+if(sources[501]!==undefined)throw Error('card art index');sources[501]='v91/donguri2_sweets_26-50.jpg'
+if(sources[502]!==undefined)throw Error('card art index');sources[502]='v91/donguri2_dinosaur_01-25.jpg'
+if(sources[503]!==undefined)throw Error('card art index');sources[503]='v91/donguri2_dinosaur_26-50.jpg'
+if(sources[504]!==undefined)throw Error('card art index');sources[504]='v91/donguri2_space_01-25.jpg'
+if(sources[505]!==undefined)throw Error('card art index');sources[505]='v91/donguri2_space_26-50.jpg'
+if(sources[506]!==undefined)throw Error('card art index');sources[506]='v91/donguri2_sweets_SSR_48-50.jpg'
+if(sources[507]!==undefined)throw Error('card art index');sources[507]='v91/donguri2_dinosaur_SSR_48-50.jpg'
+if(sources[508]!==undefined)throw Error('card art index');sources[508]='v91/donguri2_space_SSR_48-50.jpg'
 const artState58=new Map(),artBlank58=document.createElement('canvas')
 artBlank58.width=artBlank58.height=1536
 artBlank58.naturalWidth=artBlank58.naturalHeight=1536
@@ -4586,7 +4777,7 @@ if(isMini44(o.id))return miniSize44(o,x,y,s);if(isTub(o.id))return [x,y+43,extra
 if(isSpa24(o.id)||isYard23(o.id)){let f=face(o.id,0),fw=(widths28[o.id]||extras[o.id].width)*s;return fit28(x,y+16*d,fw,fw*f[4]/f[3],o)}
 if(o.id<21&&k<3){let W=(sw?[150,178,282]:[165,288,266])[k]*s,H=(sw?[194,213,219]:[176,185,260])[k]*s;return fit28(x,y+d*19,W,H,o)}
 if(o.id===44)return fit28(x,y+15,164*s,155*s,o)
-if(o.id===25)return [x,y+14,111*s,162*s];if(o.id>=52)return [x,y+10,96*s,154*s];if(o.id>=43)return [x,y+11,...extras[o.id].dims.map(n=>n*s)];if(o.id>=28)return [x,y+11,(o.id===29?91:74)*s,73*s];if(o.id===23)return [x,y+17,109*s,199*s];if(o.id===24)return [x,y+d*19,(sw?225:314)*s,(sw?210:171)*s];if(extras[o.id])return [x,y+d*19,(sw?162:252)*s,(sw?198:151)*s];return [x,y+d*19,width,h]}
+if(o.id===25)return [x,y+14,111*s,162*s];if(isFrame23(o.id))return [x,y+10,96*s,154*s];if(o.id>=43)return [x,y+11,...extras[o.id].dims.map(n=>n*s)];if(o.id>=28)return [x,y+11,(o.id===29?91:74)*s,73*s];if(o.id===23)return [x,y+17,109*s,199*s];if(o.id===24)return [x,y+d*19,(sw?225:314)*s,(sw?210:171)*s];if(extras[o.id])return [x,y+d*19,(sw?162:252)*s,(sw?198:151)*s];return [x,y+d*19,width,h]}
 function furniture(o,tick=performance.now()){if(new48(o.id))return Home48.paint(o,tick);
 if(push31(o)&&!edit&&animals.some(a=>a.sit===o&&drag?.o!==a))return;
 let [x,y,w,h]=furnishing(o),k=o.id%7,t=Math.floor(o.id/7)
@@ -4596,7 +4787,7 @@ if(o.id===228){
  shadow(x,y-13,w*.56,22)
  g.save();if(sel===o){g.shadowColor='#bfff86';g.shadowBlur=17;label('▼',x,y-h-6,26,'#dcff99')}
  stamp(g,doubleArt43,x,y,w,h);g.restore();return}
-if(isMini44(o.id))return draw45(o,x,y,w,h);if(o.id>=52)return Cards.frameCard(o,x,y,w,h)
+if(isMini44(o.id))return draw45(o,x,y,w,h);if(isFrame23(o.id))return Cards.frameCard(o,x,y,w,h)
 shadow(x,y-7,w*.66,26)
 g.save();g.translate(x,y);if(o.id===25?o.a%2:o.a===3||extras[o.id]&&o.a===2)g.scale(-1,1)
 if(sel===o){g.shadowColor='#caff88';g.shadowBlur=18;oval(0,-6,w*.56,17,'#ccff9b98');label('▼',0,-h-6,26,'#eaff92')}
@@ -4957,7 +5148,7 @@ if(v?.id===228){
  for(let a of free)if(walk(a,v.x,v.z,v,t))ok=true
  if(!ok)note('とおりみちを あけてね')
  return}
-if(isMini44(v?.id))return miniTap44(v,t);if(v?.id>=52)return Cards.detail(v.id-52)
+if(isMini44(v?.id))return miniTap44(v,t);if(isFrame23(v?.id))return Cards.detail(cardOfFrame83.get(v.id))
 if(v?.id>=43){
  playing.set(v,t);approach26(v,t)
  let tune=[[3,3],[-4,3,-4],[0,4,7],[9,7,4,0],[4,7],[0,2,4,5,7,9,11,12],[-7,5,-7,5],[-8,-5,-2,1],[12,9,7,4,0]][v.id-43]
@@ -5422,7 +5613,7 @@ function pair32(){
  modal('ふたりで あそぶよ','<p>なかまを もうひとり えらんでね。</p>'+B('もどる','home()')+' '+B('なかまを えらぶ','cast32()','on'))
 }
 function bathCast32(c,pair){
- let list=animals.filter(o=>o.sit===tub())
+ let list=animals.filter(o=>o.sit===Bath.tub())
  if(!list.length)list=[active||animals[0]]
  list.forEach((o,i)=>{let k=o.bunny?0:1,s=size32(o);stamp(c,spa[k],pair?(i?497:243):287,218,s*(k?202:186),s*(k?147:176))})
 }
@@ -5442,23 +5633,24 @@ const EnglishListen72=(()=>{
  const atShop75=()=>!!shop75&&shop75===street&&street.shop===1
  const exitText75=()=>atShop75()?'← おみせ':mode===2?'← おみせで あそぶ':'← きょうか'
  let owner=null,seq=[],state=0,tiles=[],solved=false,played=false,wrong=-1,voice=null,attempt=0
+ let reward91=0,settled91=false,bonusEarned91=false
  const a=(t,fn,cls='')=>B(t,'EnglishListen72.'+fn,cls)
  const live=()=>p===owner&&!!$('englishListen72')
  function stop(){attempt++;if(voice){voice.pause();voice=null}}
  function playing(){if(voice&&!live())stop();return !!voice&&!voice.paused&&!voice.ended}
  function status(s){const el=$('englishStatus72');if(el)el.textContent=s}
  function menu(){
-  if(tour||!p)return;stop();owner=p;shop75=null;mode=0
-  modal('きいて さがす','<section id="englishListen72" class="englishDone72"><h2>どっちを やってみる？</h2><div class="englishActions72">'+a('ことばだけ','start(0)','on')+a('ことばと かず','start(1)','on')+'</div><p>ことばだけ：えを ひとつ えらぼう<br>ことばと かず：なにが いくつか きこう</p><div class="englishActions72">'+a(exitText75(),'leave()')+'</div></section>');wireClose()
+  if(tour||!p)return;stop();owner=p;shop75=null;mode=0;seq=[];state=0;solved=false;played=false;wrong=-1;reward91=0;settled91=true;missed74.clear()
+  modal('きいて さがす','<div id="englishListen72" class="englishDone72"><h2>どっちを やってみる？</h2><div class="englishActions72">'+a('ことばだけ','start(0)','on')+a('ことばと かず','start(1)','on')+'</div><p>ことばだけ：えを ひとつ えらぼう<br>ことばと かず：なにが いくつか きこう</p><div class="englishActions72">'+a(exitText75(),'leave()')+'</div></div>');wireClose()
  }
- function start(m=mode,store=!!shop75){if(tour||!p)return;stop();owner=p;shop75=store&&street?.shop===1?street:null;mode=m===2?2:m===1?1:0;reviewing74=false;challenge76=false;missed74.clear();seq=shuffle([0,1,2]);state=0;question()}
+ function start(m=mode,store=!!shop75){if(tour||!p)return;stop();owner=p;shop75=store&&street?.shop===1?street:null;mode=m===2?2:m===1?1:0;reviewing74=false;challenge76=false;reward91=0;settled91=false;bonusEarned91=false;missed74.clear();seq=shuffle([0,1,2]);state=0;question()}
  function bonus76(){
   if(!live()||mode!==2||state<seq.length)return
-  stop();challenge76=true;reviewing74=false;missed74.clear();seq=[3];state=0;question()
+  stop();challenge76=true;reviewing74=false;reward91=0;settled91=false;missed74.clear();seq=[3];state=0;question()
  }
  function review74(){
   if(!live()||reviewing74||state<seq.length||!missed74.size)return
-  reviewing74=true;seq=[...missed74];state=0;question()
+  reviewing74=true;reward91=0;settled91=false;seq=[...missed74];state=0;question()
  }
  function question(){
   stop()
@@ -5471,21 +5663,21 @@ const EnglishListen72=(()=>{
    const offer=!reviewing74&&missed74.size>0
    const title=reviewing74?'おさらい できたね！':challenge76?'２しゅるい わたせたね！':mode===2?'３つの ちゅうもん できたね！':'３つ みつけたね！'
    const copy=offer?'むずかしかった もんだいだけ、もういちど きけるよ。':reviewing74?'もういちど きいて、みつけられたね。':'みみで きいて、えで みつけられたね。'
-   modal('きいて さがす','<section id="englishListen72" class="englishDone72"><h2>'+title+'</h2><p>'+copy+'</p><div class="englishActions72">'+
+   modal(mode===2?'こもれび やおや':'きいて さがす','<div id="englishListen72" class="englishDone72"><h2>'+title+'</h2>'+(reward91?'<div class="listenReward91" role="status">🪙 ＋'+reward91+' コイン　'+(mode===2?'おきゅうりょう':'ごほうび')+'</div>':reviewing74?'<small>おさらいは れんしゅうだよ</small>':challenge76?'<small>この ちょうせんの ごほうびは もう もらったよ</small>':'')+'<p>'+copy+'</p><div class="englishActions72">'+
     (offer?a('おさらい '+missed74.size+'もん','review74()','on'):'')+
-    (mode===2&&!challenge76?a('２しゅるいに ちょうせん','bonus76()','on'):'')+a('もういちど',challenge76?'bonus76()':'start()',offer||mode===2&&!challenge76?'':'on')+(mode===2?'':a('えらびなおす','menu()'))+a(exitText75(),'leave()')+'</div></section>');wireClose();return
+    (mode===2&&!challenge76?a('２しゅるいに ちょうせん','bonus76()','on'):'')+a('もういちど',challenge76?'bonus76()':'start()',offer||mode===2&&!challenge76?'':'on')+(mode===2?'':a('えらびなおす','menu()'))+a(exitText75(),'leave()')+'</div></div>');wireClose();return
   }
   if(mode===2)return drawShop75()
   const now=seq[state],target=answer()
   const actions=solved?'<p class="englishWord72"><strong lang="en">'+(mode?phrase(now):items[now][0])+'</strong>　'+items[now][1]+(mode?' '+quantities[now]+'こ':'')+'</p><div class="englishActions72">'+a(state+1===seq.length?'おしまい':'つぎへ','next()','on')+a('🔊 もういちど きく','hear()')+'</div>':
    '<div class="englishActions72"><button type="button" id="listenBtn72" class="on" onclick="EnglishListen72.hear()">'+(played?'🔊 もういちど きく':'🔊 きく')+'</button></div>'
-  modal('きいて さがす','<section id="englishListen72"><div class="englishPrompt72"><span>'+(reviewing74?'おさらい':modeName())+' '+(state+1)+' / '+seq.length+'</span><h2>'+(mode?'なにが いくつか きこう':'きこえた ものを えらぼう')+'</h2></div>'+actions+
+  modal('きいて さがす','<div id="englishListen72"><div class="englishPrompt72"><span>'+(reviewing74?'おさらい':modeName())+' '+(state+1)+' / '+seq.length+'</span><h2>'+(mode?'なにが いくつか きこう':'きこえた ものを えらぼう')+'</h2></div>'+actions+
    '<div class="englishTiles72'+(mode?' quantity73':'')+'">'+tiles.map(code=>{
     const i=Math.floor(code/4),n=code%4,art=foodPic(foodIndex52(produce.indexOf(items[i][1])))
     return '<button type="button" class="'+(solved&&code===target?'right72':code===wrong?'retry72':'')+'" aria-label="'+items[i][1]+(mode?' '+n+'こ':'')+'" '+(played&&!solved?'':'disabled ')+'onclick="EnglishListen72.pick('+code+')"><span aria-hidden="true" class="listenPicks73">'+art.repeat(n)+'</span>'+(solved&&code===target?'<b aria-hidden="true">✓</b>':'')+'</button>'
    }).join('')+'</div>'+
    '<p id="englishStatus72" role="status">'+(solved?'✓ みつけたね！':wrong>=0?(mode?(Math.floor(wrong/4)===now?'なかまは あっているよ。いくつか ききなおそう。':'なにを さがすか、さいごの ことばを きこう。'):'もういちど きいて、さがしてみよう。'):'')+'</p>'+
-   '<div class="englishActions72">'+a(exitText75(),'leave()')+'</div></section>')
+   '<div class="englishActions72">'+a(exitText75(),'leave()')+'</div></div>')
   paintFood();wireClose()
  }
  function drawShop75(){
@@ -5496,10 +5688,10 @@ const EnglishListen72=(()=>{
   const controls=solved?a(state+1===seq.length?'おしまい':'つぎの ちゅうもん','next()','on')+a('🔊 もういちど きく','hear()'):
     '<button id="listenBtn72" class="on" onclick="EnglishListen72.hear()">'+(played?'🔊 もういちど きく':'🔊 ちゅうもんを きく')+'</button>'+
     '<button id="hand75" onclick="EnglishListen72.hand75()"'+(played?'':' disabled')+'>かごを わたす</button>'
-  modal('こもれび やおや','<section id="englishListen72" class="shopLesson75"><div class="englishPrompt72"><span>'+(reviewing74?'おさらい':challenge76?'２しゅるい':'ちゅうもん')+' '+(state+1)+' / '+seq.length+'</span><h2>えいごで おてつだい</h2></div>'+
+  modal('こもれび やおや','<div id="englishListen72" class="shopLesson75"><div class="englishPrompt72"><span>'+(reviewing74?'おさらい':challenge76?'２しゅるい':'ちゅうもん')+' '+(state+1)+' / '+seq.length+'</span><h2>えいごで おてつだい</h2></div>'+
    '<div class="shelf75" aria-label="やおやの たな">'+shelf+'</div><div class="cart75"><strong>🧺 かご：'+fill+'こ</strong><div>'+cart+(fill?'':'<small>たなの えを タッチしてね</small>')+'</div></div>'+
    (solved?'<p class="englishWord72"><strong lang="en">'+order75(now)+'</strong>　'+orderJa76(now)+'</p>':'')+
-   '<div class="englishActions72">'+controls+a(exitText75(),'leave()')+'</div><p id="englishStatus72" role="status">'+shopMessage75+'</p></section>')
+   '<div class="englishActions72">'+controls+a(exitText75(),'leave()')+'</div><p id="englishStatus72" role="status">'+shopMessage75+'</p></div>')
   paintFood();wireClose()
   $('englishListen72').closest('article').scrollTop=scroll
  }
@@ -5567,7 +5759,24 @@ const EnglishListen72=(()=>{
   stop();solved=true;wrong=-1;draw();bell(9)
   $('englishListen72').querySelector('.englishActions72 .on')?.focus({preventScroll:true})
  }
- function next(){if(!live()||!solved)return;state++;question()}
+ // Pay only when the final, correctly solved question is explicitly completed.
+ function next(){
+  if(!live()||!solved||state>=seq.length)return
+  solved=false;state++
+  if(state<seq.length)return question()
+  stop()
+  if(!settled91){
+   settled91=true
+   if(!reviewing74){
+    if(mode===2){
+     if(challenge76){if(!bonusEarned91){reward91=5;bonusEarned91=true}}
+     else reward91=8
+    }else reward91=18+10*(seq.length-missed74.size)
+    if(reward91){p.coins+=reward91;save();hud();bell(12)}
+   }
+  }
+  draw()
+ }
  function leave(){if(!live())return;const back=atShop75();stop();owner=null;shop75=null;if(back)Shops36.open();else if(mode===2)studyShops77();else studySubjects77()}
  return {menu,start,hear,pick,read,next,leave,playing,review74,bonus76,add75,remove75,hand75}
 })()
@@ -6265,6 +6474,10 @@ const Shops36=(()=>{
  function exit(){clearTimeout(delay);home()}
  function lobby(){
  job=null
+ if(id===8&&Cards.arrival84()){
+  show('<div class="hello36 stock84" role="status"><strong>ふくろう店長</strong><br>いつも ありがとう！<br>たくさんカードを あつめてくれたね。<br>あたらしいシリーズが にゅうかしたよ！</div>'+b('第2弾を みる','browse()','on see84')+'<em class="glint36"></em>',data[0],b('おみせへ','lobby()'))
+  return
+ }
  show('<div class="hello36">'+data[0]+'<small>' +hello54(id)+'</small></div>'+b(data[1]+'と はなす','talk()','clerk36')+b(data[2],'browse()','left36')+b(data[3],'work()','right36')+'<em class="glint36"></em>',data[0],([1,3,4].includes(id)?B('かいものメモ','Kitchen52.memo()'):id===9?B('しょくざい','Kitchen52.shopList('+id+')','on'):'')+(id===1&&!tour?B('えいごで おてつだい','EnglishListen72.start(2,true)','shopEnglish75'):'')+(id===7?B('ガチャガチャ','G44.lobby()','on'):'')+b('ちず','map()')+(id===8?B('アルバム','Cards.album()'):''))
  }
  function map(){clearTimeout(delay);Lane.map()}
@@ -6356,7 +6569,7 @@ const Cars42=(()=>{
 let id=219,confirming=false,owner
 const stock=[220,219,221,222,223,224,225,226,227]
 function open(next=219,ask=false){
- if(!street||street.shop!==10||!stock.includes(next))return
+ if(!actualShop90(10)||!stock.includes(next))return
  owner=p;id=next;confirming=ask
  let e=extras[id],i=stock.indexOf(id),count=p.bag.filter(n=>n===id).length+p.rooms.reduce((n,r)=>n+r.things.filter(o=>o.id===id).length,0)
  let button=(s,f,k='')=>B(s,'Cars42.'+f,k)
@@ -6378,8 +6591,8 @@ function paint(on){
 }
 function light(){let el=$('demo42');bell(-4);paint(true);setTimeout(()=>{if(el&&el===$('demo42')){paint(false);bell(2)}},550)}
 function buy(){
- if(!confirming||owner!==p||street?.shop!==10||p.coins<extras[id].cost)return
- confirming=false;Garden.visit();if(r.kind===5&&!street){bell(8);windowBuy23(id)}
+ if(!confirming||owner!==p||!actualShop90(10)||!$('dealer42')||p.coins<extras[id].cost)return
+ confirming=false;Garden.visit();if(r.kind===5&&!street){p.coins-=extras[id].cost;p.bag.push(id);bell(8);place(id)}
 }
 return {open,light,buy,leave}
 })()
@@ -6391,20 +6604,75 @@ const Lane=(()=>{const paving=new Image();paving.src='v57/3bacfb704a05cd186bb2.w
  if(pics.length)return
  for(let url of ['v57/dd23a4f552159b91cb11.webp','v57/44df9662e31a5f77fb21.webp','v57/8f5fb33596121fbebb03.webp']){let im=new Image();im.src=url;pics.push(im)};let facade=new Image();facade.src="v57/63d7886acdf20af3a32d.webp";pics.push(facade);let ex=new Image();ex.src="v57/142e8da33dbacfc374a6.webp";pics.push(ex)
  }
+ let held88=null,ignoreArrowClick88=false
+ function refreshRoute88(){
+  if(!street)return
+  const a=street,bar=$('bar'),route=$('laneRoute88'),homeButton=bar.querySelector('[onclick="goShop(0)"]')
+  if(homeButton){homeButton.innerHTML=a.dest===0?'おうち<br><small>すぐ もどる</small>':'おうち';homeButton.classList.toggle('on',a.dest===0)}
+  if(!route)return
+  route.hidden=a.dest===null
+  route.firstElementChild.textContent=a.dest===0?'おうちへ':a.dest>0?stores[a.dest]+'へ':a.hold88?'あるいて いるよ':'おさんぽ中'
+ }
+ function stopWalk88(a){
+  if(!a||street!==a)return
+  delete a.recipe65;delete a.hold88;a.dest=null;a.goal=a.x;a.rate=0
+ }
+ function finishHeld88(e,cancelled=false){
+  let h=held88
+  if(!h||(e&&e.pointerId!=null&&h.id!==e.pointerId))return
+  held88=null;clearTimeout(h.timer);h.button.classList.remove('holding88')
+  if(cancelled||h.active){h.button.ignoreClick88=true;ignoreArrowClick88=true}
+  if(h.active&&street===h.a&&h.a.hold88===h){stopWalk88(h.a);refreshRoute88()}
+ }
+ function cancelHeld88(){finishHeld88(null,true)}
+ function stop88(){if(!street)return;cancelHeld88();stopWalk88(street);refreshRoute88()}
+ function attachArrow88(button,d){
+  button.onpointerdown=e=>{
+   if(!street||!e.isPrimary||e.button>0)return
+   cancelHeld88();button.ignoreClick88=false;ignoreArrowClick88=false
+   let h={a:street,id:e.pointerId,button,active:false,timer:null}
+   held88=h
+   h.timer=setTimeout(()=>{
+    if(held88!==h||street!==h.a||!button.isConnected||tour||$('panel').innerHTML){if(held88===h)cancelHeld88();return}
+    h.active=true;button.ignoreClick88=true;button.classList.add('holding88')
+    delete h.a.recipe65;h.a.hold88=h;h.a.dest=-1;h.a.goal=d<0?94:4836;refreshRoute88()
+   },320)
+  }
+  button.onpointermove=e=>{if(held88?.button!==button||held88.id!==e.pointerId)return;let b=button.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)finishHeld88(e,true)}
+  button.onpointerleave=e=>{if(held88?.button===button)finishHeld88(e,true)}
+  button.onlostpointercapture=e=>{if(held88?.button===button)finishHeld88(e,true)}
+  button.oncontextmenu=e=>e.preventDefault()
+  button.onclick=e=>{if(button.ignoreClick88){button.ignoreClick88=false;if(e.detail!==0)return}if(street)step(d)}
+ }
+ // A long press may end after the toolbar was rebuilt by a route/room change. Ignore that old gesture's synthesized click even on a new DOM button; an actual new primary press always re-enables clicks.
+ window.addEventListener('pointerdown',e=>{if(e.isPrimary)ignoreArrowClick88=false},true)
+ document.addEventListener('click',e=>{
+  if(!ignoreArrowClick88)return
+  ignoreArrowClick88=false
+  if(e.detail!==0||e.pointerType){e.preventDefault();e.stopImmediatePropagation()}
+ },true)
+ window.addEventListener('pointerup',e=>finishHeld88(e))
+ window.addEventListener('pointercancel',e=>finishHeld88(e,true))
+ window.addEventListener('blur',cancelHeld88)
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelHeld88()})
  function ui(){
- load()
+ cancelHeld88();load()
  $('topbar').innerHTML='<b>どんぐり商店街</b>'+wallet()+Kitchen52.townMemo65()+B('アルバム','Cards.album()')+B('かご '+purchases().length,'shoppingBag()')
  let bar=$('bar');bar.className='lane35'
- bar.innerHTML=B('おうち','goShop(0)')+B('◀','Lane.step(-1)')+B('ちず','Lane.map()','on')+B('▶','Lane.step(1)')+B('くるまや','goShop(10)')
+ bar.innerHTML='<button type="button" data-lane-dir88="-1" aria-label="ひだりへ（なが押しでつづける）">◀</button>'+B(street.dest===0?'おうち<br><small>すぐ もどる</small>':'おうち','goShop(0)',street.dest===0?'on':'')+B('ちず','Lane.map()','on')+'<button type="button" data-lane-dir88="1" aria-label="みぎへ（なが押しでつづける）">▶</button>'+'<div class="route88" id="laneRoute88" hidden><span aria-live="polite"></span>'+B('ここで とまる','Lane.stop88()')+'</div>'
+ for(let button of bar.querySelectorAll('[data-lane-dir88]'))attachArrow88(button,Number(button.dataset.laneDir88))
+ refreshRoute88()
  }
- function step(d){let a=street; delete a.recipe65;a.dest=-1;a.goal=clamp(a.x+d*540,94,4836)}
+ function step(d){let a=street;if(!a)return;cancelHeld88();delete a.recipe65;a.dest=-1;a.goal=clamp(a.x+d*540,94,4836);townUI()}
  function tap(x,y){
+ if(!street)return;cancelHeld88()
  let u=street.cam+x
  if(y<570)return goShop(order[clamp(Math.floor(u/width),0,10)])
- delete street.recipe65;street.dest=-1;street.goal=clamp(u,94,4836)
+ delete street.recipe65;street.dest=-1;street.goal=clamp(u,94,4836);townUI()
  }
- function jump(i){if(!street)return;street.x=doors[i];street.cam=clamp(street.x-600,0,3728);goShop(i)}
+ function jump(i){if(!street)return;cancelHeld88();street.x=doors[i];street.cam=clamp(street.x-600,0,3728);goShop(i)}
  function map(){
+ cancelHeld88()
  modal('どこへ いく？','<div class="map35">'+order.map((i,k)=>B('<canvas width="224" height="180"></canvas>'+stores[i],'Lane.jump('+i+')')).join('')+'</div>'+B('おうちへ','goShop(0)')+B('あるいて いく','home()'))
  document.querySelectorAll('.map35 canvas').forEach((c,k)=>{let im=pics[k<5?0:k<8?1:k-6],n=k<5?5:k<8?3:1
  const draw=()=>{let margin=k>=5&&k<8?im.width*.023:0,w=(im.width-2*margin)/n;c.getContext('2d').drawImage(im,margin+(k>=8?0:k%5)*w,im.height*.16,w,im.height*.62,0,0,224,180)}
@@ -6436,7 +6704,7 @@ const Lane=(()=>{const paving=new Image();paving.src='v57/3bacfb704a05cd186bb2.w
  g.fillStyle=j%2?'#fff4b997':'#ffc991aa';g.beginPath();g.ellipse(x,y,8,3,t/590+j,0,7);g.fill()}
  g.restore()
  }
- return {ui,map,jump,step,tap,draw}
+ return {ui,map,jump,step,tap,draw,stop88,cancelHeld88}
 })()
 
 const Bakery=(()=>{
@@ -7610,9 +7878,10 @@ return {toggle,set,sync,buttons}
 const Exchange56=(()=>{
 const names=['こもれびハニー','ぺったん堂','どんぐり木工所','しろくまアイス','もりのなかよしファンド']
 const who=['くまさんの はちみつ工場','うさぎさんの おもち屋','りすさんの かぐ工場','ペンギンさんの アイス工場','４社に 25％ずつ']
-const desc=['はちの せわを しながら、花の みつを びんに つめるよ。小さな うごきが おおいよ。','おもちを ぺったん！ おまつりの 日には だいふくが にんき。','水車を まわして 木を けずるよ。大きな ちゅうもんで ねだんも うごくよ。','あたらしい 味に ちょうせん！ ４社で いちばん 大きく うごきやすいよ。','６時間ごとに ４社の うごきを たして ４で わるよ。とうさん・お休み・さいしゅっぱつは ０％。ほかの 会社が さがると そんを することも あるよ。']
+const desc=['はちの せわを しながら、花の みつを びんに つめるよ。小さな うごきが おおいよ。','おもちを ぺったん！ おまつりの 日には だいふくが にんき。','水車を まわして 木を けずるよ。大きな ちゅうもんで ねだんも うごくよ。','あたらしい 味に ちょうせん！ ４社で いちばん 大きく うごきやすいよ。','６時間ごとに ４社の うごきを たして ４で わるよ。ふしょうじで ねだんが 半分に なると、その ねさがりも 反映するよ。とうさんで ０円に なること・お休み・さいしゅっぱつは ０％。']
 const weights=[[3,38,35,21,2],[6,37,25,26,5],[10,36,17,28,8],[18,29,9,27,16]]
-const rate=[20,5,0,-5,-20,0,0,0,0],labels=['ストップ高','すこし アップ','よこばい','すこし ダウン','ストップ安','とうさん','お休み','さいしゅっぱつ','はじまり']
+const rate=[20,5,0,-5,-20,0,0,0,0,-50,0,0],labels=['ストップ高','すこし アップ','よこばい','すこし ダウン','ストップ安','とうさん','お休み','さいしゅっぱつ','はじまり','不祥事','とうさん','不祥事・とうさん']
+const scandalOdds81=.0025,bankruptPrice81=50
 const stories=[
 ['花ばたけが まんかい！ はちみつが うりきれたよ。|パン屋さんから 大きな ちゅうもんが きたよ！','花の かおりの みつが にんき。|小さな びんが おみやげに ぴったり！','みつばちが いつもどおり はたらいたよ。|くまさんが すばこを おそうじ。','雨で お花に いけなかったよ。|びんの ふたが すこし たりないよ。','あらしで 花ばたけが だいピンチ！|みつを つめる きかいが とまったよ。'],
 ['おまつりで おもちが 大にんき！|いちごだいふくに ながい れつ！','おちゃ屋さんに おもちを とどけたよ。|よもぎの おもちが こうひょう。','うすと きねを みがいたよ。|きょうも ぺったん できたてだよ。','雨で おきゃくさんが すくなめ。|あんこが すこし たりないよ。','お米を むす かまが こわれたよ。|おまつりが 中止で おもちが あまったよ。'],
@@ -7626,7 +7895,7 @@ function create(){return {t:slot(),seed:rnd(2147483646)+1,h:[[five(100),five(8)]
 function restore(v,num,arr,check){
  const row=(x,max=Number.MAX_SAFE_INTEGER)=>arr(x,i=>num(i,0,max),5)
  check(v.h.length>0&&v.h.length<=121)
- let s={t:num(v.t,1,1000000),seed:num(v.seed,1,2147483646),n:row(v.n,999999),cost:row(v.cost),closed:row(v.closed,1000004),gift:row(v.gift,1),loss:row(v.loss),h:arr(v.h,x=>[row(x[0],100000000),row(x[1],8)])}
+ let s={t:num(v.t,1,1000000),seed:num(v.seed,1,2147483646),n:row(v.n,999999),cost:row(v.cost),closed:row(v.closed,1000004),gift:row(v.gift,1),loss:row(v.loss),h:arr(v.h,x=>[row(x[0],100000000),row(x[1],11)])}
  s.reward57=v.reward57===true;s.parity57=Number.isInteger(v.parity57)?v.parity57&1048575:0
  check(s.h.every(([a])=>a[4]>0));return s
 }
@@ -7643,12 +7912,14 @@ function advance(s){
  for(let i=0;i<4;i++){
  if(s.closed[i]>t){ev[i]=6;continue}
  if(s.closed[i]===t){q[i]=100;s.closed[i]=0;ev[i]=7;continue}
- if(t%4===0&&random(s)<.01){
- ev[i]=5;q[i]=0;s.closed[i]=t+4;s.loss[i]+=s.cost[i];s.n[i]=s.cost[i]=0;continue
- }
- let r=rate[ev[i]=roll(s,i)]
+ // Ver.81: 旧セーブで既に安値になっている会社も、次の未処理更新で判定する。
+ const fail=(event)=>{ev[i]=event;q[i]=0;s.closed[i]=t+4;s.loss[i]+=s.cost[i];s.n[i]=s.cost[i]=0}
+ if(prev[i]<=bankruptPrice81){fail(10);continue}
+ let r=rate[ev[i]=random(s)<scandalOdds81?9:roll(s,i)]
  q[i]=clamp(Math.round(prev[i]*(100+r)/100),1,100000000)
+ // 価格変動は反映するが、倒産によるゼロ化自体はファンドに反映しない。
  sum+=(q[i]-prev[i])/prev[i]
+ if(q[i]<=bankruptPrice81)fail(ev[i]===9?11:10)
  }
  q[4]=clamp(Math.round(prev[4]*(1+sum/4)),1,100000000)
  ev[4]=q[4]===prev[4]?2:q[4]>prev[4]?1:3
@@ -7734,13 +8005,16 @@ function claim(i){
 
  s.gift[i]=1;save();bell(10);gift();note(gifts[i]+'を もらったよ！')
 }
+const scandalCause85=['はちみつびんの ひょうじに まちがいが あったよ。','おもちの ちゅうもんの かずを 多く ほうこくしていたよ。','かぐを おくる前の けんぴんを わすれていたよ。','れいとうこの おんどの きろくが ぬけていたよ。']
 function news(k=0){
  let s=sync(),[q,ev]=s.h[s.h.length-1-k],t=s.t-k
  let controls=(k+1<s.h.length?b('◀ 前の号','news('+(k+1)+')'):'')+'　'+date(t)+' 号　'+(k?b('つぎ ▶','news('+(k-1)+')'):'')
  menu('森の新聞','<div class="sum56">'+controls+'</div>'+'<div class="gazette57">'+stories.map((v,i)=>{
- let j=ev[i],variant=(((s.parity57>>(5*i+j))&1)+i+s.h.slice(0,-1-k).filter(row=>row[1][i]===j).length)%2,msg=j<5?v[j].split('|')[variant]:['お金が なくなり とうさん。かぶは ０円に。','みんなで こうじょうを なおしているよ。','新しい 会社で さいしゅっぱつ！ 前の かぶは もどらないよ。','森の なかまが あつまったよ。100円で スタート！'][j-5]
- let photo=j<5?'<span class="pic56 issue57 co57'+i+'" style="background-position:'+variant*100+'% '+j*25+'%"></span>':pic(i)
- return '<div class="gazetteCard57" role="article"><button class="newsZoom57" type="button" aria-haspopup="dialog" aria-label="'+names[i]+'の 絵を おおきく みる" onclick="Exchange56.newsPhoto(this,'+i+')">'+photo+'</button><div class="gazetteCopy57"><strong>'+names[i]+'</strong><strong class="gazetteQuote57 '+(j<2?'up56':j===3||j===4?'down56':'')+'">'+labels[j]+'　'+fmt(q[i])+'円</strong><p>'+msg+'</p></div></div>'
+ let j=ev[i],variant=(((s.parity57>>(5*i+j))&1)+i+s.h.slice(0,-1-k).filter(row=>row[1][i]===j).length)%2,msg=j<5?v[j].split('|')[variant]:['お金が なくなり とうさん。かぶは ０円に。','みんなで こうじょうを なおしているよ。','新しい 会社で さいしゅっぱつ！ 前の かぶは もどらないよ。','森の なかまが あつまったよ。100円で スタート！','会社の ルールちがいが わかり、かぶかが 半分に なったよ。','かぶかが 50円以下に なり とうさん。かぶは ０円に。','不祥事で かぶかが 半分に なり、50円以下に。とうさんしたよ。'][j-5]
+ if(j===9)msg=scandalCause85[i]+' かぶかが 半分に なったよ。'
+ if(j===11)msg=scandalCause85[i]+' かぶかが 半分に なり、50円以下に。とうさんしたよ。かぶは ０円に。'
+ let photo=j<5?'<span class="pic56 issue57 co57'+i+'" style="background-position:'+variant*100+'% '+j*25+'%"></span>':[5,9,10,11].includes(j)?'<span class="pic56 issue85 '+(j===9?'scandal85':'bankruptcy85')+'" style="background-position:'+(i%2)*100+'% '+Math.floor(i/2)*100+'%"></span>':pic(i)
+ return '<div class="gazetteCard57" role="article"><button class="newsZoom57" type="button" aria-haspopup="dialog" aria-label="'+names[i]+'の 絵を おおきく みる" onclick="Exchange56.newsPhoto(this,'+i+')">'+photo+'</button><div class="gazetteCopy57"><strong>'+names[i]+'</strong><strong class="gazetteQuote57 '+(j<2?'up56':[3,4,5,9,10,11].includes(j)?'down56':'')+'">'+labels[j]+'　'+fmt(q[i])+'円</strong><p>'+msg+'</p></div></div>'
  }).join('')+'</div><dialog class="gazetteZoom57" id="gazetteZoom57" aria-labelledby="gazetteZoomTitle57"><div class="gazetteZoomHead57"><strong id="gazetteZoomTitle57"></strong><button class="gazetteZoomClose57" type="button" onclick="this.closest(&quot;dialog&quot;).close()" autofocus>とじる ×</button></div><div class="gazetteZoomArt57" id="gazetteZoomArt57"></div></dialog>')
 }
 function newsPhoto(button,i){
@@ -7753,7 +8027,7 @@ function newsPhoto(button,i){
  dialog.showModal()
 }
 
-function learn(){menu('ふくろうさんの かぶのお話','<div class="lesson56"><strong>かぶって なあに？</strong><p>会社の 一部を もつ しるしだよ。かった ときより 高く うれば コインが ふえて、安く うれば へるよ。</p><strong>いつ かわるの？</strong><p>０・６・12・18時に、よこばい、上下５％、上下20％の どれかに なるよ。１円に まるめるよ。ゲームを とじても 時間は すすむよ。</p><strong>とうさん すると？</strong><p>まいにち ０時、会社ごとに 100ぶんの１の かくりつで とうさんするよ。その会社の かぶは なくなるよ。24時間後に 100円で さいしゅっぱつ。</p><strong>なかよしファンド</strong><p>'+desc[4]+' とうさんを ０％とするのは このゲームだけの ルールだよ。</p></div>')}
+function learn(){menu('ふくろうさんの かぶのお話','<div class="lesson56"><strong>かぶって なあに？</strong><p>会社の 一部を もつ しるしだよ。かった ときより 高く うれば コインが ふえて、安く うれば へるよ。</p><strong>いつ かわるの？</strong><p>０・６・12・18時に、よこばい、上下５％、上下20％の どれかに なるよ。１円に まるめるよ。ゲームを とじても 時間は すすむよ。</p><strong>不祥事（ふしょうじ）って？</strong><p>６時間ごとに 会社ごとに 400ぶんの１（0.25％）の かくりつで おこるよ。かぶかが 半分に なるよ。</p><strong>とうさん すると？</strong><p>かぶかが 50円以下に なると とうさん。その会社の かぶは なくなるよ。24時間後に 100円で さいしゅっぱつ。</p><strong>なかよしファンド</strong><p>'+desc[4]+' とうさんで ０円に なる分を 反映しないのは このゲームだけの ルールだよ。</p></div>')}
 function refresh(){
  if(!p||tour||!p.exchange56||p.exchange56.t>=slot())return
  let show=$('ex56')||$('office56');sync()
