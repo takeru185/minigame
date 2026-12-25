@@ -4,7 +4,7 @@
 #trip38 .dock38{flex-wrap:wrap}
 #trip38 .dock38 button[onclick^="Trip38.chooseFrame64"]{min-height:42px}
 </style>
-<title>どんぐりの家 Ver.109</title><style id="version104">
+<title>どんぐりの家 Ver.112</title><style id="version104">
  #welcome .version104{position:absolute;z-index:4;top:3%;left:2%;display:inline-flex;align-items:center;max-width:50%;padding:4px 9px;color:#fff7e1;background:#35543ce8;border:1px solid #fff4d0;border-radius:16px;box-shadow:0 2px 5px #25160755;font:bold clamp(12px,2.5vmin,17px)/1.25 system-ui;letter-spacing:.02em;pointer-events:none}
  #panel .settingsVersion104{display:block;margin:0 auto 9px;padding:5px 9px;width:max-content;max-width:100%;border-radius:10px;background:#e6efd4;color:#37533a;font:bold clamp(13px,2.7vmin,18px)/1.3 system-ui}
  </style><style id="tender104">
@@ -1185,6 +1185,79 @@ main{position:absolute;margin:0;right:auto;bottom:auto;
 #finger{position:absolute}
 #panel #trip38{position:absolute}
 button{touch-action:manipulation}
+</style><style id="rails110">/* Reserve space for room navigation before sizing the camera. The stage already
+   excludes the notch/home-indicator safe areas; don't subtract them a second time. */
+main.rails110{--rail-reserve110:62px;--rail-space110:62px}
+main.rails110.shortRails110{--rail-reserve110:120px}
+main.rails110 #c{width:min(calc(100% - 2 * var(--rail-reserve110)),calc(var(--vh) * 1.49));height:auto;max-height:100%;object-fit:fill}
+main.rails110 .roomrail27{top:3px;bottom:3px;gap:3px;justify-content:center;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+main.rails110 .roomrail27::-webkit-scrollbar{display:none}
+main.rails110 #left27{left:0;width:var(--rail-space110)}
+main.rails110 #right27{right:0;width:var(--rail-space110)}
+main.rails110 .roomrail27 .roomShortcut108{flex:1 0 auto;width:min(calc(100% - 4px),126px);min-height:48px;max-height:84px;padding:3px 2px}
+main.rails110 .roomrail27 .roomLabel108{line-height:1.15}
+main.rails110.shortRails110 .roomrail27:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(48px,84px);align-content:center;padding:0 2px;gap:3px}
+main.rails110.shortRails110 .roomrail27 .roomShortcut108{width:100%;height:100%;min-width:44px;padding:2px 1px}
+main.rails110 #topbar,main.rails110 #bar.room{max-width:calc(100% - 2 * var(--rail-space110) - 4px);gap:3px;flex-wrap:wrap}
+main.rails110 #bar.room button{white-space:normal}
+main.rails110 #bar.room .nav span{white-space:normal}
+/* Use the free centre width for the top toolbar on short screens without
+   hiding any of its labels or letting it cover the room shortcuts. */
+main.rails110 #topbar{width:min(calc(100% - 2 * var(--rail-space110) - 4px),max(calc(var(--vh) * 1.46),500px))}
+@media(orientation:landscape) and (max-height:350px){
+ main.rails110 #topbar button{min-height:44px;min-width:44px;padding-inline:3px}
+ main.rails110 #topbar .gear{width:44px;height:44px;padding:0}
+ main.rails110 #topbar .wallet{min-height:40px;padding-inline:3px}
+}
+</style><style id="study111">/* Each subject has a stable title, separate level badge, and a full topic line. */
+#panel article:has(.studySub77:not(.studyJobs77)){width:min(95%,740px);padding-inline:clamp(8px,2vmin,20px)}
+#panel .studySubjectGrid111{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,1.5vmin,12px);align-items:stretch;margin:0}
+#panel .studySubjectGrid111 .studySubject111{
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+ container-type:inline-size;width:100%;min-width:0;min-height:76px;margin:0;
+ padding:7px 4px;white-space:normal;border-radius:14px;
+ background:#fff9e9;color:#59391e;border:2px solid #d6b383;box-shadow:0 3px #b48a58;
+}
+#panel .studySubject111 .subjectTitle111{display:block;white-space:nowrap;font-size:clamp(16px,4vmin,24px);font-weight:850;line-height:1.2;letter-spacing:.02em}
+#panel .studySubject111 .subjectLevel111{display:block;width:max-content;padding:2px 9px;border-radius:12px;background:#e1ecd8;color:#31563e;font-size:clamp(12px,3vmin,15px);font-weight:800;line-height:1.15;white-space:nowrap;font-variant-numeric:tabular-nums}
+#panel .studySubject111 .subjectTopic111{display:block;max-width:100%;white-space:nowrap;overflow-wrap:normal;word-break:normal;line-height:1.25;font-size:clamp(11px,2.85vmin,15px);font-weight:650;color:#684927}
+@supports(font-size:1cqw){#panel .studySubject111 .subjectTopic111{font-size:clamp(10.5px,8cqw,15px)}}
+#panel .studySub77 button.adultEntry{
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+ width:100%;min-height:60px;margin:8px 0 10px;padding:8px 10px;
+ background:#e5ecf0;color:#283f50;border:2px solid #8ba3b0;border-radius:13px;box-shadow:0 3px #698797;
+ white-space:normal;font-size:clamp(15px,3.6vmin,21px);line-height:1.2;text-align:center;
+}
+#panel .studySub77 .adultEntry strong{font-size:inherit;font-weight:850;color:#283f50}
+#panel .studySub77 .adultEntry span{display:block;font-size:clamp(12px,2.9vmin,15px);font-weight:650;line-height:1.3;color:#405767}
+@media(orientation:portrait){#panel .studySubjectGrid111{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(orientation:landscape) and (max-width:480px){#panel .studySubjectGrid111{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-height:380px) and (orientation:landscape){#panel .studySubjectGrid111 .studySubject111{min-height:69px;padding:5px 4px;gap:3px}#panel .studySub77 .adultEntry{margin:6px 0;min-height:54px;padding:5px 8px}}
+/* Landscape is height-limited: keep the complete selection visible on normal
+   phones, with scrolling still available for exceptionally short viewports. */
+@media(orientation:landscape) and (max-height:440px){
+ #panel article:has(.studySub77:not(.studyJobs77)){padding-bottom:7px}
+ #panel article:has(.studySub77:not(.studyJobs77))>header{min-height:48px;margin:0 -2vmin 6px;padding:3px 8px 5px;font-size:clamp(16px,3.2vmin,22px)}
+ #panel article:has(.studySub77:not(.studyJobs77))>header .close{width:44px;height:44px;min-width:44px;min-height:44px}
+ #panel .studySub77 .studySubjectGrid111{gap:5px}
+ #panel .studySub77 .studySubjectGrid111 .studySubject111{min-height:64px;gap:2px;padding:4px}
+ #panel .studySub77 .studySubject111 .subjectTitle111{font-size:clamp(16px,4vmin,20px)}
+ #panel .studySub77 .studySubject111 .subjectLevel111{padding:1px 8px}
+ #panel .studySub77:not(.studyJobs77) .listenEntry72{min-height:48px;margin:5px 0 6px;padding:4px 10px}
+ #panel .studySub77:not(.studyJobs77) .listenEntry72 small{margin-top:1px}
+ #panel .studySub77 button.adultEntry{min-height:48px;margin:0 0 4px;padding:4px 8px;gap:2px}
+ #panel .studySub77:not(.studyJobs77) .studyBack77{margin-top:3px}
+}
+</style><style id="cats112">
+#panel .cats47{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:5px}
+#panel .cats47 button{font-size:clamp(12px,2.2vmin,17px);min-height:38px;padding:.4em .24em;line-height:1.2;white-space:nowrap}
+#panel .cats47 button[data-furniture-cat="7"]{grid-column:1/-1!important}
+@media(min-aspect-ratio:4/5){
+ #panel>article:has(.cats47){width:min(94vw,680px);max-width:100%}
+ #panel .cats47{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #panel .cats47 button[data-furniture-cat="7"]{grid-column:span 2!important}
+ #panel .cats47 button{font-size:clamp(11px,2.1vmin,15px);min-height:34px}
+}
 </style><script>
 const $=s=>document.getElementById(s),ctx=$('c').getContext('2d'),pi=Math.PI,
 themes=['森のコテージ','いちごミルク','星あかり'],colors=[['#9eb572','#597540','#fff2cc'],['#ffa4ac','#be5267','#fff0de'],['#8689ce','#474881','#ffdf82']],
@@ -1399,24 +1472,33 @@ function shortcut27(i){
  bell(5);enter(i)
 }
 function sides27(){
- let left=$('left27'),right=$('right27')
- left.hidden=right.hidden=true
- if(opening||tour||street||edit||meal||!p?.rooms)return
- let b=$('c').getBoundingClientRect(),root=$('c').parentElement?.getBoundingClientRect()
- if(!root)return
- let space=Math.floor(Math.min(b.left-root.left,root.right-b.right))
- if(space<44||root.height<300)return
- let indices=[[],[]]
- p.rooms.slice(0,roomLimit27).forEach((v,i)=>indices[i<4?(i<2?0:1):i%2].push(i))
- ;[left,right].forEach((bar,j)=>{
- bar.style.setProperty('--rail-space',space+'px')
- bar.innerHTML=indices[j].map(i=>{
- const name=safe(roomName(i))
- return '<button class="roomShortcut108 '+(i===room?'on':'')+'" aria-label="'+name+'" title="'+name+'" '+(i===room?'aria-current="location" ':'')+'onclick="shortcut27('+i+')"><span class="roomLabel108">'+name+'</span></button>'
- }).join('')
- bar.hidden=!indices[j].length
- if(!bar.hidden){const usable=bar.getBoundingClientRect().width;if(usable<44)bar.hidden=true;else bar.style.setProperty('--rail-font',(usable<65?11:usable<90?12:usable<115?13:14)+'px')}
- })
+ const left=$('left27'),right=$('right27'),canvas=$('c'),stage=canvas.parentElement;
+ const root=stage.getBoundingClientRect();
+ // A short landscape (Safari's bars or safe insets) is still landscape.
+ // Make space by sizing the stage instead of silently hiding room navigation.
+ const normal=!!(!opening&&!tour&&!street&&!edit&&!meal&&p?.rooms?.length);
+ const landscape=normal&&root.width>root.height&&matchMedia('(orientation: landscape)').matches;
+ stage.classList.toggle('rails110',landscape);
+ stage.classList.toggle('shortRails110',landscape&&root.height<207&&root.width>=500);
+ if(!landscape){left.hidden=right.hidden=true;return}
+ const b=canvas.getBoundingClientRect(),frame=stage.getBoundingClientRect();
+ const space=Math.max(44,Math.min(140,Math.floor(Math.min(b.left-frame.left,frame.right-b.right))));
+ stage.style.setProperty('--rail-space110',space+'px');
+ const indices=[[],[]];
+ p.rooms.slice(0,roomLimit27).forEach((v,i)=>indices[i<4?(i<2?0:1):i%2].push(i));
+ const compact=stage.classList.contains('shortRails110'),usable=compact?(space-7)/2:space;
+ [left,right].forEach((bar,j)=>{
+  const key=JSON.stringify(indices[j].map(i=>[i,roomName(i),i===room]));
+  if(bar.dataset.layout110!==key){
+   bar.innerHTML=indices[j].map(i=>{
+    const name=safe(roomName(i));
+    return '<button class="roomShortcut108 '+(i===room?'on':'')+'" aria-label="'+name+'" title="'+name+'" '+(i===room?'aria-current="location" ':'')+'onclick="shortcut27('+i+')"><span class="roomLabel108">'+name+'</span></button>';
+   }).join('');
+   bar.dataset.layout110=key;
+  }
+  bar.style.setProperty('--rail-font',(usable<65?11:usable<90?12:usable<115?13:14)+'px');
+  bar.hidden=!indices[j].length;
+ });
 }
 if(typeof window!=='undefined'){
  window.addEventListener('resize',()=>requestAnimationFrame(sides27))
@@ -2117,7 +2199,7 @@ function menu(){
  let other=p.rooms.findIndex(a=>a!==r&&a.things.some(o=>isTub(o.id)))
  let help=tub()?'おふろに いれる いろを えらんでね':other>=0?roomName(other)+' に おふろが あるよ':'まずは おふろを おこう！'
  let id=p.bag.find(isTub),put=(other>=0?btn('🛁 '+roomName(other)+'へ','go()','on'):'')+(id?B('🛁 '+extras[id].name+'を おく','place('+id+')','on'):'')
- screen('バスボール',B('おふろの かぐ','Spa.shop()')+' '+(tub()?B('おふろに はいる','invite25(Bath.tub(),performance.now(),true)','on')+' '+btn('おもちゃを うかべる','floats()','on'):'')+'<p>'+help+'</p>'+(tub()?stockGrid(false):'<p>'+put+'</p>')+btn('おもちゃやへ かいにいく','goShop90()')+' '+btn('ずかん　'+num()+' / 12','album()')+' '+B('とじる','home()'))
+ screen('バスボール',B('おふろの かぐを かう','Spa.shop()')+' '+(tub()?B('おふろに はいる','invite25(Bath.tub(),performance.now(),true)','on')+' '+btn('おもちゃを うかべる','floats()','on'):'')+'<p>'+help+'</p>'+(tub()?stockGrid(false):'<p>'+put+'</p>')+btn('おもちゃやへ かいにいく','goShop90()')+' '+btn('ずかん　'+num()+' / 12','album()')+' '+B('とじる','home()'))
 }
 function album(){
  screen('おふろずかん　'+num()+' / 12','<div class="bathbook23">'+sets.map((a,i)=>'<div class="set23" style="--paint:'+colors[i]+'">'+names[i]+a.map(v=>state().found[v]?btn(icon(v+4)+'<small>'+pets[v]+' ×'+state().found[v]+'</small>','detail('+v+')'):'<div class="hidden23">？</div>').join('')+'</div>').join('')+'</div>'+btn('バスボール','go()')+' '+btn('おもちゃやへ','goShop90()')+' '+B('とじる','home()'))
@@ -3527,7 +3609,7 @@ const TryFurniture63=(()=>{
  }
  return {action,open,choose,move,turn,draw,back,commit}
 })()
-function offer(id){if(retiredFurniture89.has(id)||isCar42(id)||id>=275&&id<=278)return;if(isTub(id)||isSpa24(id)||id>=31)return seeProduct(id);let cost=extras[id]?.cost??(owned(id)?0:prices[id%7]),decor=id<21&&[4,5].includes(id%7),title=decor?decorNames94[Math.floor(id/7)]:(themeNames89[tab]||'');modal('かぐやさん','<h1>'+title+'<br>'+(extras[id]?extras[id].name:items[id%7])+'</h1>'+(decor?'<div class="showcase"><canvas class="preview" data-preview="'+id+'" width="440" height="220"></canvas></div>':'')+(p.coins>=cost?balance(cost):'')+TryFurniture63.action(id)+' '+B('もどる','shop(tab)')+' '+(cost>p.coins?B('あと '+(cost-p.coins)+'まい ・ まなぶ','study()'):B(cost?''+coinIcon100()+' '+cost+' で かう':'つかう','buy('+id+')','on')))}
+function offer(id){if(retiredFurniture89.has(id)||isCar42(id)||id>=275&&id<=278)return;if(isTub(id)||isSpa24(id)||id>=31)return seeProduct(id);let cost=extras[id]?.cost??(owned(id)?0:prices[id%7]),decor=id<21&&[4,5].includes(id%7),title=decor?decorNames94[Math.floor(id/7)]:(themeNames89[tab]||'');modal('かぐやさん','<h1>'+title+'<br>'+(extras[id]?extras[id].name:items[id%7])+'</h1>'+'<div class="showcase"><canvas class="preview" data-preview="'+id+'" width="440" height="'+(decor?220:316)+'"></canvas></div>'+(p.coins>=cost?balance(cost):'')+TryFurniture63.action(id)+' '+B('もどる','shop(tab)')+' '+(cost>p.coins?B('あと '+(cost-p.coins)+'まい ・ まなぶ','study()'):B(cost?''+coinIcon100()+' '+cost+' で かう':'つかう','buy('+id+')','on')))}
 function specialtyRoom90(id){let kind=isYard23(id)?5:isTub(id)||isSpa24(id)?2:null;return kind===null?room:p.rooms.findIndex(a=>a.kind===kind)}
 function placeOwned90(id){if(!p.bag.includes(id))return;let i=specialtyRoom90(id);if(i<0)return note('おく おへやを つくってね');if(street||i!==room)enter(i);place(id)}
 function buy(id){if(retiredFurniture89.has(id)||isCar42(id)||id>=275&&id<=278)return;if(extras[id]){let cost=extras[id].cost;if(p.coins<cost)return;let i=specialtyRoom90(id);if(i>=0&&(street||i!==room))enter(i);p.coins-=cost;p.bag.push(id);if(i<0){home();note('もちものに しまったよ。おく おへやを つくってね');return}place(id);return}let k=id%7,t=Math.floor(id/7);if(!owned(id)){if(p.coins<prices[k])return;p.coins-=prices[k];if(k===4)p.walls.push(t);else if(k===5)p.rugs.push(t);else p.bag.push(id)}place(id)}
@@ -4029,13 +4111,13 @@ return {material,baseFloor,legacyWall}
 const Decor47=(()=>{
 const names=[['しっくい','クリーム','はちみつの木','こばな','ギンガム','みずいろの腰板','リボン','ラベンダー','しろと金','おほしさま','にじとくも','どうぶつ','森のこみち','どんぐり','あかレンガ','ほしぞら','うみのなか','ゆきのけっしょう'],['あかるい木','くるみの木','しろい木','ヘリンボーン','だいりせき','テラコッタ','パステル','たたみ','ふわふわ','レンガ']]
 const keys=['paper47','deck47'],labels=['かべがみ','ゆか'],prices=[200,300]
-const groups=[['リビング',[269,270,271,268,267,258,259,260,261,262,1,8,15,0,7,14,24,35,36,37]],['しんしつ',[263,261,228,2,9,16,32,33]],['キッチン',[260,21,23,24,41]],['こどもべや',[266,31,6,13,20,35,257]],['かでん',[267,258,23,36,40]],['インテリア',[272,273,274,264,265,257,34,38,42,3,10,17]],['おふろの かぐ',[22,211,212,213,214,215,216,217,218,25,39,40]],['ラグ・もとの壁',[5,12,19,4,11,18]],['ようしつ',[269,270,271,272,273,274]],['わしつ',[263,264,265,266,267,268,259,260,261,262]],['おにわ',[202,203,204,205,206,207,208,209,210]]]
+const groups=[['リビング',[269,270,271,268,267,258,259,260,261,262,1,8,15,0,7,14,24,35,36,37]],['しんしつ',[263,261,228,2,9,16,32,33]],['キッチン',[260,21,23,24,41]],['こどもべや',[266,31,6,13,20,35,257]],['かでん',[267,258,23,36,40]],['かざり・がっき',[272,273,274,264,265,257,34,38,42,3,10,17]],['おふろ',[22,211,212,213,214,215,216,217,218,25,39,40]],['ラグ・かべがみ',[5,12,19,4,11,18]],['ようふう',[269,270,271,272,273,274]],['わふう',[263,264,265,266,267,268,259,260,261,262]],['おにわ',[202,203,204,205,206,207,208,209,210]]]
 let target=0,chosen=[],kind=0,fromEdit=false,cat=0,confirming=false
 function shopList(k=0){
  cat=k;tab=0
- let tabs=groups.map(([s],i)=>B(s,'Decor47.shopList('+i+')',k===i?'on':'')).join('')
+ let tabs=[0,1,2,3,6,10,4,5,7,8,9].map(i=>B(groups[i][0],'Decor47.shopList('+i+')',k===i?'on':'').replace('<button','<button data-furniture-cat="'+i+'"')).join('')
  let items=groups[k][1].filter(id=>!retiredFurniture89.has(id)).map(id=>tile(id,'Decor47.offer')).join('')
- modal('かぐやさん','<div class="nav47">'+B('かべがみ','Decor47.open(0)','mat47')+B('ゆか','Decor47.open(1)','mat47')+'</div><div class="cats47">'+tabs+'</div>'+grid(items)+'<div class="nav47">'+B('テーマで さがす','shop(0)')+B('しょうてんがい','toTown()')+'</div>')
+ modal('かぐやさん','<div class="nav47">'+B('かべの もよう','Decor47.open(0)','mat47')+B('ゆかの もよう','Decor47.open(1)','mat47')+'</div><div class="cats47">'+tabs+'</div>'+grid(items)+'<div class="nav47">'+B('テーマで さがす','shop(0)')+B('しょうてんがい','toTown()')+'</div>')
 }
 function offerAt(id,k){if(!groups[k]?.[1].includes(id))return;cat=k;product(id)}
 function product(id){
@@ -5776,7 +5858,7 @@ const state=()=>{let d=p.adult??={right:0,answered:0,seen:[],missed:[]};if(!Obje
 const ranges={0:[0,30],1:[30,60],3:[60,80],4:[80,100],5:[100,bank.length]}
 const pool=mode=>{const r=ranges[mode];return r?Array.from({length:r[1]-r[0]},(_,i)=>i+r[0]):[]}
 function entry(){
- return B('大人向け　<span>常識・マナー・漢字・略語・ニュース</span>','Adult.menu()','adultEntry')
+ return B('<strong>大人向け</strong><span>常識・マナー・漢字・略語・ニュース</span>','Adult.menu()','adultEntry')
 
 }
 function menu(){
@@ -6258,7 +6340,7 @@ const BreadLesson71=(()=>{
  return {start,pick,showHint,check,next,leave}
 })()
 function studyGrid77(){
- return grid(subs.map((s,i)=>B(s+'<small>Lv.'+p.levels[i]+'　'+topics[i][p.levels[i]-1]+'</small>','level('+i+')')).join(''))
+ return '<div class="grid studySubjectGrid111">'+subs.map((s,i)=>B('<span class="subjectTitle111">'+s+'</span><span class="subjectLevel111">Lv.'+p.levels[i]+'</span><span class="subjectTopic111">'+topics[i][p.levels[i]-1]+'</span>','level('+i+')','studySubject111')).join('')+'</div>'
 }
 function study(){
  if(edit)animals.forEach(seat);edit=false;sel=null;hud()
@@ -6272,7 +6354,7 @@ function studySubjects77(){
  if(tour)return study()
  modal('きょうかから えらぶ','<div class="studySub77">'+studyGrid77()+
  B('<span><strong>えいご：きいて さがす</strong><small>ことばや かずを きいて、えから えらぶ</small></span>','EnglishListen72.menu()','breadEntry71 listenEntry72')+
- '<div class="studyBack77">'+B('← まなぶ','study()')+'</div>'+Adult.entry()+'</div>')
+ Adult.entry()+'<div class="studyBack77">'+B('← まなぶ','study()')+'</div></div>')
 }
 function studyShops77(){
  if(tour)return study()
