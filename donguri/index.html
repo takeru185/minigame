@@ -4,7 +4,10 @@
 #trip38 .dock38{flex-wrap:wrap}
 #trip38 .dock38 button[onclick^="Trip38.chooseFrame64"]{min-height:42px}
 </style>
-<title>どんぐりの家 Ver.91</title><style>#panel>article:has(#tryRoom63){width:min(94vw,870px);padding:clamp(7px,1.6vmin,16px)}
+<title>どんぐりの家 Ver.100</title><style>
+.coinIcon100{display:inline-flex!important;align-items:center;justify-content:center;vertical-align:-.22em;width:1.35em;height:1.35em;line-height:1;flex:none;margin:0;padding:0}
+.coinIcon100>svg{display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;flex:none}
+</style><style>#panel>article:has(#tryRoom63){width:min(94vw,870px);padding:clamp(7px,1.6vmin,16px)}
 #tryRoom63{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(140px,1fr);align-items:center;gap:.65em}
 #tryRoom63 canvas{width:auto;max-width:100%;height:auto;margin:auto;max-height:calc(90dvh - 79px);object-fit:contain;cursor:crosshair;display:block;background:#f0d6ad;border-radius:.6em;touch-action:manipulation}
 .tryCtrl63{font-size:clamp(12px,3.4vmin,17px);text-align:center;display:grid;gap:.38em}
@@ -810,6 +813,8 @@ input{-webkit-user-select:text;user-select:text;font-size:max(16px,2.5vmin)}
 #panel #ex56 .gazette57 button.newsZoom57:after{position:absolute;content:"＋";right:3px;bottom:3px;background:#fff9dfed;border-radius:50%;width:17px;line-height:17px;color:#54351c;font:700 12px/17px system-ui,sans-serif}
 #panel #ex56 .gazette57 .pic56,#panel #ex56 .gazetteZoomArt57 .pic56{display:block;margin:0;width:100%;border-radius:.45em;aspect-ratio:1.5}
 #panel .issue57{background-size:200% 500%}
+#ex56 .splitBadge97{color:#2868ae;font-weight:bold;font-size:.85em}
+#ex56 .splitNotice97{display:block;background:#e4f0fb;color:#245e9b;border-radius:.45em;padding:.32em .5em;margin:.25em 0;font-size:.85em;line-height:1.35}
 #panel .issue85{background-size:200% 200%}
 #panel .bankruptcy85{background-image:url(v91/bankruptcy.png)}
 #panel .scandal85{background-image:url(v91/scandal_v2.png)}
@@ -829,6 +834,10 @@ input{-webkit-user-select:text;user-select:text;font-size:max(16px,2.5vmin)}
 #panel .co571{background-image:url(v57/7068d409a5ff56699a51.webp)}
 #panel .co572{background-image:url(v57/a3ca0c13c8f4eb4e0227.webp)}
 #panel .co573{background-image:url(v57/3f5d527ff56077090b07.webp)}
+#panel .co960{background-image:url(v96/honey-3996063a92a4a481.webp)}
+#panel .co961{background-image:url(v96/mochi-13d52481344ac973.webp)}
+#panel .co962{background-image:url(v96/wood-57942b84e3410804.webp)}
+#panel .co963{background-image:url(v96/ice-79c7485d01734862.webp)}
 .cake36>.sweet36,.cake36 span i{width:100%;height:100%}
 .cake36 span{position:absolute;width:23%;height:23%;transform:translate(-50%,-70%);filter:drop-shadow(0 3px 2px #55110033)}
 #panel #shop36 .place36{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;touch-action:manipulation}
@@ -1049,6 +1058,8 @@ input{-webkit-user-select:text;user-select:text;font-size:max(16px,2.5vmin)}
 #panel .book19+.side19 .album83,#panel .book19+.side19 .row19{grid-column:1/-1;margin:0;gap:1vmin}
 #panel .book19+.side19 button{min-height:9vmin;padding:.45vmin .7vmin;font-size:clamp(12px,2.6vmin,21px);box-shadow:0 .5vmin .7vmin #54341c33}
 #panel .album83 small{display:inline-block;margin-left:.6em}
+.decorChip94{display:inline-block;width:.95em;height:.95em;border:1px solid #6b5239;border-radius:50%;vertical-align:-.08em;margin-right:.25em;flex-shrink:0}
+#panel .grid button:has(.decorChip94) small{white-space:normal;overflow-wrap:anywhere;line-height:1.25}
 #panel .cards19:has(.rack19){width:min(97vw,180vh)}#panel .cards19 .rack19{grid-template-columns:repeat(6,minmax(0,1fr))}#panel .rack19 .foil19{width:min(12vw,20vmin)}}
 </style>
 <script>
@@ -1059,6 +1070,8 @@ subs=['かず','ことば','えいご','かたち','えあわせ','とけい'],f
 // V89 retires only identical or near-identical old shop designs. Legacy metadata stays intact for validation of older records.
 const retiredFurniture89=new Set([8,10,13,15,17,20])
 const themeNames89=['森のコテージ','いちごミルク','星あかり']
+const decorNames94=['森のコテージ（みどり）','いちごミルク（ピンク・ハート）','星あかり（あお・ほし）']
+const decorColors94=['#799752','#d96d89','#6571b7']
 const furnitureOffer89=f=>f==='offer'||f==='Decor47.offer'
 const furnitureCaption89=e=>/[\u3040-\u30ff\u3400-\u9fff]/.test(e.icon||'')?e.icon:''
 function migrateFurniture89(v){
@@ -1072,7 +1085,7 @@ let db={n:0,kids:[]},p,r,edit=false,sel,drag,tab=0,timer,dirty=true,quiz,animals
 try{db=JSON.parse(localStorage.getItem(key))||db}catch{}
 for(const child of db.kids){delete child.lessons;if(child.adult)delete child.adult.session}
 function save(){let ok=false;try{localStorage.setItem(key,JSON.stringify(db));ok=true}catch{$('warn').textContent='このブラウザでは保存できません'}dirty=true;return ok}
-function note(s){if(tour)return;$('toast').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('toast').textContent='',2300)}
+function note(s){if(tour)return;coinText100($('toast'),s);clearTimeout(timer);timer=setTimeout(()=>$('toast').textContent='',2300)}
 function journey(){
  let ate=p.cooked?.some(Boolean)||false
  return [p.stats.some(s=>s[1]>=5)||(p.adult?.answered||0)>=5,ate||p.gotFood||purchases().length>0,ate,!!p.arranged]
@@ -1220,7 +1233,7 @@ let incoming=null
 async function restoreFile(f){
  if(!f)return
  try{if(f.size>2000000)throw Error();incoming=readBackup(JSON.parse(await f.text()))
- modal('記録の読み込み','<p>'+incoming.name+'　🪙 '+incoming.coins+'</p><p>今のおうちを残し、別のおうちとして追加します。</p>'+B('追加する','addBackup()','on')+' '+B('やめる','settings()'))
+ modal('記録の読み込み','<p>'+incoming.name+'　'+coinIcon100()+' '+incoming.coins+'</p><p>今のおうちを残し、別のおうちとして追加します。</p>'+B('追加する','addBackup()','on')+' '+B('やめる','settings()'))
  }catch{incoming=null;note('この記録は読み込めません。保存した JSON を選んでください。')}
 }
 function addBackup(){if(!incoming)return;db.kids.push(incoming);incoming=null;loadKid(db.kids.length-1);note('おうちを ついかしたよ！')}
@@ -1318,7 +1331,7 @@ function apply28(){
 function roomName(i){let v=p.rooms[i];return (v.kind===4&&name28(v.title))||default28(i)}
 function rooms(){
  let tiles=p.rooms.map((v,i)=>'<div class="roomCard28">'+B('<canvas width="360" height="246" data-room22="'+i+'"></canvas>'+mark28(v)+' '+roomName(i)+'<small>'+(room===i?'いま ここ　':'')+'かぐ '+v.things.length+'こ</small>','enter('+i+')',room===i?'on':'')+(tour?'':B(v.kind===4?'✎ なまえと マーク':'✎ マーク','personalize28('+i+')','edit28'))+'</div>').join('')
- modal('どのおへやに いく？　'+p.rooms.length+' / 8','<div class="rooms22">'+tiles+'</div>'+(p.rooms.length<roomLimit27?B('＋ おへやを ふやす　🪙 500','expandRoom()'):'<small>おへやは 8つまでだよ</small>'))
+ modal('どのおへやに いく？　'+p.rooms.length+' / 8','<div class="rooms22">'+tiles+'</div>'+(p.rooms.length<roomLimit27?B('＋ おへやを ふやす　'+coinIcon100()+' 500','expandRoom()'):'<small>おへやは 8つまでだよ</small>'))
  if(ready)document.querySelectorAll('[data-room22]').forEach(el=>{let c=el.getContext('2d'),a=p.rooms[+el.dataset.room22];c.save();c.scale(.3,.3);paintRoom47(c,a);c.restore()})
 }
 
@@ -1361,6 +1374,11 @@ const motifs={
  gear:'<path fill="#9cbbad" d="M17 4h10l1 5 5 3 5-1 4 9-5 3v3l3 5-7 7-5-3-2 5h-9l-1-5-5-2-4 1-5-8 4-4v-3l-3-5 7-7 5 3Z"/><circle cx="22" cy="22" r="7" fill="#fff5d9"/>'
 }
 function icon(k){return '<svg aria-hidden="true" viewBox="0 0 44 44" fill="none" stroke="#714326" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round">'+motifs[k]+'</svg>'}
+function coinIcon100(){return '<span class="coinIcon100" role="img" aria-label="コイン">'+icon('coin')+'</span>'}
+function coinText100(el,s){
+ const parts=String(s).split('🪙');el.replaceChildren()
+ parts.forEach((part,i)=>{if(i){const t=document.createElement('template');t.innerHTML=coinIcon100();el.append(t.content)}el.append(document.createTextNode(part))})
+}
 function nav(k,s,fn,style=''){return B(icon(k)+'<span>'+s+'</span>',fn,'nav '+style)}
 function wallet(){return '<span class="wallet" aria-label="コイン '+p.coins+'">'+icon('coin')+p.coins+'</span>'}
 function hud(){
@@ -1875,11 +1893,11 @@ function screen(title,body){
  document.querySelectorAll('[data-bath]').forEach(el=>draw(el.getContext('2d'),+el.dataset.bath,100,84,161))
 }
 function stockGrid(buying){
- return '<div class="balls23">'+names.map((s,i)=>btn(icon(i)+s+'<small>'+(buying?'🪙 50 ・ ':'')+state().stock[i]+'こ あるよ</small>'+(!buying?'<small>'+(state().stock[i]?'タッチで つかう':'おもちゃやへ')+'</small>':''),(buying?'offer(':'chooseBall(')+i+')',!buying&&state().stock[i]?'on':'')).join('')+'</div>'
+ return '<div class="balls23">'+names.map((s,i)=>btn(icon(i)+s+'<small>'+(buying?''+coinIcon100()+' 50 ・ ':'')+state().stock[i]+'こ あるよ</small>'+(!buying?'<small>'+(state().stock[i]?'タッチで つかう':'おもちゃやへ')+'</small>':''),(buying?'offer(':'chooseBall(')+i+')',!buying&&state().stock[i]?'on':'')).join('')+'</div>'
 }
 function shop(){
  if(!actualShop90(7))return
- screen('おもちゃやさん：バスボール','<strong>1こ 🪙 50　・　なかから 1ぴき でてくるよ</strong>'+stockGrid(true)+btn('📖 ずかん　'+num()+' / 12','album()')+' '+btn('🛁 おふろへ','go()','on')+' ' +B('おもちゃやさん','toyShop()'))
+ screen('おもちゃやさん：バスボール','<strong>1こ '+coinIcon100()+' 50　・　なかから 1ぴき でてくるよ</strong>'+stockGrid(true)+btn('📖 ずかん　'+num()+' / 12','album()')+' '+btn('🛁 おふろへ','go()','on')+' ' +B('おもちゃやさん','toyShop()'))
 }
 function lineup(i){
  return '<div class="line23">'+sets[i].map(v=>'<div>'+icon(v+4)+'<small>'+pets[v]+'</small></div>').join('')+'</div>'
@@ -1898,7 +1916,7 @@ function playing86(){return ticket?.owner===p&&ticket?.el?.isConnected}
 function offer(i,fromBath=false){
  if(playing86()||!actualShop90(7)||!names[i])return
  let ready=!!targetTub86()
- screen(names[i]+'の バスボール','この なかの どれかが でるよ'+lineup(i)+'<small>おなじ こが でることも あるよ</small>'+balance(50)+'<div class="offer86">'+(p.coins>=50?btn('🪙 50 で かう','buy()','on')+(ready?btn('🛁 50で かってすぐ つかう','buyUse86()','on'):''):'')+'</div>'+(!ready?'<p>すぐ つかうには おうちに おふろを おいてね。</p>':'')+btn('もどる','shop()'))
+ screen(names[i]+'の バスボール','この なかの どれかが でるよ'+lineup(i)+'<small>おなじ こが でることも あるよ</small>'+balance(50)+'<div class="offer86">'+(p.coins>=50?btn(''+coinIcon100()+' 50 で かう','buy()','on')+(ready?btn('🛁 50で かってすぐ つかう','buyUse86()','on'):''):'')+'</div>'+(!ready?'<p>すぐ つかうには おうちに おふろを おいてね。</p>':'')+btn('もどる','shop()'))
  ticket={owner:p,i,buy:true,at:street,screen:$('panel').firstElementChild}
 }
 function buy(){
@@ -2038,7 +2056,7 @@ function fizz(c,i,v,who,t,pair=animals.filter(a=>a.sit===tub()).length===2,o=tub
 function prize(){
  if(ticket?.v===undefined||ticket.owner!==p||!ticket.el?.isConnected)return
  let {i,v,fresh,o}=ticket;ticket=null;if(r.things.includes(o))chosenTub=o;bell(fresh?12:7)
- screen((fresh?'✨ はじめまして！':'また あえたね！'),'<div class="prize23">'+icon(v+4)+'</div><strong>'+(fresh?'<span class="new86">NEW!</span>':'')+pets[v]+'　×'+state().found[v]+'</strong><p>ずかんに のったよ　'+num()+' / 12</p>'+(state().stock[i]?btn('🫧 もういっかい（あと '+state().stock[i]+'こ）','chooseBall('+i+')','on'):btn('🪙 50・おもちゃやへ','goShop90('+i+')','on'))+' '+btn('🦆 うかべる','floats()','on')+' '+btn('📖 ずかん','album()','on')+' '+btn('おふろへ','menu()')+' '+B('とじる','home()'))
+ screen((fresh?'✨ はじめまして！':'また あえたね！'),'<div class="prize23">'+icon(v+4)+'</div><strong>'+(fresh?'<span class="new86">NEW!</span>':'')+pets[v]+'　×'+state().found[v]+'</strong><p>ずかんに のったよ　'+num()+' / 12</p>'+(state().stock[i]?btn('🫧 もういっかい（あと '+state().stock[i]+'こ）','chooseBall('+i+')','on'):btn(''+coinIcon100()+' 50・おもちゃやへ','goShop90('+i+')','on'))+' '+btn('🦆 うかべる','floats()','on')+' '+btn('📖 ずかん','album()','on')+' '+btn('おふろへ','menu()')+' '+B('とじる','home()'))
 }
 return {tub,floats,water,selectTub,pick,toggle,menu,shop,goShop90,offer,buy,buyUse86,chooseBall,use,prize,album,detail,go,fizz,stock}
 })()
@@ -2079,9 +2097,9 @@ toyData.forEach(([name,cost,icon,x,y,w,h,width],i)=>{
 })
 function toyShop(id){
  let e=toyIds.includes(id)?extras[id]:null
- modal('おもちゃやさん',e?'<div class="single">'+tile(id,'toyShop')+'</div>'+balance(e.cost)+(p.coins<e.cost?'':B('🪙 '+e.cost+' で かう','getToy('+id+')','on'))+' '+B('もどる','toyShop()'):B('ガチャガチャ　🪙 200','G44.lobby()','on')+' '+B('🫧 バスボール　🪙 50','Bath.shop()','on')+'<p>おうちに おいて タッチで あそぼう！</p>'+grid(toyIds.map(n=>tile(n,'toyShop').replace('<small>','<small>🪙 '+extras[n].cost+'　')).join('')))
+ modal('おもちゃやさん',e?'<div class="single">'+tile(id,'toyShop')+'</div>'+balance(e.cost)+(p.coins<e.cost?'':B(''+coinIcon100()+' '+e.cost+' で かう','getToy('+id+')','on'))+' '+B('もどる','toyShop()'):B('ガチャガチャ　'+coinIcon100()+' 200','G44.lobby()','on')+' '+B('🫧 バスボール　'+coinIcon100()+' 50','Bath.shop()','on')+'<p>おうちに おいて タッチで あそぼう！</p>'+grid(toyIds.map(n=>tile(n,'toyShop').replace('<small>','<small>'+coinIcon100()+' '+extras[n].cost+'　')).join('')))
 }
-function balance(cost){return cost?'<div>🪙 '+(p.coins>=cost?p.coins+' − '+cost+' ＝ '+(p.coins-cost)+' まい のこるよ':'あと '+(cost-p.coins)+' まい で かえるよ')+'</div>':''}
+function balance(cost){return cost?'<div>'+coinIcon100()+' '+(p.coins>=cost?p.coins+' − '+cost+' ＝ '+(p.coins-cost)+' まい のこるよ':'あと '+(cost-p.coins)+' まい で かえるよ')+'</div>':''}
 const fabrics=new Map()
 function fabric(c,img,x,y,w,h,who,out){
  if(!out)stamp(c,img,x,y,w,h)
@@ -2267,9 +2285,9 @@ function fitting(k=0,u=active?.who32??animals[0].who32,j=clothes32(u)[k]){
  if(!ids.includes(j))return
  let page=Math.floor(ids.indexOf(j)/4),pages=Math.ceil(ids.length/4),price=p.closet[k].includes(j)?0:styleCost[k][j]
  function pick(i){return 'fitting('+[k,u,i]+')'}
- let opts=ids.slice(page*4,page*4+4).map(i=>B('<canvas width="204" height="220" data-look="'+i+'"></canvas>'+styles[k][i]+'<small>'+(clothes32(u)[k]===i?'✓ いまの すがた':p.closet[k].includes(i)?'もってる':'🪙 '+styleCost[k][i])+'</small>',pick(i),i===j?'on':'')).join('')
+ let opts=ids.slice(page*4,page*4+4).map(i=>B('<canvas width="204" height="220" data-look="'+i+'"></canvas>'+styles[k][i]+'<small>'+(clothes32(u)[k]===i?'✓ いまの すがた':p.closet[k].includes(i)?'もってる':''+coinIcon100()+' '+styleCost[k][i])+'</small>',pick(i),i===j?'on':'')).join('')
  let pager=pages>1?'<div class="rack">'+B('◀ まえ',pick(ids[((page+pages-1)%pages)*4]))+'<b>'+(page+1)+' / '+pages+'</b>'+B('つぎ ▶',pick(ids[((page+1)%pages)*4]))+'</div>':''
- let action=price>p.coins?'<strong>あと 🪙 '+(price-p.coins)+' まい だよ</strong>':B(price?'🪙 '+price+' で かって きがえる':'これに する','wear('+[k,u,j]+')','on')
+ let action=price>p.coins?'<strong>あと '+coinIcon100()+' '+(price-p.coins)+' まい だよ</strong>':B(price?''+coinIcon100()+' '+price+' で かって きがえる':'これに する','wear('+[k,u,j]+')','on')
  const salonViews=k===1?'<div class="salonViews63" role="group" aria-label="しちゃくの むき"><strong aria-hidden="true">むき</strong>'+['まえ','よこ','うしろ'].map((label,i)=>'<button type="button" data-salon-view63="'+i+'" aria-pressed="'+(i===salonView63)+'">'+label+'</button>').join('')+'</div>':''
  const actors63=animals.map(a=>B(names32[a.who32],'fitting('+k+','+a.who32+')',u===a.who32?'on':'')).join(' ')+(street?'':' '+B('👗 ふく','fitting(0,'+u+')',k?'':'on')+' '+B('🎀 あたま','fitting(1,'+u+')',k?'on':''))
  const tools63=k===1?'<div class="salonTools63"><div class="salonActors63">'+actors63+'</div>'+salonViews+'</div>':actors63
@@ -2525,12 +2543,12 @@ function progress84(){
 function shop(){
  if(due84())return Shops36.open()
  if(p.unsealing)return resume()
- panel('カードやさん',(unlocked84()?'':progress84())+'<b>ひとつ えらんでね　・　5まい いり</b><div class="rack19">'+series.map((s,k)=>!available84(50*k)?'<button disabled class="lock84"><span class="pack83">第2弾</span>'+pack(k)+'🔒<small>第1弾 120種から</small></button>':btn('<span class="pack83">第'+(k<3?1:2)+'弾</span>'+pack(k)+'🪙 100<small>'+count(k)+' / 50 しゅるい</small>','offer('+k+')')).join('')+'</div><b>⭐ かならず 1まいは レアいじょう！</b>'+row(btn('📖 アルバム　'+total()+' / 300','album()','on')+btn('🔄 こうかん','exchange()')+B('もどる','home()'))+'<details><summary>カードの でる わりあい</summary>1〜4まいめ　'+oddsText82(odds1.normal)+'<br>5まいめ　'+oddsText82(odds1.guaranteed)+'<br>おなじ カードが でることも あるよ。ゲームの コインだけで あそべます。</details>')
+ panel('カードやさん',(unlocked84()?'':progress84())+'<b>ひとつ えらんでね　・　5まい いり</b><div class="rack19">'+series.map((s,k)=>!available84(50*k)?'<button disabled class="lock84"><span class="pack83">第2弾</span>'+pack(k)+'🔒<small>第1弾 120種から</small></button>':btn('<span class="pack83">第'+(k<3?1:2)+'弾</span>'+pack(k)+''+coinIcon100()+' 100<small>'+count(k)+' / 50 しゅるい</small>','offer('+k+')')).join('')+'</div><b>⭐ かならず 1まいは レアいじょう！</b>'+row(btn('📖 アルバム　'+total()+' / 300','album()','on')+btn('🔄 こうかん','exchange()')+B('もどる','home()'))+'<details><summary>カードの でる わりあい</summary>1〜4まいめ　'+oddsText82(odds1.normal)+'<br>5まいめ　'+oddsText82(odds1.guaranteed)+'<br>おなじ カードが でることも あるよ。ゲームの コインだけで あそべます。</details>')
 }
 function offer(k){
  if(!available84(k*50))return shop()
  if(p.unsealing)return resume()
- panel(series[k],'<div class="scene19 offer19">'+pack(k)+'<div class="side19"><strong>5まい いり　🪙 100</strong>レアいじょう 1まい かくてい'+balance(100)+(p.coins>=100?btn('100 で かう','buy('+k+')','on'):B('🏠 おうちへ','goShop(0)'))+btn('もどる','shop()')+'</div></div>')
+ panel(series[k],'<div class="scene19 offer19">'+pack(k)+'<div class="side19"><strong>5まい いり　'+coinIcon100()+' 100</strong>レアいじょう 1まい かくてい'+balance(100)+(p.coins>=100?btn('100 で かう','buy('+k+')','on'):B('🏠 おうちへ','goShop(0)'))+btn('もどる','shop()')+'</div></div>')
 }
 function roll(k,guarantee){
  let lim=limits[k],odds=odds1
@@ -2577,7 +2595,7 @@ function result(){
  if(p.unsealing){last={owner:p,...p.unsealing};delete p.unsealing;save()}
  if(!last||last.owner!==p)return album()
  let k=Math.floor(last.ids[0]/50)
- panel('アルバムに いれたよ！','<div class="results19">'+last.ids.map((id,i)=>btn(card(id)+(last.fresh[i]?'<b class="note19">NEW!</b>':''),'detail('+id+',true)','bare19')).join('')+'</div><b>あたらしい カード　'+last.fresh.filter(Boolean).length+'まい</b><p>'+series[k]+'　'+count(k)+' / 50</p>'+row((street?.shop===8&&available84(k*50)?(p.coins>=100?btn('おなじパックを かう　🪙 100','buy('+k+')','on'):'<small>あと '+(100-p.coins)+' まいで もう１パック</small>'):'')+btn('📖 アルバム','album('+k+','+Math.floor(last.ids[0]%50/9)+')')+(street?btn('おみせへ','shop()'):'')+B('とじる','home()')))
+ panel('アルバムに いれたよ！','<div class="results19">'+last.ids.map((id,i)=>btn(card(id)+(last.fresh[i]?'<b class="note19">NEW!</b>':''),'detail('+id+',true)','bare19')).join('')+'</div><b>あたらしい カード　'+last.fresh.filter(Boolean).length+'まい</b><p>'+series[k]+'　'+count(k)+' / 50</p>'+row((street?.shop===8&&available84(k*50)?(p.coins>=100?btn('おなじパックを かう　'+coinIcon100()+' 100','buy('+k+')','on'):'<small>あと '+(100-p.coins)+' まいで もう１パック</small>'):'')+btn('📖 アルバム','album('+k+','+Math.floor(last.ids[0]%50/9)+')')+(street?btn('おみせへ','shop()'):'')+B('とじる','home()')))
 }
 let current=0,page=0
 function album(k=0,j=0){
@@ -2800,7 +2818,8 @@ return {arrival84,hit31,wall30,hang30,painting30,scene29,exchange,browse,confirm
 })()
 
 
-const stores=['おうち','やおや','パンや','おにくや','おさかなや','ようふく','びよういん','おもちゃ','カード','ケーキ','くるまや','しょうけん'],marks=['🏠','🥕','🥐','🍖','🐟','👗','✂️','🚂','🃏','🍰','🚗','🌱'],doors=[88,224,1120,2464,2912,672,1568,2016,3360,3808,4256,4704]
+const stores=['おうち','やおや','パンや','おにくや','おさかなや','ようふく','びよういん','おもちゃ','カード','ケーキ','くるまや','しょうけん'],marks=['🏠','🥕','🥐','🍖','🐟','👗','✂️','🚂','🃏','🍰','🚗','🌱'],laneOrder99=[1,3,4,2,9,5,6,7,8,10,11],tourDoors99=[88,224,1120,2464,2912,672,1568,2016,3360,3808,4256,4704],doors=stores.map((_,i)=>i===0?88:224+448*laneOrder99.indexOf(i))
+const doorX99=i=>(tour?tourDoors99:doors)[i]
 const townSprite=([x,y,w,h])=>[13,...[x,y,w,h].map(n=>n*1536/1254)]
 sprites.push(...[[42,26,264,301],[339,67,277,213],[665,69,222,213],[27,386,285,184],[327,365,284,231],[661,375,218,208],[18,680,292,178],[365,628,221,265],[623,659,291,217],[924,31,304,285],[918,335,316,283],[917,630,320,290]].map(townSprite))
 const tote=townSprite([626,921,290,298])
@@ -2810,12 +2829,12 @@ const dishId=j=>j<3?j:j+15,foodIndex52=i=>i<15?i+3:i+30
 function purchases(){return p.pantry||(p.pantry=[])}
 function toTown(){
  if(edit||meal||drag||!ready)return
- street={x:tour?doors[0]:1000,cam:0,dest:null,shop:0,dist:0,sign:1}
+ street={x:tour?doorX99(0):1000,cam:0,dest:null,shop:0,dist:0,sign:1}
  home();note('おみせを タッチして あるこう！')
 }
 function townUI(){if(!tour)return Lane.ui();
  $('topbar').innerHTML='<b>🌳 どんぐり商店街</b>'+wallet()+(tour?'':B('📖 アルバム','Cards.album()','albumBtn'))+nav('basket','かご '+purchases().length,'shoppingBag()')
- $('bar').innerHTML=stores.map((n,i)=>B('<em>'+marks[i]+'</em>'+n,'goShop('+i+')',(street.dest===i||street.dest===null&&Math.abs(street.x-doors[i])<2)?'on':'')).join('')
+ $('bar').innerHTML=stores.map((n,i)=>B('<em>'+marks[i]+'</em>'+n,'goShop('+i+')',(street.dest===i||street.dest===null&&Math.abs(street.x-doorX99(i))<2)?'on':'')).join('')
 }
 function arriveHome87(a){
  if(!a||street!==a)return
@@ -2823,10 +2842,10 @@ function arriveHome87(a){
  a.x=a.goal;a.dest=null;a.rate=0;street=null
  home();if(tour)guideStep('cook');else if(Number.isInteger(next))Kitchen52.arrive65(next)
 }
-function actualShop90(i){return !!street&&street.shop===i&&street.dest===null&&Math.abs(street.x-doors[i])<2}
+function actualShop90(i){return !!street&&street.shop===i&&street.dest===null&&Math.abs(street.x-doorX99(i))<2}
 function arriveShop88(a,i){
  if(!a||street!==a||i<=0)return
- a.x=doors[i];a.dest=null;a.rate=0;a.cam=clamp(a.x-600,0,tour?3280:3728);a.shop=i
+ a.x=doorX99(i);a.dest=null;a.rate=0;a.cam=clamp(a.x-600,0,tour?3280:3728);a.shop=i
  $('panel').innerHTML='';townUI();bell(8);shopDoor();if(tour)guideStep('soup')
 }
 function goShop(i,recipe=null){
@@ -2842,7 +2861,7 @@ function goShop(i,recipe=null){
  }
  $('panel').innerHTML='';recipeGame=null;delete a.recipe65
  if(i===0&&Number.isInteger(recipe))a.recipe65=recipe
- a.dest=i;a.goal=doors[i];townUI()
+ a.dest=i;a.goal=doorX99(i);townUI()
 }
 function townTap(x,y){if(!tour)return Neighbors46.touch(x,y)||Lane.tap(x,y);
  if(y>610){street.dest=-1;street.goal=clamp(x+street.cam,100,3610);townUI();return}
@@ -2868,7 +2887,7 @@ function streetFrame(t,dt){
  g.drawImage(art[12],-a.cam,0,2050,820)
  g.drawImage(art[14],2050-a.cam,0,1230,820)
  if(a.cam>2079){g.save();g.translate(3279-a.cam,0);g.scale(-1,1);g.drawImage(art[14],-1230,0,1230,820);g.restore();Cards.stall(3495-a.cam)}
- for(let i=0;i<stores.length;i++){let x=doors[i]-a.cam;if(x<0||x>1200)continue
+ for(let i=0;i<stores.length;i++){let x=doorX99(i)-a.cam;if(x<0||x>1200)continue
  g.save();g.shadowBlur=6;g.shadowColor='#53240a80';oval(x,146,118,34,a.dest===i?'#ddf59e':'#fff4d8');g.shadowBlur=0;label(stores[i],x,156,29,'#693714');g.restore()}
  }if(walking)oval(a.goal-a.cam,676,36,9,'#fff7becc')
  let who=active.bunny?0:1,h=(who?191:225)*size32(active),w=h*plush[who][3]/plush[who][4],x=a.x-a.cam,y=705
@@ -3004,7 +3023,7 @@ function cookbook(f){
  if(meal||edit)return
  for(let id of [21,24])if(!r.things.some(o=>o.id===id||id===24&&o.id===260)){note(extras[id].name+' を おへやに おいてね');return}
  fridgeChoice=f;recipeGame=null
- modal('やおやさんで おかいもの','<div class="kitchenGrid menuFood">'+recipes.slice(0,3).map((v,j)=>B(foodPic(j)+v.name+'<small>'+(p.cooked?.[j]?'⭐ '+p.cooked[j]+' かい':'はじめて')+'</small>','prepareSoup('+j+')')).join('')+'</div><p>スープを えらんで おかいもの。たべたら 🪙 ＋20</p>'+B('おまかせで つくる','autocook()')+' '+B(p.chime?'🔊 おと あり':'🔇 おと なし','p.chime=!p.chime;save();bell(5);cookbook(fridgeChoice)'))
+ modal('やおやさんで おかいもの','<div class="kitchenGrid menuFood">'+recipes.slice(0,3).map((v,j)=>B(foodPic(j)+v.name+'<small>'+(p.cooked?.[j]?'⭐ '+p.cooked[j]+' かい':'はじめて')+'</small>','prepareSoup('+j+')')).join('')+'</div><p>スープを えらんで おかいもの。たべたら '+coinIcon100()+' ＋20</p>'+B('おまかせで つくる','autocook()')+' '+B(p.chime?'🔊 おと あり':'🔇 おと なし','p.chime=!p.chime;save();bell(5);cookbook(fridgeChoice)'))
  paintFood()
 }
 function autocook(){home();beginMeal(fridgeChoice)}
@@ -3119,13 +3138,22 @@ g.restore()}
 function tile(id,f){
  const selling=furnitureOffer89(f)
  if(selling&&retiredFurniture89.has(id))return ''
- if(extras[id]){let e=extras[id],caption=selling?furnitureCaption89(e):e.icon;return B('<canvas class="preview" width="250" height="126" data-preview="'+id+'"></canvas>'+e.name+'<small>'+caption+(selling?' 🪙 '+e.cost:'')+'</small>',f+'('+id+')')}
- let t=Math.floor(id/7),k=id%7;return B('<canvas class="preview" width="250" height="126" data-preview="'+id+'"></canvas>'+items[k]+'<small>'+(selling?themeNames89[t]:['🌳','🍓','🌙'][t])+(selling?' 🪙 '+prices[k]:'')+'</small>',f+'('+id+')')
+ if(extras[id]){let e=extras[id],caption=selling?furnitureCaption89(e):e.icon;return B('<canvas class="preview" width="250" height="126" data-preview="'+id+'"></canvas>'+e.name+'<small>'+caption+(selling?' '+coinIcon100()+' '+e.cost:'')+'</small>',f+'('+id+')')}
+ let t=Math.floor(id/7),k=id%7,decor=k===4||k===5
+ return B('<canvas class="preview" width="250" height="126" data-preview="'+id+'"></canvas>'+items[k]+'<small>'+(decor?'<span class="decorChip94" style="background:'+decorColors94[t]+'" aria-hidden="true"></span>'+decorNames94[t]:selling?themeNames89[t]:['🌳','🍓','🌙'][t])+(selling?' '+coinIcon100()+' '+prices[k]:'')+'</small>',f+'('+id+')')
 }
-function previews(){document.querySelectorAll('[data-preview]').forEach(node=>{let id=+node.dataset.preview,c=node.getContext('2d'),k=id%7,t=Math.floor(id/7);if(!ready)return;if(id===22||id===25||id>=31){
- let f=face(id,Number(node.dataset.angle)||0),scale=Math.min((node.height-6)/f[4],(node.width-8)/f[3])
- c.clearRect(0,0,node.width,node.height);stamp(c,f,node.width/2,node.height-3,scale*f[3],scale*f[4]);return
-}if(t&&!extras[id]&&!fancy[id])c.filter=t===1?'hue-rotate(-32deg)':'hue-rotate(189deg)';if(k===4)c.drawImage(art[0],310,100,810,360,15,9,220,107);else{let f=face(id,0);stamp(c,f,125,123,Math.min(226,119*f[3]/f[4]),119)}})}
+function previews(){document.querySelectorAll('[data-preview]').forEach(node=>{
+ let id=+node.dataset.preview,c=node.getContext('2d'),k=id%7,t=Math.floor(id/7);if(!ready)return
+ c.clearRect(0,0,node.width,node.height)
+ if(id<21&&k===4){wallPreview94(c,node,t);return}
+ if(id<21&&k===5){let w=Math.min(node.width-16,(node.height-10)*552/242),h=w*242/552;drawRug94(c,t,node.width/2,(node.height+h)/2,w,h);return}
+ if(id===22||id===25||id>=31){
+  let f=face(id,Number(node.dataset.angle)||0),scale=Math.min((node.height-6)/f[4],(node.width-8)/f[3])
+  stamp(c,f,node.width/2,node.height-3,scale*f[3],scale*f[4]);return
+ }
+ let f=face(id,0),scale=Math.min((node.height-7)/f[4],(node.width-12)/f[3])
+ themeStamp94(c,f,node.width/2,node.height-3,scale*f[3],scale*f[4],t&&!extras[id]&&!fancy[id]?t:0)
+})}
 const roomPlus=[
  ['べんきょうづくえ','📖',100,2,184,'まなぶ を ひらくよ'],
  ['ようふくだんす','👗',120,2,236,'ふくを きがえよう'],
@@ -3159,7 +3187,7 @@ function shop(t){
 function seeProduct(id,angle=0){if(retiredFurniture89.has(id)||isCar42(id)||id>=275&&id<=278)return;
  let e=extras[id],count=p.bag.filter(i=>i===id).length,placed=p.rooms.reduce((n,room)=>n+room.things.filter(v=>v.id===id).length,0)
  let picture='<div class="showcase"><canvas class="preview" data-preview="'+id+'" data-angle="'+angle+'" width="440" height="316"></canvas>'+(new48(id)||id===228||id===257||isYard23(id)||isTub(id)||isSpa24(id)?'':B(angle?'↶ まえ':'↻ よこ','seeProduct('+id+','+(1-angle)+')'))+'</div>'
- let specialty=isYard23(id)?'おにわ':isTub(id)||isSpa24(id)?'おふろば':'',buyButton=p.coins>=e.cost?B('🪙 '+e.cost+' で かう','buy('+id+')','on'):B('あと '+(e.cost-p.coins)+'まい ・ まなぶ','study()')
+ let specialty=isYard23(id)?'おにわ':isTub(id)||isSpa24(id)?'おふろば':'',buyButton=p.coins>=e.cost?B(''+coinIcon100()+' '+e.cost+' で かう','buy('+id+')','on'):B('あと '+(e.cost-p.coins)+'まい ・ まなぶ','study()')
  modal(e.name,picture+(p.coins>=e.cost?balance(e.cost):'')+'<p>'+(e.hint||'')+'</p><small>'+(id===228?'4 × 2':specialty?e.cells+' × '+e.depth:e.cells)+'マス　・　'+(specialty?specialty+'に おくかぐ　・　':'')+'おへやに '+placed+'こ　・　もちものに '+count+'こ</small><p>'+B('もどる','shop(3)')+' '+TryFurniture63.action(id,1,angle)+' '+(count?B('もっているものを おく','placeOwned90('+id+')')+' ':'')+buyButton+'</p>')
 }
 function useProduct(v,t){
@@ -3280,7 +3308,7 @@ const TryFurniture63=(()=>{
   buy.disabled=!ok||p.coins<cost
   own.hidden=!have;own.disabled=!ok
   const priceStatus=$('tryPrice64'),info=p.coins<cost?'かうには あと '+(cost-p.coins)+'まい':'かうと 🪙 '+(p.coins-cost)+'まい のこるよ'
-  if(priceStatus.textContent!==info)priceStatus.textContent=info
+  if(priceStatus.dataset.coinText100!==info){priceStatus.dataset.coinText100=info;coinText100(priceStatus,info)}
   const old=[r,g,sel,edit]
   c.save()
   try{
@@ -3324,7 +3352,7 @@ const TryFurniture63=(()=>{
  }
  return {action,open,choose,move,turn,draw,back,commit}
 })()
-function offer(id){if(retiredFurniture89.has(id)||isCar42(id)||id>=275&&id<=278)return;if(isTub(id)||isSpa24(id)||id>=31)return seeProduct(id);let cost=extras[id]?.cost??(owned(id)?0:prices[id%7]);modal('かぐやさん','<h1>'+(themeNames89[tab]||'')+'<br>'+(extras[id]?extras[id].name:items[id%7])+'</h1>'+(p.coins>=cost?balance(cost):'')+TryFurniture63.action(id)+' '+B('もどる','shop(tab)')+' '+(cost>p.coins?B('あと '+(cost-p.coins)+'まい ・ まなぶ','study()'):B(cost?'🪙 '+cost+' で かう':'つかう','buy('+id+')','on')))}
+function offer(id){if(retiredFurniture89.has(id)||isCar42(id)||id>=275&&id<=278)return;if(isTub(id)||isSpa24(id)||id>=31)return seeProduct(id);let cost=extras[id]?.cost??(owned(id)?0:prices[id%7]),decor=id<21&&[4,5].includes(id%7),title=decor?decorNames94[Math.floor(id/7)]:(themeNames89[tab]||'');modal('かぐやさん','<h1>'+title+'<br>'+(extras[id]?extras[id].name:items[id%7])+'</h1>'+(decor?'<div class="showcase"><canvas class="preview" data-preview="'+id+'" width="440" height="220"></canvas></div>':'')+(p.coins>=cost?balance(cost):'')+TryFurniture63.action(id)+' '+B('もどる','shop(tab)')+' '+(cost>p.coins?B('あと '+(cost-p.coins)+'まい ・ まなぶ','study()'):B(cost?''+coinIcon100()+' '+cost+' で かう':'つかう','buy('+id+')','on')))}
 function specialtyRoom90(id){let kind=isYard23(id)?5:isTub(id)||isSpa24(id)?2:null;return kind===null?room:p.rooms.findIndex(a=>a.kind===kind)}
 function placeOwned90(id){if(!p.bag.includes(id))return;let i=specialtyRoom90(id);if(i<0)return note('おく おへやを つくってね');if(street||i!==room)enter(i);place(id)}
 function buy(id){if(retiredFurniture89.has(id)||isCar42(id)||id>=275&&id<=278)return;if(extras[id]){let cost=extras[id].cost;if(p.coins<cost)return;let i=specialtyRoom90(id);if(i>=0&&(street||i!==room))enter(i);p.coins-=cost;p.bag.push(id);if(i<0){home();note('もちものに しまったよ。おく おへやを つくってね');return}place(id);return}let k=id%7,t=Math.floor(id/7);if(!owned(id)){if(p.coins<prices[k])return;p.coins-=prices[k];if(k===4)p.walls.push(t);else if(k===5)p.rugs.push(t);else p.bag.push(id)}place(id)}
@@ -3404,13 +3432,13 @@ const G44=(()=>{
  function shop(){if(inShop())Shops36.open();else home()}
  function lobby(){
   if(!inShop())return
-  show('ガチャガチャ','<div class="stalls44">'+short.map((s,k)=>b(img(28+k)+'<span style="background:'+hue[k]+'">'+s+'</span><small>'+count(k)+' / 6</small>','machine('+k+')','stall44')).join('')+'</div>'+bar('<b>１かい　🪙 200</b>',b('コレクション','book(0)','go44')),'lobby','shop()')
+  show('ガチャガチャ','<div class="stalls44">'+short.map((s,k)=>b(img(28+k)+'<span style="background:'+hue[k]+'">'+s+'</span><small>'+count(k)+' / 6</small>','machine('+k+')','stall44')).join('')+'</div>'+bar('<b>１かい　'+coinIcon100()+' 200</b>',b('コレクション','book(0)','go44')),'lobby','shop()')
  }
  function machine(k){
   if(!inShop())return
   which=k;coins=0;angle=0
   let enough=p.coins>=200
-  show(names[k],'<div class="split44"><div class="vendor44">'+img(28+k)+'<button id="knob44" aria-label="ハンドル"></button><i id="fall44"></i></div><div class="info44"><strong>１かい　🪙 200</strong><div class="samples44">'+range(6).map(i=>img(k*6+i,qty(k*6+i)?'':'hidden44')).join('')+'</div><div id="step44" aria-live="polite">'+(enough?'100えんを ２まい いれてね':'あと '+(200-p.coins)+'えん たりないよ')+'</div><div id="pay44">'+(enough?b('100','pay(0)','coin44')+b('100','pay(1)','coin44'):'')+'</div>'+b('コレクション　'+count(k)+' / 6','book('+k+')')+'</div></div>','coins','lobby()')
+  show(names[k],'<div class="split44"><div class="vendor44">'+img(28+k)+'<button id="knob44" aria-label="ハンドル"></button><i id="fall44"></i></div><div class="info44"><strong>１かい　'+coinIcon100()+' 200</strong><div class="samples44">'+range(6).map(i=>img(k*6+i,qty(k*6+i)?'':'hidden44')).join('')+'</div><div id="step44" aria-live="polite">'+(enough?'100えんを ２まい いれてね':'あと '+(200-p.coins)+'えん たりないよ')+'</div><div id="pay44">'+(enough?b('100','pay(0)','coin44')+b('100','pay(1)','coin44'):'')+'</div>'+b('コレクション　'+count(k)+' / 6','book('+k+')')+'</div></div>','coins','lobby()')
   let el=$('knob44'),last=null
   const bearing=e=>{let a=el.getBoundingClientRect();return Math.atan2(e.clientY-a.y-a.height/2,e.clientX-a.x-a.width/2)}
   el.onpointerdown=e=>{if(phase!=='turn'||!e.isPrimary)return;el.setPointerCapture(e.pointerId);last=bearing(e)}
@@ -3437,7 +3465,7 @@ const G44=(()=>{
   if(++coins<2){$('step44').textContent='もう １まい！';return}
   phase='turn';$('knob44').classList.add('ready44')
   $('step44').textContent='ハンドルを まわしてね'
-  $('pay44').innerHTML=b('まわす　🪙 200','spin()','go44')
+  $('pay44').innerHTML=b('まわす　'+coinIcon100()+' 200','spin()','go44')
  }
  function spin(){
   if(owner!==p||phase!=='turn'||!inShop()||coins!==2||p.coins<200||!$('knob44'))return
@@ -3477,7 +3505,7 @@ const G44=(()=>{
   let controls=bar('<small>ショーケースに かざれるよ</small>',b('コレクション','book('+which+')'))
   show(won?(fresh?'はじめて ゲット！':'もう１こ ゲット！'):names[which],'<div class="display44">'+img(i,'big44')+'<strong>'+toys[i]+'</strong><span>もっている かず　'+qty(i)+'こ</span>'+
    (prize?b('★ ６しゅ かんせい！ メダルを みる','shelf('+which+')','gold44'):'')+controls+
-   (won&&inShop()?(p.coins>=200?b('もういっかい　🪙 200','machine('+which+')','go44'):'<small>あと '+(200-p.coins)+'えんで もういっかい</small>'):'')+'</div>','detail',won?'lobby()':'book('+which+')')
+   (won&&inShop()?(p.coins>=200?b('もういっかい　'+coinIcon100()+' 200','machine('+which+')','go44'):'<small>あと '+(200-p.coins)+'えんで もういっかい</small>'):'')+'</div>','detail',won?'lobby()':'book('+which+')')
  }
  function shelf(k){if(qty(24+k))detail(24+k)}
  let current
@@ -3660,7 +3688,24 @@ const outlines=[
  'M209 46H419L425 56 418 60 412 100 420 139 390 140 389 135 236 134 234 139 207 136 214 101 209 59 203 58Z M34 62H88V73H64L71 95 60 111 48 108 34 96Z M93 84Q93 65 108 63Q123 68 122 88Q114 119 93 92Z M457 70L470 64 482 71V104H457Z']
 ]
 const floorData=[[111,418,150,153,187,188],[109,409,150,150,182,184],[103,417,150,150,213,214],[98,415,150,150,200,201],[144,446,151,159,185,184]]
-function material(c,a){
+function legacyWall(c,k,theme){
+ if(!theme||!outlines[k])return
+ c.save();c.scale(1200/510,1200/510)
+ c.clip(new Path2D(outlines[k][0]))
+ c.clip(new Path2D('M0 0H510V220H0Z '+outlines[k][1]),'evenodd')
+ const pink=theme===1
+ let gr=c.createLinearGradient(0,14,0,151)
+ gr.addColorStop(0,pink?'#f3b1b9e6':'#8187bbe6')
+ gr.addColorStop(.7,pink?'#f7cad0e6':'#929bcce6')
+ gr.addColorStop(1,pink?'#db8d9de6':'#6069a7e6')
+ c.fillStyle=gr;c.fillRect(0,0,510,215)
+ c.fillStyle=pink?'#fff3ecbf':'#ffe6a8c9'
+ for(let y=20,row=0;y<220;y+=21,row++)for(let x=10-row%2*12;x<510;x+=25)motif94(c,theme,x,y,pink?3.5:4.2)
+ const shade=c.createLinearGradient(0,0,510,0)
+ for(let [u,v] of [[0,.16],[.18,.06],[.23,.20],[.29,0],[.73,0],[.79,.18],[.86,.07],[1,.20]])shade.addColorStop(u,'rgba(61,33,37,'+v+')')
+ c.fillStyle=shade;c.fillRect(0,0,510,220);c.restore()
+}
+function material(c,a,sunStrength=1){
  let k=a.kind??0;if(k===5)return
  let [left,right,T,U,L,R]=floorData[k]
  c.save();c.scale(1200/510,1200/510)
@@ -3705,35 +3750,72 @@ function material(c,a){
  let grad=c.createLinearGradient(0,top*1200/510,0,820)
  for(let [at,v] of [[0,.32],[.1,.08],[.42,0],[1,.09]])grad.addColorStop(at,'rgba(73,36,11,'+v+')')
  c.fillStyle=grad;c.fillRect(0,0,1200,820)
- if(k===0||k===4){
- c.save();c.globalCompositeOperation='screen';c.globalAlpha=.48
- c.filter='grayscale(1) contrast(320%) brightness(66%)'
- // A cached highlight layer keeps the original sunlight on the new floor.
- c.filter='none';c.drawImage(sun(k),0,0);c.restore()
+ if((k===0||k===4)&&sunStrength>0){
+ c.save();c.globalCompositeOperation='screen';c.globalAlpha=.35*sunStrength
+ c.drawImage(sun(k),0,0,1200,820);c.restore()
  }
  c.restore()
  }
  c.restore()
 }
-let lights={}
+// Ver.92: cache two floor-lighting components, never tint baked sun into blue spots.
+const lights={},neutralFloors={}
+function floorBounds(k){return k===0?[260,983,354,444,453]:[341,1040,356,419,421]}
+function boundsAt(y,b){
+ const [l,r,top,leftEnd,rightEnd]=b
+ return [l*clamp((leftEnd-y)/(leftEnd-top),0,1),1200-(1200-r)*clamp((rightEnd-y)/(rightEnd-top),0,1)]
+}
+function floorClip(c,k){
+ const [l,r,top,leftEnd,rightEnd]=floorBounds(k)
+ c.beginPath();c.moveTo(0,leftEnd);c.lineTo(l,top);c.lineTo(r,top+(k===4?14:4));c.lineTo(1200,rightEnd);c.lineTo(1200,820);c.lineTo(0,820);c.closePath();c.clip()
+}
+function neutralFloor(k){
+ if(neutralFloors[k])return neutralFloors[k]
+ if(art[27].pending58)return null
+ // Sample the matching timber of the existing bedroom in whole scanlines.
+ // Its grain is intact and has no sharp projected window shapes.
+ const a=document.createElement('canvas');a.width=1200;a.height=820
+ const c=a.getContext('2d')
+ const wood=document.createElement('canvas');wood.width=1200;wood.height=820
+ scene22(wood.getContext('2d'),1,1200,820)
+ const b=floorBounds(k),source=[260,941,356,448,448]
+ c.save();floorClip(c,k)
+ for(let y=b[2];y<820;y++){
+  const sy=357+(y-b[2])*(819-357)/(820-b[2])
+  const [sx,ex]=boundsAt(sy,source),[dx,tx]=boundsAt(y,b)
+  const l=Math.max(0,dx-8),rr=Math.min(1200,tx+8)
+  c.drawImage(wood,sx+4,sy,Math.max(1,ex-sx-8),1.2,l,y,rr-l,1.2)
+ }
+ // Match the amber living-room timber without introducing a second light pattern.
+ c.globalCompositeOperation='source-atop';c.fillStyle='rgba(174,91,31,.10)';c.fillRect(0,0,1200,820)
+ c.restore();return neutralFloors[k]=a
+}
+function baseFloor(c,k,strength){
+ if((k!==0&&k!==4)||strength>=.999)return
+ const a=neutralFloor(k);if(!a)return
+ c.save();c.globalAlpha=1-strength;c.drawImage(a,0,0);c.restore()
+}
 function sun(k){
  if(lights[k])return lights[k]
  let a=document.createElement('canvas');a.width=600;a.height=410
- let c=a.getContext('2d');scene22(c,k,600,410)
+ let c=a.getContext('2d')
+ if(art[k===4?0:27].pending58)return a
+ scene22(c,k,600,410)
  let pix=c.getImageData(0,0,600,410),v=pix.data
- for(let j=0;j<v.length;j+=4){v[j+3]=clamp((v[j+1]-159)*3,0,245);v[j]=255;v[j+1]=228;v[j+2]=178}
- c.putImageData(pix,0,0);return lights[k]=a
+ for(let j=0;j<v.length;j+=4){
+  const y=Math.floor(j/4/600),x=(j/4)%600
+  const alpha=clamp((v[j+1]-165)*4,0,235)
+  v[j+3]=alpha;v[j]=255;v[j+1]=227;v[j+2]=170
+ }
+ c.putImageData(pix,0,0)
+ // Retain only light projected onto the floor, not window or walls.
+ c.globalCompositeOperation='destination-in'
+ const mask=document.createElement('canvas');mask.width=600;mask.height=410
+ const m=mask.getContext('2d');m.scale(.5,.5);m.save();floorClip(m,k);m.fillRect(0,0,1200,820);m.restore()
+ c.drawImage(mask,0,0);c.globalCompositeOperation='source-over'
+ return lights[k]=a
 }
-const masks51={}
-function dim51(k){
- if(masks51[k])return masks51[k]
- let el=document.createElement('canvas');el.width=510;el.height=199
- let d=el.getContext('2d')
- d.drawImage(sun(k),0,-150,510,349)
- d.globalCompositeOperation='source-in';d.fillStyle='#623f2b';d.fillRect(0,0,510,199)
- return masks51[k]=el
-}
-return {material,dim51}
+return {material,baseFloor,legacyWall}
 })()
 
 const Decor47=(()=>{
@@ -3794,12 +3876,12 @@ function render(keep=false){
  let scroll=keep?$('samples47')?.scrollTop||0:0,k=kind,a=p.rooms[target],cost=price()
  let shelf=[-1,...names[k].keys()].map(i=>{
  let active=i===chosen[k],title=names[k][i]||'もとの もよう'
- return '<button type="button" class="sw47'+(active?' chosen47':'')+'" aria-pressed="'+active+'" onclick="Decor47.pick('+k+','+i+')">'+(i<0?'<i>↶</i>':'<canvas width="184" height="110" data-sw47="'+(k*18+i)+'"></canvas>')+'<b>'+title+'</b><small>'+(i<0?'いつでも':has(k,i)?'もってる':'🪙 '+prices[k])+'</small></button>'
+ return '<button type="button" class="sw47'+(active?' chosen47':'')+'" aria-pressed="'+active+'" onclick="Decor47.pick('+k+','+i+')">'+(i<0?'<i>↶</i>':'<canvas width="184" height="110" data-sw47="'+(k*18+i)+'"></canvas>')+'<b>'+title+'</b><small>'+(i<0?'いつでも':has(k,i)?'もってる':''+coinIcon100()+' '+prices[k])+'</small></button>'
  }).join('')
  let summary=chosen.map((i,k)=>names[k][i]||'もとの'+labels[k]).join(' ＋ ')
- let action=cost>p.coins?'<b>あと '+(cost-p.coins)+'まい</b>':B(cost?(confirming?'🪙 '+cost+' で かう':'🪙 '+cost+'　かくにん'):'これに きめる','Decor47.commit()','on')
+ let action=cost>p.coins?'<b>あと '+(cost-p.coins)+'まい</b>':B(cost?(confirming?''+coinIcon100()+' '+cost+' で かう':''+coinIcon100()+' '+cost+'　かくにん'):'これに きめる','Decor47.commit()','on')
  let nav=fromEdit?roomName(target):B('‹','Decor47.change(-1)')+'<b>'+roomName(target)+'</b>'+B('›','Decor47.change(1)')
- let side=confirming?'<div class="ask47"><b>'+roomName(target)+' に つかう？</b><p>'+summary+'</p><p>のこり　🪙 '+(p.coins-cost)+'</p><small>ほかの おへやにも つかえるよ</small></div>':'<div class="tabs47">'+labels.map((s,j)=>B(s+'　'+names[j].length,'Decor47.switchTab('+j+')',j===k?'on':'')).join('')+'</div><div id="samples47">'+shelf+'</div>'
+ let side=confirming?'<div class="ask47"><b>'+roomName(target)+' に つかう？</b><p>'+summary+'</p><p>のこり　'+coinIcon100()+' '+(p.coins-cost)+'</p><small>ほかの おへやにも つかえるよ</small></div>':'<div class="tabs47">'+labels.map((s,j)=>B(s+'　'+names[j].length,'Decor47.switchTab('+j+')',j===k?'on':'')).join('')+'</div><div id="samples47">'+shelf+'</div>'
  $('panel').innerHTML='<div id="room47" role="dialog" aria-label="かべがみと ゆか"><header>'+B('‹ もどる','Decor47.back()')+'<strong>かべがみと ゆか</strong>'+wallet()+'</header><div class="spread47"><div class="try47"><div class="nav47">'+nav+'</div><canvas id="sample47" width=1200 height=820></canvas><b>'+summary+'</b></div><div class="side47">'+side+'</div></div><div class="nav47">'+B(confirming?'やめる':'もとに もどす',confirming?'Decor47.switchTab('+k+')':'Decor47.reset()')+action+'</div></div>'
  document.querySelectorAll('[data-sw47]').forEach(el=>{
  el.dataset.asset58=materials47+Number(el.dataset.sw47);paintSwatch58(el,+el.dataset.asset58)
@@ -3827,11 +3909,19 @@ const geo=[
  [234,56,392,126,210,419,49,139,[[257,43]],[[238,264],[269,286],[293,312],[315,333],[341,362],[365,388]],[[57,76],[80,97],[101,123]]]]
 const names=['じどう','あさ','ひる','ゆうがた','よる'],icons=['☀','☀','☀','☀','☾']
 let view,prev=0,cover=0,opening51=0,mode=2,old=2,blend=1,light=1
+const lightLevels93=[0,.72,1,.32]
+let lightPower93=.72,lightingKey93='' 
 const shade=document.createElement('canvas');shade.width=510;shade.height=349
 const c=shade.getContext('2d')
 function phase(h=new Date().getHours()){return h<5||h>=19?4:h<9?1:h<16?2:3}
 function current(){return p.time51||phase()}
 function level(){return r.light51??1}
+function sunStrength(a=r,animated=false){
+ if(tour)return 1
+ const strength=[0,.68,1,.24,0],j=p.time51||phase()
+ if(animated&&a===view)return ((strength[old]*(1-blend)+strength[mode]*blend)*(1-cover))
+ return strength[j]*(1-Number(!!a.cover51))
+}
 function button(){return '<button id="light51" aria-label="じかんと あかり" onclick="Day51.panel()">'+icons[current()]+'<span> あかり</span></button>'}
 function panel(){
  if(tour||meal||edit||street||r.kind===5)return
@@ -3933,17 +4023,17 @@ function fabric(k,t){
 function scene(t){
  if(!geo[r.kind]||tour)return
  let k=r.kind,j=current(),dt=Math.min(80,t-prev);prev=t
- if(view!==r){view=r;cover=+!!r.cover51;opening51=+!!r.air51;mode=old=j;blend=1;light=level()}
+ if(view!==r){view=r;cover=+!!r.cover51;opening51=+!!r.air51;mode=old=j;blend=1;light=level();lightPower93=lightLevels93[light];lightingKey93=""}
  if(j!==mode){old=mode;mode=j;blend=0}
  blend=Math.min(1,blend+dt/720)
  let approach=(x,end)=>x+clamp(end-x,-dt/600,dt/600)
  cover=approach(cover,+!!r.cover51);opening51=approach(opening51,+!!r.air51)
- light=level()
+ light=level();lightPower93+=clamp(lightLevels93[light]-lightPower93,-dt/280,dt/280)
  let btn=$('light51');if(btn&&btn.dataset.j!=j){btn.innerHTML=icons[j]+'<span> あかり</span>';btn.dataset.j=j}
  g.save();g.scale(1/.425,1/.425)
  let [l,u,b,d,L,R,T,D]=geo[k],mid=(b+l)/2
  const both=fn=>{if(blend<1){g.globalAlpha=1-blend;fn(old)}g.globalAlpha=blend;fn(mode);g.globalAlpha=1}
- if(k===0||k===4){g.save();g.globalAlpha=(r.deck47>=0?.44:.64)*clamp(.84*cover+(1-cover)*((old===4?.83:old===3?.41:0)*(1-blend)+(mode===4?.83:mode===3?.41:0)*blend),0,1);if(r.rug<0||r.rug==null)g.drawImage(Finish47.dim51(k),0,150,510,199);g.restore()}g.save();glass(k);both(i=>sky(k,i,t));g.restore()
+ g.save();glass(k);both(i=>sky(k,i,t));g.restore()
  if(opening51>0){
  let w=(b-l)*.23*opening51,y=k===1?77:u+1,ht=k===4?95-y:d-y-3
  g.save()
@@ -3971,47 +4061,74 @@ function scene(t){
 
 function lighting(t){
  if(!geo[r.kind]||tour||edit||r!==view)return
- let k=r.kind,[l,u,b,d,L,R,T,D,lamps]=geo[k]
+ const k=r.kind,[l,u,b,d,L,R,T,D,lamps]=geo[k]
+ const placed=r.things.filter(o=>!o.off&&[3,10,17,264,269].includes(o.id))
+ const fire=placed.some(o=>o.id===269)
+ // Once the lights settle, reuse the light field. Only fades, movement of light sources,
+ // and a softly flickering fireplace invalidate it (not character animation).
+ const tick=fire?Math.floor(t/90):0
+ const key=[k,mode,old,Math.round(blend*100),Math.round(cover*100),Math.round(lightPower93*100),light,tick,...placed.map(o=>[o.id,o.x,o.z,o.a].join(':'))].join('|')
+ if(lightingKey93===key){g.drawImage(shade,0,0,1200,820);return}
+ lightingKey93=key
  c.clearRect(0,0,510,349)
- const glow=(x,y,radius,color,alpha,ratio=1)=>{
- c.save();c.translate(x,y);c.scale(1,ratio);c.globalAlpha=alpha
- let a=c.createRadialGradient(0,0,0,0,0,radius)
- a.addColorStop(0,color);a.addColorStop(.42,color+'78');a.addColorStop(1,color+'00')
- c.fillStyle=a;c.fillRect(-radius,-radius,radius*2,radius*2);c.restore()
+ const glow=(x,y,rx,ry,color,alpha)=>{
+  if(alpha<.001)return
+  c.save();c.translate(x,y);c.scale(1,ry/rx);c.globalAlpha=clamp(alpha,0,1)
+  const a=c.createRadialGradient(0,0,0,0,0,rx)
+  a.addColorStop(0,color);a.addColorStop(.31,color+'c0');a.addColorStop(.62,color+'46');a.addColorStop(1,color+'00')
+  c.fillStyle=a;c.fillRect(-rx,-rx,rx*2,rx*2);c.restore()
  }
- let weights=[0,0,0,0,0];weights[mode]+=blend;weights[old]+=1-blend
- let night=weights[4],eve=weights[3],morning=weights[1]
- let base=.035+.65*night+.23*eve+.065*morning+.26*cover*(1-night)
- let alpha=clamp(base+[.13,0,-.19,.05][light],0,.79)
- c.fillStyle='rgba(16,25,69,'+alpha+')';c.fillRect(0,0,510,349)
- let sources=[]
- if(light){
- let strength=[0,.58,.88,.3][light]
- if(!lamps.length)sources.push([257,30,210,strength,1.45,'#fff0c8'])
- for(let [x,y] of lamps)sources.push([x,y,light===2?163:113,strength,1.3,'#ffd790'])
+ const weights=[0,0,0,0,0];weights[mode]+=blend;weights[old]+=1-blend
+ const night=weights[4],eve=weights[3],morning=weights[1],power=lightPower93
+ const ambient=clamp(.035+.66*night+.25*eve+.065*morning+.26*cover*(1-night)+.09*(1-power)*(night+eve+cover*.2),0,.79)
+ const dark=clamp(.10+.76*night+.45*eve+.26*cover,0,1)
+ c.fillStyle='rgba(19,25,63,'+ambient+')';c.fillRect(0,0,510,349)
+ // Indoor light travels in broad, soft volumes. The projected floor pools are
+ // elliptical in the room perspective; all pools also illuminate furniture/animals
+ // rendered underneath this lighting layer.
+ const pools=[]
+ const add=(x,y,rx,ry,strength,color,warm)=>pools.push([x,y,rx,ry,strength,color,warm])
+ if(power>.002){
+  // Reflected light fills the room gently, keeping corners slightly darker.
+  add(255,191,340,285,.40*power,'#ffedce',.065*power*dark)
+  const fixtures=lamps.length?lamps:[[255,28]],single=fixtures.length===1
+  for(const [x,y] of fixtures){
+   const fx=x+(255-x)*.20,fy=single?244:238
+   add(x,y+77,single?225:161,195,.66*power,'#ffe1ad',.10*power*dark)
+   add(fx,fy,single?248:162, single?145:116,.84*power,'#ffdda4',.13*power*dark)
+   add(x,y,single?62:44,single?52:48,.88*power,'#fff0cb',.14*power*dark)
+  }
  }
- for(let o of r.things){
- if(o.off||![3,10,17,264,269].includes(o.id))continue
- let [x,y,w,h]=furnishing(o),fire=o.id===269
- let flicker=fire?Math.sin(.009*t)*.032+Math.sin(.015*t)*.02:0
- sources.push([x*.425,(y-h*(fire?.31:o.id===264?.51:.73))*.425,fire?103:81,.81+flicker,1,fire?'#ff9c36':'#ffda83'])
+ for(const o of placed){
+  const [x,y,w,h]=furnishing(o),fire=o.id===269
+  const px=x*.425,py=y*.425,bulb=(y-h*(fire?.31:o.id===264?.51:.73))*.425
+  const flicker=fire?Math.sin(tick*.81)*.035+Math.sin(tick*1.35)*.025:0
+  const v=.83+flicker,col=fire?'#ffb062':'#ffdfa3'
+  // A nearby light leaves a floor pool as well as a pool around its bulb.
+  add(px,bulb,fire?116:103,fire?100:106,v,col,.17*v*dark)
+  add(px,py+13,fire?137:109,fire?77:65,.68*v,col,.13*v*dark)
+  add(px,bulb,fire?37:28,fire?30:32,.40*v,'#fff0ce',.12*v*dark)
  }
  c.globalCompositeOperation='destination-out'
- for(let [x,y,radius,v,ratio] of sources)glow(x,y,radius,'#ffffff',v,ratio)
- if(cover<1)glow((l+b)/2,(u+d)/2,(b-l)*.68,'#ffffff',.55*(1-cover),.6)
+ for(const [x,y,rx,ry,v] of pools)glow(x,y,rx,ry,'#ffffff',v)
+ // The moon gives only a little cool ambient light near an open curtain, not
+ // bright rectangular daytime projections.
+ const windowPower=(.52*(1-night)+.12*night)*(1-cover)
+ glow((l+b)/2,(u+d)/2,(b-l)*.73,(d-u)*.78,'#ffffff',windowPower)
  c.globalCompositeOperation='source-over'
- if(eve)glow(258,64,374,'#ff8730',.19*eve*(1-cover))
- if(morning)glow(135,98,316,'#fff4b1',.13*morning*(1-cover))
- for(let [x,y,radius,v,ratio,col] of sources){
- glow(x,y,radius,col,v*(.07+alpha*.33),ratio)
- glow(x,y,radius*.32,col,v*(.07+alpha*.28))
+ if(eve)glow(258,64,374,330,'#ff983f',.17*eve*(1-cover))
+ if(morning)glow(135,98,316,270,'#fff4b1',.11*morning*(1-cover))
+ for(const [x,y,rx,ry,v,col,warm] of pools)glow(x,y,rx,ry,col,warm)
+ // Keep the actual ceiling fixture subdued when switched off even if another
+ // independent lamp nearby is on; fade the baked-in bulb rather than the room.
+ if(power<.26){
+  const off=1-power/.26
+  for(const [x,y] of lamps)glow(x,y,k===0||k===4?40:24,k===0||k===4?25:23,'#342a37',.45*off)
  }
- if(!light){
- for(let [x,y] of lamps)glow(x,y,k===0||k===4?43:22,'#1d142b',.59,.56)
- }
+ c.globalAlpha=1;c.globalCompositeOperation='source-over'
  g.drawImage(shade,0,0,1200,820)
 }
-return {phase,set,panel,hit,scene,lighting,button}
+return {phase,set,panel,hit,scene,lighting,button,sunStrength}
 })()
 
 const Kitchen52=(()=>{
@@ -4741,23 +4858,82 @@ const fancy={7:[4,180,3,504,500],8:[4,180,3,504,500],9:[4,870,4,548,505],14:[4,1
 const plush=[[1,143,15,504,980],[1,851,140,537,856],[3,135,21,482,987],[3,810,139,650,870]]
 const layer=document.createElement('canvas');layer.width=1200;layer.height=820;
 const bg=layer.getContext('2d')
+const neutralLayer92=document.createElement('canvas');neutralLayer92.width=1200;neutralLayer92.height=820
+const neutralBg92=neutralLayer92.getContext('2d')
 function stamp(c,[n,u,v,w,h],x,y,a,b){if(c===g&&ready&&n>=Kitchen52.first&&n<Kitchen52.first+48){c.save();c.beginPath();c.ellipse(x,y-b*.48,a*.495,b*.462,0,0,pi*2);c.clip();c.drawImage(art[n],x-a/2,y-b,a,b);c.restore();return}let scale=art[n].naturalWidth/1536;c.drawImage(art[n],u*scale,v*scale,w*scale,h*scale,x-a/2,y-b,a,b)}
+const tintCache94=new Map(),wallThumbs94=new Map()
+function tintedFrame94(f,deg){
+ const [n,u,v,w,h]=f,im=art[n]
+ if(im.pending58||!im.naturalWidth)return null
+ const key=f.join(',')+':'+deg
+ if(tintCache94.has(key))return tintCache94.get(key)
+ const scale=im.naturalWidth/1536,a=document.createElement('canvas')
+ a.width=Math.max(1,Math.round(w*scale));a.height=Math.max(1,Math.round(h*scale))
+ const ctx=a.getContext('2d',{willReadFrequently:true});ctx.drawImage(im,u*scale,v*scale,w*scale,h*scale,0,0,a.width,a.height)
+ const data=ctx.getImageData(0,0,a.width,a.height),d=data.data,c=Math.cos(deg*Math.PI/180),s=Math.sin(deg*Math.PI/180)
+ // Standard hue rotation matrix, independent of support for CanvasRenderingContext2D.filter.
+ const m=[.213+.787*c-.213*s,.715-.715*c-.715*s,.072-.072*c+.928*s,
+  .213-.213*c+.143*s,.715+.285*c+.140*s,.072-.072*c-.283*s,
+  .213-.213*c-.787*s,.715-.715*c+.715*s,.072+.928*c+.072*s]
+ for(let i=0;i<d.length;i+=4){
+  if(!d[i+3])continue
+  const r=d[i],g=d[i+1],b=d[i+2]
+  d[i]=m[0]*r+m[1]*g+m[2]*b;d[i+1]=m[3]*r+m[4]*g+m[5]*b;d[i+2]=m[6]*r+m[7]*g+m[8]*b
+ }
+ ctx.putImageData(data,0,0);tintCache94.set(key,a);return a
+}
+function themeStamp94(c,f,x,y,w,h,theme,angle=null){
+ if(!theme)return stamp(c,f,x,y,w,h)
+ const a=tintedFrame94(f,angle??(theme===1?-32:189))
+ if(a)c.drawImage(a,x-w/2,y-h,w,h);else stamp(c,f,x,y,w,h)
+}
+function motif94(c,theme,x,y,r){
+ c.save();c.translate(x,y);c.beginPath()
+ if(theme===1){c.moveTo(0,r);c.bezierCurveTo(-1.75*r,-.2*r,-.9*r,-1.5*r,0,-.63*r);c.bezierCurveTo(.9*r,-1.5*r,1.75*r,-.2*r,0,r)}
+ else{for(let j=0;j<10;j++){let a=-Math.PI/2+j*Math.PI/5,o=r*(j%2?.44:1);c.lineTo(o*Math.cos(a),o*Math.sin(a))}}
+ c.closePath();c.fill();c.restore()
+}
+function drawRug94(c,theme,x,y,w,h){
+ themeStamp94(c,front[5],x,y,w,h,theme,theme===1?-45:192)
+ if(theme){
+  c.save();c.fillStyle=theme===1?'#be5267':'#e8ba47'
+  motif94(c,theme,x,y-h*.49,w*.047)
+  c.restore()
+ }
+}
+function wallPreview94(c,node,theme){
+ if(art[27].pending58)return
+ let a=wallThumbs94.get(theme)
+ if(!a){
+  a=document.createElement('canvas');a.width=600;a.height=410
+  const cc=a.getContext('2d');cc.scale(.5,.5);scene22(cc,0,1200,820)
+  Finish47.legacyWall(cc,0,theme);wallThumbs94.set(theme,a)
+ }
+ // Zoom into the actual wall so its pattern is visible on a narrow phone.
+ const height=node.height,width=node.width
+ c.drawImage(a,0,10,600,220,0,0,width,height)
+ // A material-color strip makes the three themes distinguishable at a glance.
+ c.fillStyle=decorColors94[theme];c.fillRect(0,height-9,width,9)
+}
 function P(x,z,h=0){return [600+(x-4.5)*(93+z*4),416+z*57-h]}
-function paintRoom47(bg,r){scene22(bg,r.kind??0,1200,820)
-if(r.wall&&!(r.paper47>=0)){bg.save();let night=r.wall===2;bg.fillStyle=night?'#342b655f':'#ffabb227';bg.fillRect(0,0,1200,820)
-bg.beginPath();for(let [x,y] of [[33,118],[338,48],[485,48],[485,270],[341,270],[33,300]])bg.lineTo(x,y);bg.closePath();bg.rect(1050,73,112,204);bg.clip();bg.fillStyle=night?'#353970ca':'#f898a494';bg.fillRect(0,0,1200,420);bg.fillStyle=night?'#ffe199':'#fff4ed';bg.font='20px serif';for(let i=0;i<30;i++)for(let j=0;j<6;j++)bg.fillText(night?'✦':'♡',i*44+j%2*22,64+j*47);bg.restore()}
-Finish47.material(bg,r)
+function paintRoom47(bg,r,sunStrength=Day51.sunStrength(r)){scene22(bg,r.kind??0,1200,820)
+if(!(r.deck47>=0))Finish47.baseFloor(bg,r.kind??0,sunStrength)
+if(r.wall&&!(r.paper47>=0))Finish47.legacyWall(bg,r.kind??0,r.wall)
+Finish47.material(bg,r,sunStrength)
 if(r.rug>=0){bg.save();bg.shadowColor='#52250990';bg.shadowBlur=10;bg.shadowOffsetY=6;
-if(r.rug)bg.filter=r.rug===1?'hue-rotate(315deg)':'hue-rotate(192deg)';
-stamp(bg,front[5],600,674,552,242);bg.restore()
-if(r.rug){bg.font='49px serif';bg.textAlign='center';bg.fillStyle=r.rug===1?'#be5267':'#ffdf82';bg.fillText(r.rug===1?'♥':'★',600,570)}}
+drawRug94(bg,r.rug,600,674,552,242);bg.restore()}
 if(r.painting)Cards.painting30(bg,r)
 Trip38.wallPhoto64(bg,r)
 }
 function backdrop(){
-if(dirty){paintRoom47(bg,r)
+if(dirty){paintRoom47(bg,r,1)
+if(r.kind===0||r.kind===4)paintRoom47(neutralBg92,r,0)
 dirty=false}
 g.drawImage(layer,0,0)
+if(r.kind===0||r.kind===4){
+ const strength=Day51.sunStrength(r,true)
+ if(strength<.999){g.save();g.globalAlpha=1-strength;g.drawImage(neutralLayer92,0,0);g.restore()}
+}
 if(edit)dots()
 }
 function shadow(x,y,w,h){g.save();g.translate(x,y);g.scale(w,h);let l=g.createRadialGradient(0,0,.05,0,0,1);l.addColorStop(0,'#4d210ab5');l.addColorStop(1,'#60250600');oval(0,0,1,1,l);g.restore()}
@@ -4792,8 +4968,8 @@ shadow(x,y-7,w*.66,26)
 g.save();g.translate(x,y);if(o.id===25?o.a%2:o.a===3||extras[o.id]&&o.a===2)g.scale(-1,1)
 if(sel===o){g.shadowColor='#caff88';g.shadowBlur=18;oval(0,-6,w*.56,17,'#ccff9b98');label('▼',0,-h-6,26,'#eaff92')}
 if(k===3&&!extras[o.id]&&!o.off){let l=g.createRadialGradient(0,-67,4,0,-67,111);l.addColorStop(0,'#ffe990c0');l.addColorStop(1,'#ffe69000');oval(0,-67,111,111,l)}
-if(t&&!extras[o.id]&&(!fancy[o.id]||o.a))g.filter=t===1?'hue-rotate(-32deg)':'hue-rotate(189deg)'
-if(toyIds.includes(o.id)&&!push31(o))animateToy(o,w,h,tick);if(k===3&&o.off)g.filter="brightness(55%)";if(meal?.fridge===o&&meal.phase==='open'){if(o.a<2&&x>1000||o.a>=2&&x<180)g.scale(-1,1);stamp(g,opened,w*.3,0,w*1.6,h)}else stamp(g,face(o.id,o.a),0,0,w,h);if(o.id===25)flush22(o,w,h);if(o.id>=31&&o.id<=42)productEffect(o,w,h)
+const theme94=t&&!extras[o.id]&&(!fancy[o.id]||o.a)?t:0
+if(toyIds.includes(o.id)&&!push31(o))animateToy(o,w,h,tick);if(k===3&&o.off)g.filter="brightness(55%)";if(meal?.fridge===o&&meal.phase==='open'){if(o.a<2&&x>1000||o.a>=2&&x<180)g.scale(-1,1);stamp(g,opened,w*.3,0,w*1.6,h)}else themeStamp94(g,face(o.id,o.a),0,0,w,h,theme94);if(o.id===25)flush22(o,w,h);if(o.id>=31&&o.id<=42)productEffect(o,w,h)
 g.restore()}
 const poses=[[ [6,67,8,294,492],[6,442,8,285,492],[6,816,4,274,496],[6,1168,4,319,496] ],[[6,36,528,333,476],[6,428,528,310,476],[6,797,528,315,476],[6,1154,540,352,464]]]
 let active=null,last=0,guide=null
@@ -4909,8 +5085,7 @@ function tuckIn(o,t){
  else if(side){g.moveTo(0,0);g.lineTo(0,240);g.lineTo(240,240);g.lineTo(240,183);g.lineTo(162,183);g.quadraticCurveTo(164,130,150,91);g.lineTo(0,91)}
  else{g.moveTo(0,240);g.lineTo(0,135);g.quadraticCurveTo(74,60,189,111);g.lineTo(240,156);g.lineTo(240,240)}
  g.closePath();g.clip()
- if(theme&&a)g.filter=theme===1?'hue-rotate(-32deg)':'hue-rotate(189deg)'
- stamp(g,face(bed.id,a),120,240,240,240);g.restore()
+ themeStamp94(g,face(bed.id,a),120,240,240,240,theme&&a?theme:0);g.restore()
  if(a!==2){
   for(let sign of side?[1]:[-1,1]){
    let px=side?150:135+sign*29,py=(side?121:100+sign*4)+breath*.6
@@ -5459,7 +5634,7 @@ function next(at){
  if(at+1<q.ids.length){q.at++;save();show();return}
  let ok=q.chosen.filter(v=>v===0).length,gain=q.review?0:30+10*ok
  d.session=null;p.coins+=gain;save();hud();bell(10)
- modal(q.review?'復習の結果':'クイズの結果','<div class="a21"><h2>'+q.ids.length+'問中 '+ok+'問正解'+(gain?'　🪙 ＋'+gain:'')+'</h2><div class="a21summary">'+q.ids.map((id,i)=>{const a=shown80(q,i);return '<details><summary>'+(q.chosen[i]?'✕ ':'○ ')+a[0]+'</summary><strong>正解　'+a[1]+'</strong><br>'+a[4]+'</details>'}).join('')+'</div><p>'+(d.missed.length?button('🔖 復習する','review()','on')+' ':'')+button('大人向けへ','menu()')+' '+B('おへやへ','home()')+'</p></div>')
+ modal(q.review?'復習の結果':'クイズの結果','<div class="a21"><h2>'+q.ids.length+'問中 '+ok+'問正解'+(gain?'　'+coinIcon100()+' ＋'+gain:'')+'</h2><div class="a21summary">'+q.ids.map((id,i)=>{const a=shown80(q,i);return '<details><summary>'+(q.chosen[i]?'✕ ':'○ ')+a[0]+'</summary><strong>正解　'+a[1]+'</strong><br>'+a[4]+'</details>'}).join('')+'</div><p>'+(d.missed.length?button('🔖 復習する','review()','on')+' ':'')+button('大人向けへ','menu()')+' '+B('おへやへ','home()')+'</p></div>')
 }
 function restore(v,num,arr,check){
  const unique=(a,max)=>{let ids=arr(a,n=>num(n,0,bank.length-1));check(ids.length<=max&&new Set(ids).size===ids.length);return ids}
@@ -5663,7 +5838,7 @@ const EnglishListen72=(()=>{
    const offer=!reviewing74&&missed74.size>0
    const title=reviewing74?'おさらい できたね！':challenge76?'２しゅるい わたせたね！':mode===2?'３つの ちゅうもん できたね！':'３つ みつけたね！'
    const copy=offer?'むずかしかった もんだいだけ、もういちど きけるよ。':reviewing74?'もういちど きいて、みつけられたね。':'みみで きいて、えで みつけられたね。'
-   modal(mode===2?'こもれび やおや':'きいて さがす','<div id="englishListen72" class="englishDone72"><h2>'+title+'</h2>'+(reward91?'<div class="listenReward91" role="status">🪙 ＋'+reward91+' コイン　'+(mode===2?'おきゅうりょう':'ごほうび')+'</div>':reviewing74?'<small>おさらいは れんしゅうだよ</small>':challenge76?'<small>この ちょうせんの ごほうびは もう もらったよ</small>':'')+'<p>'+copy+'</p><div class="englishActions72">'+
+   modal(mode===2?'こもれび やおや':'きいて さがす','<div id="englishListen72" class="englishDone72"><h2>'+title+'</h2>'+(reward91?'<div class="listenReward91" role="status">'+coinIcon100()+' ＋'+reward91+' コイン　'+(mode===2?'おきゅうりょう':'ごほうび')+'</div>':reviewing74?'<small>おさらいは れんしゅうだよ</small>':challenge76?'<small>この ちょうせんの ごほうびは もう もらったよ</small>':'')+'<p>'+copy+'</p><div class="englishActions72">'+
     (offer?a('おさらい '+missed74.size+'もん','review74()','on'):'')+
     (mode===2&&!challenge76?a('２しゅるいに ちょうせん','bonus76()','on'):'')+a('もういちど',challenge76?'bonus76()':'start()',offer||mode===2&&!challenge76?'':'on')+(mode===2?'':a('えらびなおす','menu()'))+a(exitText75(),'leave()')+'</div></div>');wireClose();return
   }
@@ -6179,7 +6354,7 @@ function answer(j,btn){
  if(q.auto)p.levels[i]=clamp(q.l+(q.ok>=4?1:q.ok<=1?-1:0),1,5)
  recap={i,l:q.l,cards:q.wrong.map(n=>q.cards[n])}
  save();hud()
- modal('できたね！','<h1>🪙 ＋'+gain+'</h1>いっぱつ せいかい　'+q.ok+' / 5'+(q.auto?'　⭐ ＋20 ふくむ':'')+'<p>つぎの おすすめ　Lv.'+p.levels[i]+'　'+topics[i][p.levels[i]-1]+'</p>'+(q.wrong.length?'<p>'+B('🌱 まちがえた '+q.wrong.length+'もんを おさらい','review()','on')+'</p>':'')+B('⭐ やること','journal()')+' '+B('🪑 かぐや','shop(0)')+' '+B('📖 まなぶ','study()'))
+ modal('できたね！','<h1>'+coinIcon100()+' ＋'+gain+'</h1>いっぱつ せいかい　'+q.ok+' / 5'+(q.auto?'　⭐ ＋20 ふくむ':'')+'<p>つぎの おすすめ　Lv.'+p.levels[i]+'　'+topics[i][p.levels[i]-1]+'</p>'+(q.wrong.length?'<p>'+B('🌱 まちがえた '+q.wrong.length+'もんを おさらい','review()','on')+'</p>':'')+B('⭐ やること','journal()')+' '+B('🪑 かぐや','shop(0)')+' '+B('📖 まなぶ','study()'))
 }
 let tour=null,opening=false
 const chapters=['あるく','まなぶ','かぐを おく','おかいもの']
@@ -6272,10 +6447,10 @@ const steps={
  number:['🍎','かず を えらぼう','level(0)'],
  level:['⭐','レベル いち を えらぼう','selectLesson(0,1)'],
  fruit:['🍎','りんごは いくつ？',''],
- reward:['🪙','せいかい！ コインを もらったよ','nextPractice()'],
+ reward:[''+coinIcon100()+'','せいかい！ コインを もらったよ','nextPractice()'],
  furniture:['🪑','かぐやさんに いこう','shop(0)'],
  chair:['🪑','いすを えらぼう','offer(0)'],
- buy:['🪙','コインで いすを かおう','buy(0)'],
+ buy:[''+coinIcon100()+'','コインで いすを かおう','buy(0)'],
  place:['🟢','ひかる ところに いすを おこう'],
  finish:['✅','できた を おしてね','finishEdit()'],
  town:['🧺','しょうてんがいに いこう','toTown()'],
@@ -6286,7 +6461,7 @@ const steps={
  tomato:['🍅','トマトを ひとつ','pickFood(1)'],
  potato:['🥔','じゃがいもを ひとつ','pickFood(2)'],
  checkout:['🧺','そろったね。おかいけいしよう','checkout()'],
- ten:['🪙','じゅうえんを ３まい おこう','addCash(10)'],
+ ten:[''+coinIcon100()+'','じゅうえんを ３まい おこう','addCash(10)'],
  pay:['💰','ぴったり！ はらう を おそう','payCash()'],
  return:['🏠','おうちに かえろう','leaveShop(true)'],
  back:['🐾','もうすぐ おうちだよ'],
@@ -6326,7 +6501,7 @@ function marker(){
  if(tour.step==='bunny'){let [x,y,w,h]=pose(animals[0]);return [x,y-h*.52,Math.max(95,w*.78),h*.59]}
  if(tour.step==='ground')return [...P(4,3),86,70]
  if(tour.step==='place')return [...P(2,3),75,66]
- if(tour.step==='store')return [doors[1]-street.cam,345,165,235]
+ if(tour.step==='store')return [doorX99(1)-street.cam,345,165,235]
  return null
 }
 function guidePaint(t){
@@ -6383,7 +6558,7 @@ function tourPress(action){
  if(s==='fruit'&&action==='tryOne()'){guideStep('fruit','いち、に。りんごは ふたつだよ');tour.action='tryTwo()';pointGuide();return}
  if(s==='fruit'&&action==='tryTwo()'){
  p.coins+=20;bell(9);hud()
- modal('できたね！','<div class="bravo">🪙 ＋20</div><p>まなぶと コインが もらえるよ</p>'+B('つぎへ ▶','nextPractice()','on'))
+ modal('できたね！','<div class="bravo">'+coinIcon100()+' ＋20</div><p>まなぶと コインが もらえるよ</p>'+B('つぎへ ▶','nextPractice()','on'))
  guideStep('reward');return
  }
  if(!tour.action||action!==tour.action){pointGuide();return}
@@ -6453,7 +6628,7 @@ const Shops36=(()=>{
  3:['くまの デリ','くま','おにくを かう','おにくの はこづめ','おすすめは ぱりっとした ソーセージ！'],
  4:['みなとの さかなや','ラッコ','おさかなを かう','さかなの しわけ','きょうも うみから とどいたよ！'],
  8:['ほしぞら カードや','ふくろう','パックを かう','ペアを さがす','ほしが ひかると いいことが あるかも！'],
- 9:['いちごの ケーキや','こねこ','じゆうに つくる','ちゅうもんを うける','どんな ケーキが すき？']}
+ 9:['いちごの ケーキや','こねこ','しょくざいを かう','ちゅうもんを うける','どんな ケーキが すき？']}
  const slots=[1,5,6,7,3,4,8,9],ic=['ミルク','いちご味','チョコ','いちご','ハート','ろうそく','ブルーベリー','クリーム','マカロン']
  let id,data,stage,ctrl,job,delay
  const b=(t,f,c='')=>B(t,'Shops36.'+f,c)
@@ -6478,15 +6653,15 @@ const Shops36=(()=>{
   show('<div class="hello36 stock84" role="status"><strong>ふくろう店長</strong><br>いつも ありがとう！<br>たくさんカードを あつめてくれたね。<br>あたらしいシリーズが にゅうかしたよ！</div>'+b('第2弾を みる','browse()','on see84')+'<em class="glint36"></em>',data[0],b('おみせへ','lobby()'))
   return
  }
- show('<div class="hello36">'+data[0]+'<small>' +hello54(id)+'</small></div>'+b(data[1]+'と はなす','talk()','clerk36')+b(data[2],'browse()','left36')+b(data[3],'work()','right36')+'<em class="glint36"></em>',data[0],([1,3,4].includes(id)?B('かいものメモ','Kitchen52.memo()'):id===9?B('しょくざい','Kitchen52.shopList('+id+')','on'):'')+(id===1&&!tour?B('えいごで おてつだい','EnglishListen72.start(2,true)','shopEnglish75'):'')+(id===7?B('ガチャガチャ','G44.lobby()','on'):'')+b('ちず','map()')+(id===8?B('アルバム','Cards.album()'):''))
+ show('<div class="hello36">'+data[0]+'<small>' +hello54(id)+'</small></div>'+b(data[1]+'と はなす','talk()','clerk36')+b(data[2],'browse()','left36')+b(data[3],'work()','right36')+'<em class="glint36"></em>',data[0],([1,3,4,9].includes(id)?B('かいものメモ','Kitchen52.memo()'):'')+(id===1&&!tour?B('えいごで おてつだい','EnglishListen72.start(2,true)','shopEnglish75'):'')+(id===7?B('ガチャガチャ','G44.lobby()','on'):'')+b('ちず','map()')+(id===8?B('アルバム','Cards.album()'):''))
  }
  function map(){clearTimeout(delay);Lane.map()}
  function talk(){bell(7);stage.querySelector('.hello36').textContent=data[1]+'「'+chat54(id,[data[4],...lines54[id]])+'」'}
- function browse(){if([1,3,4].includes(id))return Kitchen52.shopList(id);if(id===9)return cake(false);shopDoor(true)}
+ function browse(){if([1,3,4,9].includes(id))return Kitchen52.shopList(id);shopDoor(true)}
  function box(title,h){return '<div class="box36"><h2>'+title+'</h2>'+h+'</div>'}
  function back(){return b('おみせへ','lobby()')}
  function work(){
- if(id===9)return cake(true)
+ if(id===9)return cake()
  if(id===8)return cards()
  let pool=id===1?[0,1,2,3,4,5]:id===3?[9,10,11]:id===4?[12,13,14]:id===7?toyIds.slice():styles[id-5].map((_,i)=>i).slice(1)
  let picks=shuffle(pool).slice(0,3)
@@ -6513,7 +6688,7 @@ const Shops36=(()=>{
  }
  function wrap(){if(job?.wrap)done(8)} function done(n){
  if(!job)return;job=null;p.coins+=n;save();hud();bell(12)
- show(box('ありがとう！','<p>おきゅうりょう　＋'+n+'円</p>'+back()+b('もういちど','work()','on')),data[0])
+ show(box('ありがとう！','<p>おきゅうりょう　'+coinIcon100()+' ＋'+n+'円</p>'+back()+b('もういちど','work()','on')),data[0])
  }
  function cards(){
  let a=shuffle([3,4,5,6,7,8]).slice(0,4);job={deck:shuffle([...a,...a]),matched:[],face:[]};drawCards()
@@ -6530,8 +6705,8 @@ const Shops36=(()=>{
  if(j.deck[j.face[0]]===j.deck[i]){j.matched.push(...j.face);bell(10)}
  j.face=[];if(j.matched.length===8)done(12);else drawCards()},750)
  }
- function cake(order){
- job={base:0,topping:3,parts:[],order:order?[rnd(3),3+rnd(6),2+rnd(3)]:null};decorate()
+ function cake(){
+ job={base:0,topping:3,parts:[],order:[rnd(3),3+rnd(6),2+rnd(3)]};decorate()
  }
  function pictured(edit){
  let j=job
@@ -6539,8 +6714,8 @@ const Shops36=(()=>{
  }
  function decorate(msg){
  let j=job,o=j.order
- let prompt=o?ic[o[0]]+'の ケーキに '+ic[o[1]]+'を '+o[2]+'こ！':'かざりを えらんで ケーキを タッチ！'
- show(box(msg||prompt,'<div class="design36">'+pictured(true)+'<div class="kit36">'+ic.map((n,i)=>b(piece(i)+'<small>'+n+'</small>','choose('+i+')',(i===j.base||i===j.topping)?'chosen36':'')).join('')+'</div></div>'),o?'ごちゅうもん':'ケーキづくり',back()+b('ひとつ もどす','undo()')+b('できた！','finish()','on'))
+ let prompt=ic[o[0]]+'の ケーキに '+ic[o[1]]+'を '+o[2]+'こ！'
+ show(box(msg||prompt,'<div class="design36">'+pictured(true)+'<div class="kit36">'+ic.map((n,i)=>b(piece(i)+'<small>'+n+'</small>','choose('+i+')',(i===j.base||i===j.topping)?'chosen36':'')).join('')+'</div></div>'),'ごちゅうもん',back()+b('ひとつ もどす','undo()')+b('できた！','finish()','on'))
  }
  function choose(i){if(i<3)job.base=i;else job.topping=i;bell(4);decorate()}
  function place(e){
@@ -6553,15 +6728,10 @@ const Shops36=(()=>{
  function finish(){
  let j=job,o=j.order
  if(o&&(j.base!==o[0]||j.parts.length!==o[2]||j.parts.some(a=>a[0]!==o[1])))return decorate('もういちど！ '+ic[o[0]]+'の ケーキに '+ic[o[1]]+'を '+o[2]+'こ')
- bell(10);show(box('できあがり！',pictured(false)),data[0],b('なおす','decorate()')+(o?b('おわたし','deliver()','on'):b('いただきます','eat()','on')))
+ bell(10);show(box('できあがり！',pictured(false)),data[0],b('なおす','decorate()')+b('おわたし','deliver()','on'))
  }
  function deliver(){if(job?.order)done(15)}
- function eat(){
- if(!job)return;let cake=stage.querySelector('.cake36');cake.classList.add('eaten36');job=null;bell(8)
- ctrl.innerHTML=b('← まち','exit()')+back()+b('また つくる','browse()','on')
- stage.querySelector('h2').textContent='おいしいね！'
- }
- return {open,lobby,exit,map,talk,browse,wrap,work,select,flip,choose,place,undo,finish,decorate,deliver,eat}
+ return {open,lobby,exit,map,talk,browse,wrap,work,select,flip,choose,place,undo,finish,decorate,deliver}
 })()
 
 
@@ -6573,7 +6743,7 @@ function open(next=219,ask=false){
  owner=p;id=next;confirming=ask
  let e=extras[id],i=stock.indexOf(id),count=p.bag.filter(n=>n===id).length+p.rooms.reduce((n,r)=>n+r.things.filter(o=>o.id===id).length,0)
  let button=(s,f,k='')=>B(s,'Cars42.'+f,k)
- $('panel').innerHTML='<div id="dealer42" role="dialog" aria-label="くるまやさん"><div class="hall42"><div class="roof42">'+button('← しょうてんがい','leave()')+'<b>🪙 '+p.coins.toLocaleString()+'</b></div><button id="demo42" aria-label="ライトを つける" onclick="Cars42.light()"><canvas width="700" height="460"></canvas></button></div><div class="catalog42"><div class="row42">'+button('◀','open('+stock[(i+8)%9]+')')+'<strong>'+(id>=226?'♛ ':'')+e.name+'　🪙 '+e.cost.toLocaleString()+'</strong>'+button('▶','open('+stock[(i+1)%9]+')')+'</div><div class="rail42">'+stock.map(n=>button('<canvas width="150" height="98" data-preview="'+n+'" aria-label="'+extras[n].name+'"></canvas>','open('+n+')',n===id?'chosen42':'')).join('')+'</div><div class="row42">'+(ask?button('やめる','open('+id+')')+'<span>かって おにわに おく？</span>'+button('かう！','buy()','yes42'):'<span>'+(count?'もっているよ　'+count+'だい':'くるまを タッチしてね')+'</span>'+(p.coins>=e.cost?button(count?'もう１だい かう':'このくるまを かう','open('+id+',true)','yes42'):'<b>あと 🪙 '+(e.cost-p.coins).toLocaleString()+'</b>'))+'</div></div></div>'
+ $('panel').innerHTML='<div id="dealer42" role="dialog" aria-label="くるまやさん"><div class="hall42"><div class="roof42">'+button('← しょうてんがい','leave()')+'<b>'+coinIcon100()+' '+p.coins.toLocaleString()+'</b></div><button id="demo42" aria-label="ライトを つける" onclick="Cars42.light()"><canvas width="700" height="460"></canvas></button></div><div class="catalog42"><div class="row42">'+button('◀','open('+stock[(i+8)%9]+')')+'<strong>'+(id>=226?'♛ ':'')+e.name+'　'+coinIcon100()+' '+e.cost.toLocaleString()+'</strong>'+button('▶','open('+stock[(i+1)%9]+')')+'</div><div class="rail42">'+stock.map(n=>button('<canvas width="150" height="98" data-preview="'+n+'" aria-label="'+extras[n].name+'"></canvas>','open('+n+')',n===id?'chosen42':'')).join('')+'</div><div class="row42">'+(ask?button('やめる','open('+id+')')+'<span>かって おにわに おく？</span>'+button('かう！','buy()','yes42'):'<span>'+(count?'もっているよ　'+count+'だい':'くるまを タッチしてね')+'</span>'+(p.coins>=e.cost?button(count?'もう１だい かう':'このくるまを かう','open('+id+',true)','yes42'):'<b>あと '+coinIcon100()+' '+(e.cost-p.coins).toLocaleString()+'</b>'))+'</div></div></div>'
  previews();paint(false)
 }
 function leave(){confirming=false;home()}
@@ -6599,10 +6769,17 @@ return {open,light,buy,leave}
 
 const Lane=(()=>{const paving=new Image();paving.src='v57/3bacfb704a05cd186bb2.webp'
 
- const order=[1,5,2,6,7,3,4,8,9,10,11],pics=[],width=448
+ const order=laneOrder99,sourceOrder99=[1,5,2,6,7,3,4,8,9,10,11],pics=[],width=448
  function load(){
  if(pics.length)return
  for(let url of ['v57/dd23a4f552159b91cb11.webp','v57/44df9662e31a5f77fb21.webp','v57/8f5fb33596121fbebb03.webp']){let im=new Image();im.src=url;pics.push(im)};let facade=new Image();facade.src="v57/63d7886acdf20af3a32d.webp";pics.push(facade);let ex=new Image();ex.src="v57/142e8da33dbacfc374a6.webp";pics.push(ex)
+ }
+ // Keep the original sprite identity for each shop, independently of its new position.
+ function facade99(i){
+  const k=sourceOrder99.indexOf(i),sheet=k<5?0:k<8?1:k-6,n=k<5?5:k<8?3:1,im=pics[sheet]
+  if(!im?.naturalWidth)return null
+  const margin=sheet===1?im.width*.023:0,w=(im.width-2*margin)/n,slot=k<5?k:k<8?k-5:0
+  return {im,sx:margin+slot*w,sw:w,h:im.height*[.838,.897,.843,1,.962][sheet]}
  }
  let held88=null,ignoreArrowClick88=false
  function refreshRoute88(){
@@ -6672,19 +6849,18 @@ const Lane=(()=>{const paving=new Image();paving.src='v57/3bacfb704a05cd186bb2.w
  }
  function jump(i){if(!street)return;cancelHeld88();street.x=doors[i];street.cam=clamp(street.x-600,0,3728);goShop(i)}
  function map(){
- cancelHeld88()
+ cancelHeld88();load()
  modal('どこへ いく？','<div class="map35">'+order.map((i,k)=>B('<canvas width="224" height="180"></canvas>'+stores[i],'Lane.jump('+i+')')).join('')+'</div>'+B('おうちへ','goShop(0)')+B('あるいて いく','home()'))
- document.querySelectorAll('.map35 canvas').forEach((c,k)=>{let im=pics[k<5?0:k<8?1:k-6],n=k<5?5:k<8?3:1
- const draw=()=>{let margin=k>=5&&k<8?im.width*.023:0,w=(im.width-2*margin)/n;c.getContext('2d').drawImage(im,margin+(k>=8?0:k%5)*w,im.height*.16,w,im.height*.62,0,0,224,180)}
+ document.querySelectorAll('.map35 canvas').forEach((c,k)=>{let i=order[k],v=sourceOrder99.indexOf(i),im=pics[v<5?0:v<8?1:v-6]
+ const draw=()=>{let f=facade99(i);if(f&&c.isConnected)c.getContext('2d').drawImage(f.im,f.sx,f.im.height*.16,f.sw,f.im.height*.62,0,0,224,180)}
  if(im.naturalWidth)draw();else im.addEventListener('load',draw,{once:true})})
  }
  function draw(t,a){
  let cam=a.cam
  g.save();g.translate(-cam,0);g.fillStyle='#dcb58c';g.fillRect(0,0,4928,820)
- pics.forEach((im,j)=>{if(!im.naturalWidth)return
- let x=[0,2240,3584,4032,4480][j],w=[2240,1344,448,448,448][j]
- const crop=[.838,.897,.843,1,.962][j],margin=j===1?im.width*.023:0
- g.drawImage(im,margin,0,im.width-2*margin,im.height*crop,x,0,w,603)})
+ order.forEach((i,j)=>{let x=j*width;if(x+width<cam||x>cam+1200)return
+ let f=facade99(i);if(!f)return
+ g.drawImage(f.im,f.sx,0,f.sw,f.h,x,0,width,603)})
  let stone=paving.naturalWidth?paving:pics[0]
  if(stone.naturalWidth){
  for(let col=0;col<5;col++){
@@ -6808,7 +6984,7 @@ function answer(v){
  let ans=20-cost[job.id]
  if(v!==ans){bell(-3);$('hint35').textContent='のこりを かぞえよう　'+'●'.repeat(5)+'　'+'●'.repeat(Math.min(5,ans-5))+'　'+'●'.repeat(Math.max(0,ans-10));return}
  let reward=job.only?5:15,i=job.id;job=null;p.coins+=reward;save();hud();bell(12)
- view(panel('ありがとう！',pic(i)+'<p>おつり '+ans+'円　せいかい！<br>おきゅうりょう ＋'+reward+'円</p>'+btn('もういちど','order()')+btn('おみせへ','lobby()','on'),'bill35'),'おしごと かんりょう')
+ view(panel('ありがとう！',pic(i)+'<p>おつり '+ans+'円　せいかい！<br>おきゅうりょう '+coinIcon100()+' ＋'+reward+'円</p>'+btn('もういちど','order()')+btn('おみせへ','lobby()','on'),'bill35'),'おしごと かんりょう')
 }
 return {open,exit,lobby,talk,shelf,pick,undo,pay,buy,order,knead,pound,shape,checkout,answer,cashJob}
 })()
@@ -7880,23 +8056,71 @@ const names=['こもれびハニー','ぺったん堂','どんぐり木工所','
 const who=['くまさんの はちみつ工場','うさぎさんの おもち屋','りすさんの かぐ工場','ペンギンさんの アイス工場','４社に 25％ずつ']
 const desc=['はちの せわを しながら、花の みつを びんに つめるよ。小さな うごきが おおいよ。','おもちを ぺったん！ おまつりの 日には だいふくが にんき。','水車を まわして 木を けずるよ。大きな ちゅうもんで ねだんも うごくよ。','あたらしい 味に ちょうせん！ ４社で いちばん 大きく うごきやすいよ。','６時間ごとに ４社の うごきを たして ４で わるよ。ふしょうじで ねだんが 半分に なると、その ねさがりも 反映するよ。とうさんで ０円に なること・お休み・さいしゅっぱつは ０％。']
 const weights=[[3,38,35,21,2],[6,37,25,26,5],[10,36,17,28,8],[18,29,9,27,16]]
-const rate=[20,5,0,-5,-20,0,0,0,0,-50,0,0],labels=['ストップ高','すこし アップ','よこばい','すこし ダウン','ストップ安','とうさん','お休み','さいしゅっぱつ','はじまり','不祥事','とうさん','不祥事・とうさん']
+const rate=[20,5,0,-4,-18,0,0,0,0,-50,0,0],labels=['ストップ高','すこし アップ','よこばい','すこし ダウン','ストップ安','とうさん','お休み','さいしゅっぱつ','はじまり','不祥事','とうさん','不祥事・とうさん']
 const scandalOdds81=.0025,bankruptPrice81=50
 const stories=[
 ['花ばたけが まんかい！ はちみつが うりきれたよ。|パン屋さんから 大きな ちゅうもんが きたよ！','花の かおりの みつが にんき。|小さな びんが おみやげに ぴったり！','みつばちが いつもどおり はたらいたよ。|くまさんが すばこを おそうじ。','雨で お花に いけなかったよ。|びんの ふたが すこし たりないよ。','あらしで 花ばたけが だいピンチ！|みつを つめる きかいが とまったよ。'],
 ['おまつりで おもちが 大にんき！|いちごだいふくに ながい れつ！','おちゃ屋さんに おもちを とどけたよ。|よもぎの おもちが こうひょう。','うすと きねを みがいたよ。|きょうも ぺったん できたてだよ。','雨で おきゃくさんが すくなめ。|あんこが すこし たりないよ。','お米を むす かまが こわれたよ。|おまつりが 中止で おもちが あまったよ。'],
 ['学校から いすを たくさん たのまれたよ！|木の ベッドが 大ヒット！','木の つくえが うれたよ。|きれいな 木目の いたが とどいたよ。','こつこつ 木を みがいているよ。|水車が ゆっくり まわっているよ。','木を はこぶ 車が おくれたよ。|ニスが かわくまで もうすこし。','川の 水が へって 水車が とまったよ。|大雨で ざいりょうの 木が ぬれたよ。'],
 ['あつい日！ アイスが かんばい！|あたらしい いちご味が 大ヒット！','公園で アイスが うれたよ。|ミルク味の ファンが ふえたよ。','つぎの 味を かんがえ中。|コーンを こんがり やいたよ。','すずしくて アイスが のこったよ。|いちごが すこし ねあがり。','れいとうこが こわれて とけちゃった！|ゆきの日で お店は がらがら。']]
+const stories96=[["森の おまつりで はちみつ屋台が 大にんき！|はちみつが たくさん とれたよ！ びんが いっぱい。","カフェから はちみつの ちゅうもんが きたよ。|きれいな はちみつびんが こうひょうだよ。","びんを はかりに のせて おもさを たしかめたよ。|くまさんが お店を きれいに おそうじ。","お客さんが すくなくて びんが のこったよ。|さむい 朝で お花が あまり さいていないよ。","ひょうが ふって お花が いたんでしまったよ！|はちみつを はこぶ はこが たおれて こぼれちゃった！"],["おまつりで 三色だんごが 大にんき！|おいわいの おみやげが たくさん たのまれたよ。","ゆずのおもちが こうひょうだよ。|おちゃ屋さんが おもちの つめあわせを かったよ。","おもちに こなを まぶしているよ。|おもちを つつんで かごに ならべたよ。","雨の日は おもちが すこし のこったよ。|お米を はこぶ 車が おくれているよ。","大雨で おまつりが 中止。おもちが たくさん のこったよ！|もちつきの どうぐが こわれて おもちが つくれないよ！"],["かぐの てんじ会に お客さんが いっぱい！|かぐの 大きな ちゅうもん。車に たくさん つんで はこぶよ！","小さな いすが うれたよ。|いい 木材が とどいて りすさん にっこり。","木の ながさを はかって かぐの じゅんび。|ひきだしを ぴかぴかに みがいたよ。","小さな つくえが うれのこったよ。|かぐの ざいりょうが すこし たりないよ。","大雨で こうぼうが 雨もり。かぐが ぬれちゃった！|かぐを つくる きかいが こわれて しごとが とまったよ！"],["ピクニックの アイス屋さんに ながい れつ！|あたらしい ベリーの パフェが 大ヒット！","カフェから アイスの ちゅうもんが きたよ。|かぼちゃ味の アイスが こうひょうだよ。","アイスの ケースの ガラスを きれいに したよ。|コーンを ならべて じゅんび ばんたん。","すずしい 日で テラスの お客さんが すくないよ。|ミルクを はこぶ 車が おくれているよ。","大雨で アイスの 屋台が お休みだよ！|れいとうこが こわれて アイスが とけちゃった！"]]
 const gifts=Array.from({length:4},(_,i)=>extras[275+i].name)
 const step=21600000,offset=32400000,slot=()=>Math.floor((Date.now()+offset)/step),fmt=n=>n.toLocaleString('ja-JP'),unit=i=>i===4?'口':'株'
 function date(t){let d=new Date(t*step);return (d.getUTCMonth()+1)+'/'+d.getUTCDate()+' '+d.getUTCHours()+'時'}
 const five=v=>Array(5).fill(v)
-function create(){return {t:slot(),seed:rnd(2147483646)+1,h:[[five(100),five(8)]],n:five(0),cost:five(0),closed:five(0),gift:five(0),loss:five(0)}}
+const splitLimit97=1000,splitRatio97=5,maxUnits97=Math.floor(Number.MAX_SAFE_INTEGER/splitLimit97)
+function splitValues97(raw){
+ let value=raw,factor=1
+ while(value>splitLimit97){value=Math.floor(value/splitRatio97);factor*=splitRatio97}
+ return {value,factor,remainder:raw-value*factor}
+}
+function roundRatio97(n,a,b){
+ if(!b)return 0
+ return Number((BigInt(n)*BigInt(a)*2n+BigInt(b))/(BigInt(b)*2n))
+}
+// Apply one or more splits at once, keeping the precise integer value of all shares and cash.
+function splitOne97(s,i,q,raw,owner){
+ let old=q[i];if(old<=splitLimit97)return false
+ let {value,factor,remainder}=splitValues97(old),count=s.n[i]
+ let newCount=BigInt(count)*BigInt(factor),credit=BigInt(count)*BigInt(remainder)
+ // For fantastically large existing balances, do not silently truncate shares or coins.
+ if(newCount>BigInt(maxUnits97)||credit>BigInt(Number.MAX_SAFE_INTEGER-(owner?.coins??0))||(!owner&&credit>0n))return false
+ s.n[i]=Number(newCount);s.cost[i]=roundRatio97(s.cost[i],value*factor,old)
+ if(credit>0n)owner.coins+=Number(credit)
+ raw[i]=old;q[i]=value
+ return true
+}
+function splitLast97(s,owner){
+ const row=last(s),raw=row[2]??five(0);let changed=false
+ for(let i=0;i<5;i++)changed=splitOne97(s,i,row[0],raw,owner)||changed
+ if(changed)row[2]=raw
+ return changed
+}
+const rawQuote97=(s,i,k=0)=>s.h[s.h.length-1-k]?.[2]?.[i]||0
+function splitMessage97(s,i,k=0){
+ let raw=rawQuote97(s,i,k);if(!raw)return ''
+ const {value,factor}=splitValues97(raw),u=unit(i)
+ return '分割：1'+u+'が '+fmt(factor)+u+'に（'+fmt(raw)+'円 → '+fmt(value)+'円）'
+}
+
+function initNews96(s){
+ if(Array.isArray(s.cycle96)&&s.cycle96.length===20&&s.cycle96.every(v=>Number.isInteger(v)&&v>=0&&v<=3))return false
+ s.cycle96=Array.from({length:20},(_,i)=>((s.parity57||0)>>i)&1);return true
+}
+function create(){return {t:slot(),seed:rnd(2147483646)+1,h:[[five(100),five(8)]],n:five(0),cost:five(0),closed:five(0),gift:five(0),loss:five(0),cycle96:Array(20).fill(0)}}
 function restore(v,num,arr,check){
  const row=(x,max=Number.MAX_SAFE_INTEGER)=>arr(x,i=>num(i,0,max),5)
  check(v.h.length>0&&v.h.length<=121)
- let s={t:num(v.t,1,1000000),seed:num(v.seed,1,2147483646),n:row(v.n,999999),cost:row(v.cost),closed:row(v.closed,1000004),gift:row(v.gift,1),loss:row(v.loss),h:arr(v.h,x=>[row(x[0],100000000),row(x[1],11)])}
+ let s={t:num(v.t,1,1000000),seed:num(v.seed,1,2147483646),n:row(v.n,maxUnits97),cost:row(v.cost),closed:row(v.closed,1000004),gift:row(v.gift,1),loss:row(v.loss),h:arr(v.h,x=>{
+  let q=row(x[0],100000000),ev=row(x[1],11)
+  if(x[2]===undefined)return [q,ev]
+  let raw=row(x[2],100000000)
+  check(raw.every((r,i)=>!r||(r>splitLimit97&&splitValues97(r).value===q[i])))
+  return [q,ev,raw]
+ })}
  s.reward57=v.reward57===true;s.parity57=Number.isInteger(v.parity57)?v.parity57&1048575:0
+ if(v.cycle96!==undefined)s.cycle96=arr(v.cycle96,n=>num(n,0,3),20)
+ initNews96(s)
  check(s.h.every(([a])=>a[4]>0));return s
 }
 function random(s){s.seed=s.seed*16807%2147483647;return s.seed/2147483647}
@@ -7906,7 +8130,8 @@ function roll(s,i){
  return 2
 }
 const last=s=>s.h[s.h.length-1],price=(s,i)=>last(s)[0][i]
-function advance(s){
+function advance(s,owner){
+ initNews96(s)
  const t=++s.t,prev=last(s)[0],q=prev.slice(),ev=five(2)
  let sum=0
  for(let i=0;i<4;i++){
@@ -7923,20 +8148,25 @@ function advance(s){
  }
  q[4]=clamp(Math.round(prev[4]*(1+sum/4)),1,100000000)
  ev[4]=q[4]===prev[4]?2:q[4]>prev[4]?1:3
- s.h.push([q,ev]);if(s.h.length>121){let old=s.h.shift()[1];for(let i=0;i<4;i++)if(old[i]<5)s.parity57^=1<<(5*i+old[i])}
+ let splitRaw=five(0),didSplit=false
+ for(let i=0;i<5;i++)didSplit=splitOne97(s,i,q,splitRaw,owner)||didSplit
+ s.h.push(didSplit?[q,ev,splitRaw]:[q,ev]);if(s.h.length>121){let old=s.h.shift()[1];for(let i=0;i<4;i++)if(old[i]<5){let b=5*i+old[i];s.parity57^=1<<b;s.cycle96[b]=(s.cycle96[b]+1)%4}}
 }
 function sync(){
  if(!p||tour)return
- let fresh=!p.exchange56,s=p.exchange56??=create(),t=slot()
+ let fresh=!p.exchange56,s=p.exchange56??=create(),t=slot(),oldCoins=p.coins
+ if(initNews96(s))fresh=true
+ if(splitLast97(s,p))fresh=true
  if(!s.reward57){s.gift.slice(0,4).forEach((v,i)=>{if(v&&!p.bag.includes(275+i)&&!p.rooms.some(room=>room.things.some(o=>o.id===275+i)))p.bag.push(275+i)});s.reward57=true;fresh=true}
- if(fresh||s.t<t){while(s.t<t)advance(s);save()}
+ if(fresh||s.t<t){while(s.t<t)advance(s,p);save()}
+ if(oldCoins!==p.coins)document.querySelectorAll('.wallet').forEach(el=>{el.innerHTML=icon('coin')+p.coins;el.setAttribute('aria-label','コイン '+p.coins)})
  return s
 }
 const b=(s,f,k='')=>B(s,'Exchange56.'+f,k),atShop=()=>street?.shop===11&&!tour
 const pic=i=>'<span class="pic56 pic56'+i+'" role="img" aria-label="'+names[i]+'"></span>'
 const signed=n=>'<strong class="'+(n>0?'up56':n<0?'down56':'')+'">'+(n>0?'＋':'')+fmt(n)+'円</strong>'
-const delta=(s,i)=>price(s,i)-s.h[Math.max(0,s.h.length-2)][0][i]
-const quote=(s,i)=>price(s,i)?'<strong>'+fmt(price(s,i))+'円</strong>　'+signed(delta(s,i)):'お休み'
+const delta=(s,i)=>(rawQuote97(s,i)||price(s,i))-s.h[Math.max(0,s.h.length-2)][0][i]
+const quote=(s,i)=>price(s,i)?'<strong>'+fmt(price(s,i))+'円</strong>　'+(rawQuote97(s,i)?'<span class="splitBadge97">'+fmt(splitValues97(rawQuote97(s,i)).factor)+'分割</span>':signed(delta(s,i))):'お休み'
 function menu(title,html){
  let s=sync()
  modal(title,'<div id="ex56"><div class="nav56">'+(atShop()?b('← 店内','open()')+b('かぶの 一覧','list()'):'')+b('もっている かぶ','port()')+b('森の新聞','news()')+b('しってみよう','learn()')+'</div>'+html+'<small>つぎの 更新　'+date(s.t+1)+'（日本時間）</small></div>')
@@ -7965,21 +8195,22 @@ function zoom57(i){return '<button class="zoom57" aria-label="絵を おおき�
 function detail(i,days=7){
  let s=sync(),v=price(s,i)
  let buttons=!atShop()?b('どんぐり証券へ','visit()'):v?b('かう','trade('+i+',0)','on')+(s.n[i]?b('うる','trade('+i+',1)'):''):'さいしゅっぱつ　'+date(s.closed[i])
- menu(names[i],'<div class="detail56">'+zoom57(i)+'<div><strong>'+who[i]+'</strong><p>'+desc[i]+'</p>'+quote(s,i)+'　'+s.n[i]+unit(i)+' ほゆう<div>'+buttons+'</div></div></div><div class="nav56">'+[1,7,30].map(d=>b(d===1?'24時間':d+'日','detail('+i+','+d+')',days===d?'on':'')).join('')+'</div><canvas id="graph56" width="840" height="235"></canvas>')
- let data=s.h.slice(-4*days-1).map(e=>e[0][i]),min=Math.min(...data),max=Math.max(...data),c=$('graph56').getContext('2d')
+ menu(names[i],'<div class="detail56">'+zoom57(i)+'<div><strong>'+who[i]+'</strong><p>'+desc[i]+'</p>'+quote(s,i)+'　'+s.n[i]+unit(i)+' ほゆう<div>'+buttons+'</div></div></div><div class="nav56">'+[1,7,30].map(d=>b(d===1?'24時間':d+'日','detail('+i+','+d+')',days===d?'on':'')).join('')+'</div><canvas id="graph56" width="840" height="235"></canvas><small>分割の日は 青いしるし。ねさがりとは ちがうよ。</small>')
+ let rows=s.h.slice(-4*days-1),data=rows.map(e=>e[0][i]),min=Math.min(...data),max=Math.max(...data),c=$('graph56').getContext('2d')
  c.font='bold 20px system-ui';c.fillStyle='#69442a';c.strokeStyle='#ddc5a0'
  for(let k=0;k<=2;k++){let y=24+83*k;c.fillText(fmt(Math.round(max-(max-min)*k/2))+'円',8,y+6);c.fillRect(155,y,672,1);if(max===min)break}
  c.fillText(date(s.t-data.length+1),155,224);if(data.length>1)c.fillText(date(s.t),685,224)
  c.strokeStyle='#34664d';c.lineWidth=5;c.lineJoin='round';c.beginPath()
- data.forEach((n,j)=>{let x=155+665*j/Math.max(1,data.length-1),y=max===min?24:24+166*(max-n)/(max-min);if(j&&data[j-1]===0&&n>0)c.moveTo(x,y);else c.lineTo(x,y);c.fillStyle=n?'#34664d':'#a93821';c.fillRect(x-4,y-4,8,8)})
+ data.forEach((n,j)=>{let x=155+665*j/Math.max(1,data.length-1),y=max===min?24:24+166*(max-n)/(max-min);if(j&&((data[j-1]===0&&n>0)||rows[j]?.[2]?.[i]))c.moveTo(x,y);else c.lineTo(x,y);c.fillStyle=n?'#34664d':'#a93821';c.fillRect(x-4,y-4,8,8)})
  c.stroke()
+ data.forEach((n,j)=>{if(!rows[j]?.[2]?.[i])return;let x=155+665*j/Math.max(1,data.length-1),y=max===min?24:24+166*(max-n)/(max-min);c.fillStyle='#2868ae';c.beginPath();c.arc(x,y,7,0,Math.PI*2);c.fill()})
 }
 let ticket=null
 function trade(i,sell,n=1,confirm=false){
  if(!atShop())return
  let s=sync(),v=price(s,i)
  if(!v)return detail(i)
- let limit=sell?s.n[i]:Math.min(999999-s.n[i],Math.floor(p.coins/v))
+ let limit=sell?Math.min(s.n[i],Math.floor((Number.MAX_SAFE_INTEGER-p.coins)/v)):Math.min(Math.max(0,999999-s.n[i]),Math.floor(p.coins/v),Math.floor((Number.MAX_SAFE_INTEGER-s.cost[i])/v))
  n=Math.max(1,Math.min(n,limit));let amount=n*v
  ticket=confirm&&limit?{i,sell,n,t:s.t,v,owner:p}:null
  let f='trade('+i+','+sell+','
@@ -7989,8 +8220,8 @@ function trade(i,sell,n=1,confirm=false){
 function settle(){
  let a=ticket;ticket=null;if(!a||!atShop()||p!==a.owner)return
  let s=sync(),{i,n,v,sell}=a,total=v*n
- if(s.t!==a.t||price(s,i)!==v||!v||!Number.isSafeInteger(n)||n<1||(sell?s.n[i]<n:p.coins<total)){detail(i);return note('ねだんを もういちど みてね')}
- if(sell){s.cost[i]=Math.round(s.cost[i]*(s.n[i]-n)/s.n[i]);s.n[i]-=n;p.coins+=total}
+ if(s.t!==a.t||price(s,i)!==v||!v||!Number.isSafeInteger(n)||n<1||!Number.isSafeInteger(total)||(sell?s.n[i]<n||p.coins>Number.MAX_SAFE_INTEGER-total:p.coins<total||s.n[i]+n>999999||s.cost[i]>Number.MAX_SAFE_INTEGER-total)){detail(i);return note('ねだんを もういちど みてね')}
+ if(sell){s.cost[i]=roundRatio97(s.cost[i],s.n[i]-n,s.n[i]);s.n[i]-=n;p.coins+=total}
  else{s.cost[i]+=total;s.n[i]+=n;p.coins-=total}
  save();hud();bell(8);port();note(fmt(n)+unit(i)+(sell?' うったよ':' かったよ'))
 }
@@ -8006,15 +8237,17 @@ function claim(i){
  s.gift[i]=1;save();bell(10);gift();note(gifts[i]+'を もらったよ！')
 }
 const scandalCause85=['はちみつびんの ひょうじに まちがいが あったよ。','おもちの ちゅうもんの かずを 多く ほうこくしていたよ。','かぐを おくる前の けんぴんを わすれていたよ。','れいとうこの おんどの きろくが ぬけていたよ。']
+function newsVariant96(s,i,j,k){return (s.cycle96[5*i+j]+i+s.h.slice(0,-1-k).filter(row=>row[1][i]===j).length)%4}
 function news(k=0){
  let s=sync(),[q,ev]=s.h[s.h.length-1-k],t=s.t-k
  let controls=(k+1<s.h.length?b('◀ 前の号','news('+(k+1)+')'):'')+'　'+date(t)+' 号　'+(k?b('つぎ ▶','news('+(k-1)+')'):'')
- menu('森の新聞','<div class="sum56">'+controls+'</div>'+'<div class="gazette57">'+stories.map((v,i)=>{
- let j=ev[i],variant=(((s.parity57>>(5*i+j))&1)+i+s.h.slice(0,-1-k).filter(row=>row[1][i]===j).length)%2,msg=j<5?v[j].split('|')[variant]:['お金が なくなり とうさん。かぶは ０円に。','みんなで こうじょうを なおしているよ。','新しい 会社で さいしゅっぱつ！ 前の かぶは もどらないよ。','森の なかまが あつまったよ。100円で スタート！','会社の ルールちがいが わかり、かぶかが 半分に なったよ。','かぶかが 50円以下に なり とうさん。かぶは ０円に。','不祥事で かぶかが 半分に なり、50円以下に。とうさんしたよ。'][j-5]
+ let splitFund=rawQuote97(s,4,k)?'<div class="splitNotice97"><strong>'+names[4]+'</strong>　'+splitMessage97(s,4,k)+'</div>':''
+ menu('森の新聞','<div class="sum56">'+controls+'</div>'+splitFund+'<div class="gazette57">'+stories.map((v,i)=>{
+ let j=ev[i],variant=j<5?newsVariant96(s,i,j,k):0,msg=j<5?(variant<2?v[j]:stories96[i][j]).split('|')[variant%2]:['お金が なくなり とうさん。かぶは ０円に。','みんなで こうじょうを なおしているよ。','新しい 会社で さいしゅっぱつ！ 前の かぶは もどらないよ。','森の なかまが あつまったよ。100円で スタート！','会社の ルールちがいが わかり、かぶかが 半分に なったよ。','かぶかが 50円以下に なり とうさん。かぶは ０円に。','不祥事で かぶかが 半分に なり、50円以下に。とうさんしたよ。'][j-5]
  if(j===9)msg=scandalCause85[i]+' かぶかが 半分に なったよ。'
  if(j===11)msg=scandalCause85[i]+' かぶかが 半分に なり、50円以下に。とうさんしたよ。かぶは ０円に。'
- let photo=j<5?'<span class="pic56 issue57 co57'+i+'" style="background-position:'+variant*100+'% '+j*25+'%"></span>':[5,9,10,11].includes(j)?'<span class="pic56 issue85 '+(j===9?'scandal85':'bankruptcy85')+'" style="background-position:'+(i%2)*100+'% '+Math.floor(i/2)*100+'%"></span>':pic(i)
- return '<div class="gazetteCard57" role="article"><button class="newsZoom57" type="button" aria-haspopup="dialog" aria-label="'+names[i]+'の 絵を おおきく みる" onclick="Exchange56.newsPhoto(this,'+i+')">'+photo+'</button><div class="gazetteCopy57"><strong>'+names[i]+'</strong><strong class="gazetteQuote57 '+(j<2?'up56':[3,4,5,9,10,11].includes(j)?'down56':'')+'">'+labels[j]+'　'+fmt(q[i])+'円</strong><p>'+msg+'</p></div></div>'
+ let photo=j<5?'<span class="pic56 issue57 '+(variant<2?'co57':'co96')+i+'" style="background-position:'+(variant%2)*100+'% '+j*25+'%"></span>':[5,9,10,11].includes(j)?'<span class="pic56 issue85 '+(j===9?'scandal85':'bankruptcy85')+'" style="background-position:'+(i%2)*100+'% '+Math.floor(i/2)*100+'%"></span>':pic(i)
+ return '<div class="gazetteCard57" role="article"><button class="newsZoom57" type="button" aria-haspopup="dialog" aria-label="'+names[i]+'の 絵を おおきく みる" onclick="Exchange56.newsPhoto(this,'+i+')">'+photo+'</button><div class="gazetteCopy57"><strong>'+names[i]+'</strong><strong class="gazetteQuote57 '+(j<2?'up56':[3,4,5,9,10,11].includes(j)?'down56':'')+'">'+labels[j]+'　'+fmt(q[i])+'円</strong>'+(rawQuote97(s,i,k)?'<small class="splitNotice97">'+splitMessage97(s,i,k)+'</small>':'')+'<p>'+msg+'</p></div></div>'
  }).join('')+'</div><dialog class="gazetteZoom57" id="gazetteZoom57" aria-labelledby="gazetteZoomTitle57"><div class="gazetteZoomHead57"><strong id="gazetteZoomTitle57"></strong><button class="gazetteZoomClose57" type="button" onclick="this.closest(&quot;dialog&quot;).close()" autofocus>とじる ×</button></div><div class="gazetteZoomArt57" id="gazetteZoomArt57"></div></dialog>')
 }
 function newsPhoto(button,i){
@@ -8027,7 +8260,7 @@ function newsPhoto(button,i){
  dialog.showModal()
 }
 
-function learn(){menu('ふくろうさんの かぶのお話','<div class="lesson56"><strong>かぶって なあに？</strong><p>会社の 一部を もつ しるしだよ。かった ときより 高く うれば コインが ふえて、安く うれば へるよ。</p><strong>いつ かわるの？</strong><p>０・６・12・18時に、よこばい、上下５％、上下20％の どれかに なるよ。１円に まるめるよ。ゲームを とじても 時間は すすむよ。</p><strong>不祥事（ふしょうじ）って？</strong><p>６時間ごとに 会社ごとに 400ぶんの１（0.25％）の かくりつで おこるよ。かぶかが 半分に なるよ。</p><strong>とうさん すると？</strong><p>かぶかが 50円以下に なると とうさん。その会社の かぶは なくなるよ。24時間後に 100円で さいしゅっぱつ。</p><strong>なかよしファンド</strong><p>'+desc[4]+' とうさんで ０円に なる分を 反映しないのは このゲームだけの ルールだよ。</p></div>')}
+function learn(){menu('ふくろうさんの かぶのお話','<div class="lesson56"><strong>かぶって なあに？</strong><p>会社の 一部を もつ しるしだよ。かった ときより 高く うれば コインが ふえて、安く うれば へるよ。</p><strong>いつ かわるの？</strong><p>０・６・12・18時に、よこばい、＋５％、＋20％、−４％、−18％の どれかに なるよ。１円に まるめるよ。ゲームを とじても 時間は すすむよ。</p><strong>かぶの 分割（ぶんかつ）って？</strong><p>1,000円を こえると 1株（ファンドは 1口）が 5つに ふえるよ。ねだんは 5ぶんの1に なるから、もっている かぶの かちは かわらないよ。1円に まるめた ぶんは コインで もどるよ。</p><strong>不祥事（ふしょうじ）って？</strong><p>６時間ごとに 会社ごとに 400ぶんの１（0.25％）の かくりつで おこるよ。かぶかが 半分に なるよ。</p><strong>とうさん すると？</strong><p>かぶかが 50円以下に なると とうさん。その会社の かぶは なくなるよ。24時間後に 100円で さいしゅっぱつ。</p><strong>なかよしファンド</strong><p>'+desc[4]+' とうさんで ０円に なる分を 反映しないのは このゲームだけの ルールだよ。</p></div>')}
 function refresh(){
  if(!p||tour||!p.exchange56||p.exchange56.t>=slot())return
  let show=$('ex56')||$('office56');sync()
