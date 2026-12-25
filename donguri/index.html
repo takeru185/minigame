@@ -4,7 +4,7 @@
 #trip38 .dock38{flex-wrap:wrap}
 #trip38 .dock38 button[onclick^="Trip38.chooseFrame64"]{min-height:42px}
 </style>
-<title>どんぐりの家 Ver.105</title><style id="version104">
+<title>どんぐりの家 Ver.109</title><style id="version104">
  #welcome .version104{position:absolute;z-index:4;top:3%;left:2%;display:inline-flex;align-items:center;max-width:50%;padding:4px 9px;color:#fff7e1;background:#35543ce8;border:1px solid #fff4d0;border-radius:16px;box-shadow:0 2px 5px #25160755;font:bold clamp(12px,2.5vmin,17px)/1.25 system-ui;letter-spacing:.02em;pointer-events:none}
  #panel .settingsVersion104{display:block;margin:0 auto 9px;padding:5px 9px;width:max-content;max-width:100%;border-radius:10px;background:#e6efd4;color:#37533a;font:bold clamp(13px,2.7vmin,18px)/1.3 system-ui}
  </style><style id="tender104">
@@ -1097,11 +1097,99 @@ input{-webkit-user-select:text;user-select:text;font-size:max(16px,2.5vmin)}
 #panel .grid button:has(.decorChip94) small{white-space:normal;overflow-wrap:anywhere;line-height:1.25}
 #panel .cards19:has(.rack19){width:min(97vw,180vh)}#panel .cards19 .rack19{grid-template-columns:repeat(6,minmax(0,1fr))}#panel .rack19 .foil19{width:min(12vw,20vmin)}}
 </style>
-<script>
+<style id="bread106">#panel article:has(#breadLesson71){width:min(94%,670px);max-height:min(94dvh,95%);overflow:auto;overflow-x:hidden;overscroll-behavior:contain;padding:clamp(7px,1.8vmin,14px)}
+#panel article:has(#breadLesson71)>header{position:static;inset:auto;margin:0 0 6px;padding:.35em .25em;min-height:44px;gap:5px;font-size:clamp(16px,4vmin,24px)}
+#breadLesson71{position:static;inset:auto;display:block;min-width:0;backdrop-filter:none;padding:clamp(6px,1.6vmin,12px);line-height:1.3}
+#breadLesson71 .breadOrder71{padding:4px 6px;margin:0 0 5px}
+#breadLesson71 .breadShelf71{width:100%;max-width:570px;margin:auto;gap:5px;padding:5px}
+#breadLesson71 .breadShelf71.six71{grid-template-columns:repeat(6,minmax(0,1fr))}
+#breadLesson71 .breadShelf71.budget71{grid-template-columns:repeat(4,minmax(0,1fr))}
+#breadLesson71 .breadShelf71.numbers71{grid-template-columns:repeat(3,minmax(0,1fr));max-width:410px}
+#panel #breadLesson71 .breadShelf71 button{position:relative;touch-action:manipulation;min-height:58px;width:100%;padding:4px 3px!important;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;overflow:hidden}
+#panel #breadLesson71 .breadShelf71 button:active{transform:none}
+#breadLesson71 .breadShelf71 .roll35{flex:none;width:clamp(45px,13vmin,82px);height:clamp(45px,13vmin,82px);max-width:100%;margin:0;pointer-events:none}
+#breadLesson71 .breadShelf71 button small{font-size:clamp(11px,3vmin,15px);line-height:1.2;overflow-wrap:anywhere}
+#breadLesson71 .breadShelf71 button strong{font-size:clamp(16px,4.1vmin,23px);color:#5b361c}
+#breadLesson71 .breadState106{color:#754627;min-height:1.2em}
+#breadLesson71 button[aria-pressed=true] .breadState106{color:#34572b;font-weight:900}
+#panel #breadLesson71 .numbers71 button{font-size:clamp(21px,5vmin,28px);min-height:52px}
+#breadLesson71 .breadBag106{display:flex;align-items:center;justify-content:center;gap:4px 9px;flex-wrap:wrap;margin:5px auto;padding:5px 6px;border:1px solid #c29259;border-radius:10px;background:#fff8e5;font-size:clamp(13px,3.2vmin,18px)}
+#breadLesson71 .breadBag106>span{display:flex;align-items:center;gap:3px;flex-wrap:wrap;justify-content:center}
+#breadLesson71 .basket106{width:29px;height:29px}
+#breadLesson71 .bagSlots71{flex-wrap:wrap}
+#breadLesson71 .bagSlot106{width:34px;height:34px;padding:1px;background:#f4d5a1;border:1px solid #c29159}
+#breadLesson71 .bagSlot106 .roll35{width:29px;height:29px;pointer-events:none}
+#breadLesson71 .breadBag106 strong{color:#365d3d}
+#breadLesson71 .breadFive71{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:5px auto;max-width:510px;padding:5px 4px;border:1px solid #ddb583;border-radius:9px;background:#fff8e7}
+#breadLesson71 .breadCount106{min-width:0;display:flex;flex-direction:column;align-items:center;border:1px solid #e2bd87;background:#fff4d0;border-radius:7px;padding:2px}
+#breadLesson71 .breadCount106 .roll35{width:clamp(38px,11vmin,74px);height:clamp(38px,11vmin,74px);max-width:100%}
+#breadLesson71 .breadCount106 small{font-size:clamp(11px,2.8vmin,14px);color:#69442b;font-weight:800}
+#breadLesson71 .gone106{border:1px dashed #bda68a;background:#eee2d1}
+#breadLesson71 .gone106 .roll35{opacity:.4;filter:grayscale(.7)}
+#breadLesson71 .breadResult71{margin:4px auto;line-height:1.3}
+#breadLesson71 .breadReward106{font-size:clamp(20px,5vmin,32px);font-weight:900;color:#416137}
+#breadLesson71 .breadClue71{margin:4px auto;padding:4px 5px;overflow-wrap:anywhere}
+#breadLesson71 .breadClue71 .tender104{margin:2px auto}
+#breadLesson71 .breadActions71{margin:5px auto 0}
+@media(orientation:portrait){#breadLesson71 .breadShelf71.six71{grid-template-columns:repeat(3,minmax(0,1fr))}#breadLesson71 .breadShelf71.budget71{grid-template-columns:repeat(2,minmax(0,1fr))}#breadLesson71 .breadShelf71 .roll35{width:clamp(53px,17vw,79px);height:clamp(53px,17vw,79px)}}
+@media(orientation:landscape) and (max-height:440px){#breadLesson71 .breadShelf71 .roll35{width:clamp(41px,12vmin,58px);height:clamp(41px,12vmin,58px)}#breadLesson71 .breadCount106 .roll35{width:42px;height:42px}}
+/* The price label itself is the tap cue. Avoid a second text row in compact layouts. */
+#breadLesson71 .budget71 .breadState106{display:none}
+#breadLesson71 .budget71 button[aria-pressed=true] .breadState106{display:block;position:absolute;top:3px;right:3px;padding:2px 4px;background:#e4f1cc;border-radius:5px;border:1px solid #507945;font-size:clamp(10px,2.5vmin,13px);line-height:1.1}
+@media(orientation:landscape) and (max-height:440px){
+ #panel article:has(#breadLesson71)>header{padding:.2em .25em}
+ #breadLesson71 .breadBag106{padding:3px 5px;margin:4px auto}
+ #breadLesson71 .breadShelf71.budget71 button{gap:1px}
+}
+</style><style id="quiz107">/* A consistent, easy-to-tap minimum without shrinking the existing graphic choices. */
+#panel .lesson .answers button{min-height:max(48px,10vmin);touch-action:manipulation}
+#panel .lesson .answers.cols2 button,#panel .lesson .answers.graphic33 button{min-height:max(48px,14vmin)}
+#panel .a21answers button{min-height:48px;touch-action:manipulation}
+#panel .quizHeading107{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 7px;line-height:1.2;min-width:0;font-size:clamp(16px,3.2vmin,28px)}
+#panel .quizSubject107{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 5px;max-width:100%;min-width:0;overflow-wrap:anywhere}
+#panel .quizLevel107,#panel .quizProgress107{white-space:nowrap;flex:none}
+#panel .quizProgress107{display:inline-block;border-radius:12px;background:#e2e9cf;color:#405b3c;border:1px solid #b8c29d;padding:2px 7px;font-size:.84em;font-variant-numeric:tabular-nums;font-weight:800}
+#panel article:has(.quizHeading107)>header{gap:clamp(3px,1vmin,7px)}
+@media(max-width:380px){
+ #panel .quizHeading107{font-size:clamp(14px,4.3vw,17px);gap:3px 5px}
+ #panel .quizProgress107{padding:2px 5px}
+ #panel article:has(.quizHeading107)>header .wallet{font-size:clamp(12px,3.7vw,14px);padding:3px 5px}
+ #panel article:has(.quizHeading107)>header{grid-template-columns:minmax(0,auto) minmax(0,1fr) auto}
+}
+</style><style id="ui108">/* Text-first room shortcuts. No generic <b> or emoji, and no truncation. */
+.roomrail27{top:max(10%,env(safe-area-inset-top,0px));bottom:max(10%,env(safe-area-inset-bottom,0px));gap:clamp(4px,1vh,9px);justify-content:center;overflow:visible}
+#left27{left:env(safe-area-inset-left,0px);width:max(0px,calc(var(--rail-space,0px) - env(safe-area-inset-left,0px)))}
+#right27{right:env(safe-area-inset-right,0px);width:max(0px,calc(var(--rail-space,0px) - env(safe-area-inset-right,0px)))}
+.roomrail27 button.roomShortcut108{flex:1 1 0;display:flex;flex-direction:row;align-items:center;justify-content:center;box-sizing:border-box;width:min(calc(100% - 6px),126px);height:auto;min-height:44px;max-height:84px;min-width:44px;padding:3px 2px;gap:0;border-radius:clamp(10px,2vmin,18px);border-width:2px;touch-action:manipulation}
+.roomrail27 button .roomLabel108{display:block;max-width:100%;font:bold var(--rail-font,13px)/1.18 system-ui,sans-serif;white-space:normal;overflow-wrap:anywhere;text-align:center;word-break:normal;pointer-events:none}
+.roomrail27 button[aria-current=location]{background:#e4efbe;color:#35593b;border-color:#73965d;box-shadow:inset 0 0 0 1px #fffee6,0 3px #50774d,0 0 0 2px #f6c561}
+#topbar .albumBtn:before{content:none!important}
+#topbar .albumBtn{font-size:inherit}
+#topbar .albumBtn svg{width:clamp(21px,5vmin,32px);height:clamp(21px,5vmin,32px);flex:none}
+#panel .studyRoute77 .studyIcon108,#panel .breadEntry71 .studyIcon108{flex:none;width:clamp(30px,8vmin,48px);height:clamp(30px,8vmin,48px);display:grid;place-items:center}
+#panel .studyIcon108 svg{width:100%;height:100%}
+#panel .studySub77 .grid button{min-height:52px}
+#panel .kiosk20 button{min-height:58px}
+@media(orientation:portrait){#topbar .albumBtn span{display:none}#topbar .albumBtn{font-size:inherit;display:inline-flex;justify-content:center;align-items:center;min-width:44px}}
+@media(orientation:landscape) and (max-width:700px){.roomrail27 button.roomShortcut108{width:min(calc(100% - 2px),126px);padding:2px 1px}}
+</style><style id="viewport109">/* The application is one document-space frame, sized from the visible viewport.
+   Avoid a separate fixed-position game layer surviving an iOS rotation. */
+ :root{--vh:min(100vh,var(--view-h109,100vh))}
+@supports(height:100dvh){:root{--vh:min(100dvh,var(--view-h109,100dvh))}}
+html,body{width:100%;height:var(--vh);min-height:0;overflow:hidden;overscroll-behavior:none}
+main{position:absolute;margin:0;right:auto;bottom:auto;
+ left:calc(var(--view-x109,0px) + env(safe-area-inset-left,0px));
+ top:calc(var(--view-y109,0px) + env(safe-area-inset-top,0px));
+ width:calc(min(100vw,var(--view-w109,100vw)) - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px));
+ height:calc(var(--vh) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+#finger{position:absolute}
+#panel #trip38{position:absolute}
+button{touch-action:manipulation}
+</style><script>
 const $=s=>document.getElementById(s),ctx=$('c').getContext('2d'),pi=Math.PI,
-themes=['🌳 森のコテージ','🍓 いちごミルク','🌙 星あかり'],colors=[['#9eb572','#597540','#fff2cc'],['#ffa4ac','#be5267','#fff0de'],['#8689ce','#474881','#ffdf82']],
+themes=['森のコテージ','いちごミルク','星あかり'],colors=[['#9eb572','#597540','#fff2cc'],['#ffa4ac','#be5267','#fff0de'],['#8689ce','#474881','#ffdf82']],
 items=['いす','ソファ','ベッド','ランプ','かべがみ','ラグ','ほんだな'],icons=['🪑','🛋️','🛏️','💡','🪟','🧶','📚'],prices=[120,340,600,110,180,210,270],
-subs=['かず','ことば','えいご','かたち','えあわせ','とけい'],faces=['🍎','🚂','🔤','🔺','🐥','⏰'],choose=a=>a[Math.floor(Math.random()*a.length)],rnd=n=>Math.floor(Math.random()*n),shuffle=a=>{for(let i=a.length-1;i>0;i--){let j=rnd(i+1);[a[j],a[i]]=[a[i],a[j]]}return a},clamp=(x,l,h)=>Math.max(l,Math.min(h,x)),B=(s,f,k='')=>'<button class="'+k+'" onclick="'+f+'">'+s+'</button>',grid=s=>'<div class=grid>'+s+'</div>',key='donguri-v1';
+subs=['かず','ことば','えいご','かたち','えあわせ','とけい'],faces=['🍎','🚂','🔤','🔺','🐥','⏰'],choose=a=>a[Math.floor(Math.random()*a.length)],rnd=n=>Math.floor(Math.random()*n),shuffle=a=>{for(let i=a.length-1;i>0;i--){let j=rnd(i+1);[a[j],a[i]]=[a[i],a[j]]}return a},clamp=(x,l,h)=>Math.max(l,Math.min(h,x)),B=(s,f,k='')=>'<button class="'+k+'" onclick="'+f+'">'+(/^(?:answer\(|tryOne\(|tryTwo\(|quiz\.)/.test(f)?s:caption108(s))+'</button>',grid=s=>'<div class=grid>'+s+'</div>',key='donguri-v1';
 // V89 retires only identical or near-identical old shop designs. Legacy metadata stays intact for validation of older records.
 const retiredFurniture89=new Set([8,10,13,15,17,20])
 const themeNames89=['森のコテージ','いちごミルク','星あかり']
@@ -1120,7 +1208,8 @@ let db={n:0,kids:[]},p,r,edit=false,sel,drag,tab=0,timer,dirty=true,quiz,animals
 try{db=JSON.parse(localStorage.getItem(key))||db}catch{}
 for(const child of db.kids){delete child.lessons;if(child.adult)delete child.adult.session}
 function save(){let ok=false;try{localStorage.setItem(key,JSON.stringify(db));ok=true}catch{$('warn').textContent='このブラウザでは保存できません'}dirty=true;return ok}
-function note(s){if(tour)return;coinText100($('toast'),s);clearTimeout(timer);timer=setTimeout(()=>$('toast').textContent='',2300)}
+function caption108(s){return typeof s==='string'?s.replace(/^[☕✂✨⭐🌍🌙🌟🌱🌳🍓🍲🍳🎀🎁🎟🎨🎵🏅🏆🏠🐟🐿👀👗💕💡💧📖📚📦📰📷🔄🔇🔊🔖🔥🖋🖼🛁🛋🛍🤝🥄🥕🦆🧸🧺🪑🫧]\uFE0F?[ \t　]+(?=\S)/u,''):s}
+function note(s){if(tour)return;coinText100($('toast'),caption108(s));clearTimeout(timer);timer=setTimeout(()=>$('toast').textContent='',2300)}
 function journey(){
  let ate=p.cooked?.some(Boolean)||false
  return [p.stats.some(s=>s[1]>=5)||(p.adult?.answered||0)>=5,ate||p.gotFood||purchases().length>0,ate,!!p.arranged]
@@ -1130,7 +1219,7 @@ const goalDay63=()=>new Date(Date.now()+9*60*60*1000).toISOString().slice(0,10)
 function validGoal63(value){return !!(value&&typeof value.day==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(value.day)&&Number.isInteger(value.id)&&value.id>=0&&value.id<goals63.length)}
 function currentGoal63(){return validGoal63(p.goal63)&&p.goal63.day===goalDay63()?p.goal63.id:null}
 function todayGoal63(pick){
- const current=currentGoal63(),label=i=>goals63[i].join(' ')
+ const current=currentGoal63(),label=i=>goals63[i][1]
  const actions=pick?goals63.map((_,i)=>B(label(i),'setGoal63('+i+')',i===current?'on':'')).join('')+B('もどる','journal()')+(current!==null?B('えらばない','setGoal63(null)'):''):
   current===null?B('えらぶ','journal(true)','on'):B('すすむ','goGoal63()','on')+B('えらびなおす','journal(true)')
  return '<div class="goal63" role="group" aria-label="きょう あそぶこと"><strong>きょう あそぶこと</strong><p>'+(pick?'すきな あそびを ひとつ えらぼう':current===null?'えらばなくても あそべるよ':label(current))+'</p><div class="goal63row">'+actions+'</div></div>'
@@ -1153,7 +1242,7 @@ function journal(picking63=false){
  let done=journey(),n=done.filter(Boolean).length,next=done.indexOf(false)
  let labels=['まなんで コインを あつめよう','おみせで しょくざいを かおう','おうちで つくって たべよう','おへやを もようがえしよう']
  let hints=['すきな もんだいを ５もん','やおやさんで レジに ちょうせん',purchases().length?'かごの りょうりを えらんでね':'レシピずかんで りょうりを えらぼう','かぐを うごかして「できた」']
- modal('どんぐりの おてつだい　'+n+' / 4',todayGoal63(picking63)+B('📖 あそびかた','lessonsMenu()')+'<details class="goal63trail"><summary>4つの おてつだい（やりたい ときだけ）</summary><div class="trail">'+labels.map((s,i)=>B('<em>'+['📖','🧺','🍲','🛋️'][i]+'</em><span>'+s+'<small>'+hints[i]+'</small></span><strong>'+(done[i]?'⭐':i===next?'▶':'○')+'</strong>','follow('+i+')',i===next?'on':'')).join('')+'</div>'+(n===4?'<p>🏅 ぜんぶ できたね！</p>':'<p>すきな ところから はじめてね</p>')+B('🪑 かぐを かう','shop(0)')+' '+B('🏠 おへやへ','home()')+'</details>')
+ modal('どんぐりの おてつだい　'+n+' / 4',todayGoal63(picking63)+B('あそびかた','lessonsMenu()')+'<details class="goal63trail"><summary>4つの おてつだい（やりたい ときだけ）</summary><div class="trail">'+labels.map((s,i)=>B('<span>'+s+'<small>'+hints[i]+'</small></span><strong>'+(done[i]?'⭐':i===next?'▶':'○')+'</strong>','follow('+i+')',i===next?'on':'')).join('')+'</div>'+(n===4?'<p>🏅 ぜんぶ できたね！</p>':'<p>すきな ところから はじめてね</p>')+B('かぐを かう','shop(0)')+' '+B('おへやへ','home()')+'</details>')
 }
 function follow(i){
  if(i===0)return study()
@@ -1167,7 +1256,7 @@ function kitchenHelp(){
  if([21,23,24].every(id=>r.things.some(o=>o.id===id||id===24&&o.id===260)))return shoppingBag()
  if(k>=0){enter(k);shoppingBag();note(roomName(k)+'で つくろう！');return}
  let ids=[21,23,24].filter(id=>!r.things.some(o=>o.id===id||id===24&&o.id===260))
- modal('おりょうりの じゅんび','<p>おなじ おへやに おいてね</p>'+grid(ids.map(id=>p.bag.includes(id)?tile(id,'place'):tile(id,'offer')).join(''))+B('🏠 おへやを えらぶ','rooms()')+' '+B('🛋️ もようがえ','home();decorate()'))
+ modal('おりょうりの じゅんび','<p>おなじ おへやに おいてね</p>'+grid(ids.map(id=>p.bag.includes(id)?tile(id,'place'):tile(id,'offer')).join(''))+B('おへやを えらぶ','rooms()')+' '+B('もようがえ','home();decorate()'))
 }
 function layout(){return JSON.stringify([r.wall,r.rug,r.paper47??-1,r.deck47??-1,r.things.map(o=>[o.id,o.a,o.x,o.z,!!o.teddy])])}
 let priorLayout=''
@@ -1316,16 +1405,17 @@ function sides27(){
  let b=$('c').getBoundingClientRect(),root=$('c').parentElement?.getBoundingClientRect()
  if(!root)return
  let space=Math.floor(Math.min(b.left-root.left,root.right-b.right))
- if(space<54||root.height<300)return
+ if(space<44||root.height<300)return
  let indices=[[],[]]
  p.rooms.slice(0,roomLimit27).forEach((v,i)=>indices[i<4?(i<2?0:1):i%2].push(i))
  ;[left,right].forEach((bar,j)=>{
- bar.style.width=space+'px'
+ bar.style.setProperty('--rail-space',space+'px')
  bar.innerHTML=indices[j].map(i=>{
- let a=p.rooms[i],name=roomName(i),tag=name
- return '<button class="'+(i===room?'on':'')+'" aria-label="'+name+'" '+(i===room?'aria-current="location" ':'')+'onclick="shortcut27('+i+')"><span aria-hidden="true">'+mark28(a)+'</span><b>'+tag+'</b></button>'
+ const name=safe(roomName(i))
+ return '<button class="roomShortcut108 '+(i===room?'on':'')+'" aria-label="'+name+'" title="'+name+'" '+(i===room?'aria-current="location" ':'')+'onclick="shortcut27('+i+')"><span class="roomLabel108">'+name+'</span></button>'
  }).join('')
  bar.hidden=!indices[j].length
+ if(!bar.hidden){const usable=bar.getBoundingClientRect().width;if(usable<44)bar.hidden=true;else bar.style.setProperty('--rail-font',(usable<65?11:usable<90?12:usable<115?13:14)+'px')}
  })
 }
 if(typeof window!=='undefined'){
@@ -1365,7 +1455,7 @@ function apply28(){
 }
 function roomName(i){let v=p.rooms[i];return (v.kind===4&&name28(v.title))||default28(i)}
 function rooms(){
- let tiles=p.rooms.map((v,i)=>'<div class="roomCard28">'+B('<canvas width="360" height="246" data-room22="'+i+'"></canvas>'+mark28(v)+' '+roomName(i)+'<small>'+(room===i?'いま ここ　':'')+'かぐ '+v.things.length+'こ</small>','enter('+i+')',room===i?'on':'')+(tour?'':B(v.kind===4?'✎ なまえと マーク':'✎ マーク','personalize28('+i+')','edit28'))+'</div>').join('')
+ let tiles=p.rooms.map((v,i)=>'<div class="roomCard28">'+B('<canvas width="360" height="246" data-room22="'+i+'"></canvas>'+roomName(i)+'<small>'+(room===i?'いま ここ　':'')+'かぐ '+v.things.length+'こ</small>','enter('+i+')',room===i?'on':'')+(tour?'':B(v.kind===4?'✎ なまえと マーク':'✎ マーク','personalize28('+i+')','edit28'))+'</div>').join('')
  modal('どのおへやに いく？　'+p.rooms.length+' / 8','<div class="rooms22">'+tiles+'</div>'+(p.rooms.length<roomLimit27?B('＋ おへやを ふやす　'+coinIcon100()+' 500','expandRoom()'):'<small>おへやは 8つまでだよ</small>'))
  if(ready)document.querySelectorAll('[data-room22]').forEach(el=>{let c=el.getContext('2d'),a=p.rooms[+el.dataset.room22];c.save();c.scale(.3,.3);paintRoom47(c,a);c.restore()})
 }
@@ -1382,7 +1472,7 @@ function bag(){
  let first=ids.filter(i=>order.includes(i)).sort((a,b)=>order.indexOf(a)-order.indexOf(b))
  let rest=[...ids.filter(i=>!first.includes(i)),...(r.kind===5?[]:p.walls.map(i=>i*7+4)),...p.rugs.map(i=>i*7+5)]
  let list=a=>grid(a.map(i=>tile(i,'place')).join(''))
- modal('もちもの ・ '+roomName(room),(!tour&&r.kind!==5?B('かべがみ・ゆか','Decor47.open()','on'):'')+(r.painting?B('🖼 かべの え','Cards.wall30('+r.painting.id+')'):'')+(!tour&&p.photoFrame64?.room===room?B('📷 かべの しゃしん','Trip38.frameMenu64()'):'')+(first.length?'<div class="groupTitle">この おへやに おすすめ</div>'+list(first):'')+'<div class="groupTitle">ほかの かぐ・かべ・ラグ</div>'+list(rest)+(r.rug>=0?B('ラグを しまう','hideRug()'):'')+(r.things.length||r.painting?B('📦 ぜんぶ しまう','clearRoom22()'):''))
+ modal('もちもの ・ '+roomName(room),(!tour&&r.kind!==5?B('かべがみ・ゆか','Decor47.open()','on'):'')+(r.painting?B('かべの え','Cards.wall30('+r.painting.id+')'):'')+(!tour&&p.photoFrame64?.room===room?B('かべの しゃしん','Trip38.frameMenu64()'):'')+(first.length?'<div class="groupTitle">この おへやに おすすめ</div>'+list(first):'')+'<div class="groupTitle">ほかの かぐ・かべ・ラグ</div>'+list(rest)+(r.rug>=0?B('ラグを しまう','hideRug()'):'')+(r.things.length||r.painting?B('ぜんぶ しまう','clearRoom22()'):''))
 }
 function flush22(o,w,h){
  let t=(performance.now()-playing.get(o))/1650
@@ -1415,21 +1505,22 @@ function coinText100(el,s){
  parts.forEach((part,i)=>{if(i){const t=document.createElement('template');t.innerHTML=coinIcon100();el.append(t.content)}el.append(document.createTextNode(part))})
 }
 function nav(k,s,fn,style=''){return B(icon(k)+'<span>'+s+'</span>',fn,'nav '+style)}
+function albumButton108(){return '<button class="nav albumBtn" aria-label="アルバム" onclick="Cards.album()">'+icon('book')+'<span>アルバム</span></button>'}
 function wallet(){return '<span class="wallet" aria-label="コイン '+p.coins+'">'+icon('coin')+p.coins+'</span>'}
 function hud(){
  sides27()
  $('bar').className=street?'town':edit?'editing':meal?'eating':'room'
  if(street)return townUI()
  $('topbar').innerHTML=edit?'<b>もようがえ</b><span class="tip">'+(sel?'おく ばしょを タッチ':'かぐを えらんでね')+'</span>'+B('↶ もどす','undoMove()','undo'+(moves.length?'':' muted')):meal?'<b>おりょうり</b>'+wallet():
- nav('room',safe(p.name)+' ▾','families()','who')+B((r.symbol==null?'':mark28(r)+' ')+roomName(room)+' ▾','rooms()','room22')+nav('star','やること '+journey().filter(Boolean).length+'/4','journal()','book')+nav('bow','なかま','friends32()')+(tour?'':B('📖 アルバム','Cards.album()','albumBtn'))+(tour?wallet():'<button class="asset56" aria-label="コインと もっている かぶ" onclick="Exchange56.port()">'+wallet()+'</button>')+(!tour&&r.kind!==5?Day51.button():'')+'<button class="gear" aria-label="おうちの人へ" onclick="settings()">'+icon('gear')+'</button>'
+ nav('room',safe(p.name)+' ▾','families()','who')+B(roomName(room)+' ▾','rooms()','room22')+nav('star','やること '+journey().filter(Boolean).length+'/4','journal()','book')+nav('bow','なかま','friends32()')+(tour?'':albumButton108())+(tour?wallet():'<button class="asset56" aria-label="コインと もっている かぶ" onclick="Exchange56.port()">'+wallet()+'</button>')+(!tour&&r.kind!==5?Day51.button():'')+'<button class="gear" aria-label="おうちの人へ" onclick="settings()">'+icon('gear')+'</button>'
  if(meal)return mealBar()
- $('bar').innerHTML=edit?B('📦 もちもの','bag()')+(!sel&&!tour&&r.kind!==5?B('かべ・ゆか','Decor47.open()'):'')+(sel?(new48(sel.id)||isMini44(sel.id)&&sel.id>=253?'':B(isFrame23(sel.id)?'🎨 がくのいろ':sel.id===228?(sel.a%2?'よこ 4マス':'たて 4マス'):'↻ まわす','rotate()'))+(bed43(sel)?B(sel.teddy?'🧸 おろす':'🧸 のせる','teddy43(sel)'):'')+B('しまう','putAway()'):'')+B('✓ できた','finishEdit()','on'):nav('book','まなぶ','study()')+(purchases().length?nav('basket','かご '+purchases().length,'kitchenHelp()','on'):'')+nav('shop','しょうてんがい','toTown()')+(r.kind===5?nav('chair','かぐや','Garden.shop()'):r.kind===2?nav('chair','かぐや','Spa.shop()')+nav('basket','バスボール','Bath.menu()'):nav('chair','かぐや',tour?'shop(0)':'shop(3)'))+nav('room','もようがえ','decorate()')
+ $('bar').innerHTML=edit?B('もちもの','bag()')+(!sel&&!tour&&r.kind!==5?B('かべ・ゆか','Decor47.open()'):'')+(sel?(new48(sel.id)||isMini44(sel.id)&&sel.id>=253?'':B(isFrame23(sel.id)?'🎨 がくのいろ':sel.id===228?(sel.a%2?'よこ 4マス':'たて 4マス'):'↻ まわす','rotate()'))+(bed43(sel)?B(sel.teddy?'🧸 おろす':'🧸 のせる','teddy43(sel)'):'')+B('しまう','putAway()'):'')+B('✓ できた','finishEdit()','on'):nav('book','まなぶ','study()')+(purchases().length?nav('basket','かご '+purchases().length,'kitchenHelp()','on'):'')+nav('shop','しょうてんがい','toTown()')+(r.kind===5?nav('chair','かぐや','Garden.shop()'):r.kind===2?nav('chair','かぐや','Spa.shop()')+nav('basket','バスボール','Bath.menu()'):nav('chair','かぐや',tour?'shop(0)':'shop(3)'))+nav('room','もようがえ','decorate()')
 }
 function safe(s){return s.replace(/[&<>"']/g,'')}
-function heading(s){return '<header>'+wallet()+'<strong>'+s+'</strong><button aria-label="とじる" class="close" onclick="home()">×</button></header>'}
+function heading(s){return '<header>'+wallet()+'<strong>'+caption108(s)+'</strong><button aria-label="とじる" class="close" onclick="home()">×</button></header>'}
 function modal(s,h){requestAnimationFrame(previews);$('panel').innerHTML='<article role="dialog" aria-modal="true">'+heading(s)+h+'</article>'}
 
-function families(){modal('だれのおうち？','<div>♪ BGM の おんりょう<div id="inside53">'+Bgm53.buttons()+'</div></div>'+B('🌳 タイトルへ','showWelcome()')+' '+B('📖 あそびかた','lessonsMenu()')+B('もっている かぶ','Exchange56.port()')+grid(db.kids.map((k,i)=>B('🏠 '+safe(k.name), 'loadKid('+i+')',p===k?'on':'')).join('')+B('＋ つくる','kid()')))}
+function families(){modal('だれのおうち？','<div>♪ BGM の おんりょう<div id="inside53">'+Bgm53.buttons()+'</div></div>'+B('タイトルへ','showWelcome()')+' '+B('あそびかた','lessonsMenu()')+B('もっている かぶ','Exchange56.port()')+grid(db.kids.map((k,i)=>B('🏠 '+safe(k.name), 'loadKid('+i+')',p===k?'on':'')).join('')+B('＋ つくる','kid()')))}
 function settings(){modal('おうちの人へ','<small class="settingsVersion104">ゲームのバージョン '+gameVersion104()+'</small><input id=nm maxlength=8 value="'+safe(p.name)+'"> 名前<p>基本レベルを変えると、教科別の難易度を設定し直します。</p><select id=lev><option value=0>いまの設定を保つ</option>'+['3〜4歳','5〜6歳','小学1〜2年','小学3〜4年','小学5〜6年'].map((s,i)=>'<option value='+(i+1)+'>'+s+'</option>').join('')+'</select> '+B('保存する','config()','on')+codeUI24()+grid(subs.map((s,i)=>'<div>'+s+'　Lv.'+p.levels[i]+'<small>初回正解 '+p.stats[i].join(' / ')+' 問</small></div>').join(''))+'<small>5問中4問以上で1段階アップ、1問以下で1段階ダウン。自動保存はこのブラウザ内のみです。</small><div class=records><small>この子の記録を別の端末や次の版に移せます。設定を変えたら先に保存してください。</small><p>'+B('記録を書き出す','backup()')+' '+B('記録を読み込む','this.nextElementSibling.click()')+'<input type=file hidden accept=".json,application/json" onchange="restoreFile(this.files[0]);this.value=null"></p></div>')}
 function config(){p.name=safe($('nm').value.trim())||p.name;if(+$('lev').value){p.levels.fill(+$('lev').value)}home();if(!p.introSeen)showWelcome()}
 
@@ -1932,7 +2023,7 @@ function stockGrid(buying){
 }
 function shop(){
  if(!actualShop90(7))return
- screen('おもちゃやさん：バスボール','<strong>1こ '+coinIcon100()+' 50　・　なかから 1ぴき でてくるよ</strong>'+stockGrid(true)+btn('📖 ずかん　'+num()+' / 12','album()')+' '+btn('🛁 おふろへ','go()','on')+' ' +B('おもちゃやさん','toyShop()'))
+ screen('おもちゃやさん：バスボール','<strong>1こ '+coinIcon100()+' 50　・　なかから 1ぴき でてくるよ</strong>'+stockGrid(true)+btn('ずかん　'+num()+' / 12','album()')+' '+btn('おふろへ','go()','on')+' ' +B('おもちゃやさん','toyShop()'))
 }
 function lineup(i){
  return '<div class="line23">'+sets[i].map(v=>'<div>'+icon(v+4)+'<small>'+pets[v]+'</small></div>').join('')+'</div>'
@@ -1951,13 +2042,13 @@ function playing86(){return ticket?.owner===p&&ticket?.el?.isConnected}
 function offer(i,fromBath=false){
  if(playing86()||!actualShop90(7)||!names[i])return
  let ready=!!targetTub86()
- screen(names[i]+'の バスボール','この なかの どれかが でるよ'+lineup(i)+'<small>おなじ こが でることも あるよ</small>'+balance(50)+'<div class="offer86">'+(p.coins>=50?btn(''+coinIcon100()+' 50 で かう','buy()','on')+(ready?btn('🛁 50で かってすぐ つかう','buyUse86()','on'):''):'')+'</div>'+(!ready?'<p>すぐ つかうには おうちに おふろを おいてね。</p>':'')+btn('もどる','shop()'))
+ screen(names[i]+'の バスボール','この なかの どれかが でるよ'+lineup(i)+'<small>おなじ こが でることも あるよ</small>'+balance(50)+'<div class="offer86">'+(p.coins>=50?btn(''+coinIcon100()+' 50 で かう','buy()','on')+(ready?btn('50で かってすぐ つかう','buyUse86()','on'):''):'')+'</div>'+(!ready?'<p>すぐ つかうには おうちに おふろを おいてね。</p>':'')+btn('もどる','shop()'))
  ticket={owner:p,i,buy:true,at:street,screen:$('panel').firstElementChild}
 }
 function buy(){
  if(!ticket?.buy||ticket.owner!==p||!actualShop90(7)||ticket.at!==street||!ticket.screen?.isConnected||p.coins<50)return
  let i=ticket.i;ticket=null;p.coins-=50;state().stock[i]++;save();hud();bell(7)
- screen('バスボールを かったよ','<div class="prize23">'+icon(i)+'</div>'+names[i]+'　'+state().stock[i]+'こ<p>'+btn('🛁 おふろへ','go()','on')+' '+btn('おみせへ','shop()')+'</p>')
+ screen('バスボールを かったよ','<div class="prize23">'+icon(i)+'</div>'+names[i]+'　'+state().stock[i]+'こ<p>'+btn('おふろへ','go()','on')+' '+btn('おみせへ','shop()')+'</p>')
 }
 let chosenTub
 function selectTub(o){chosenTub=o}
@@ -2026,14 +2117,14 @@ function menu(){
  let other=p.rooms.findIndex(a=>a!==r&&a.things.some(o=>isTub(o.id)))
  let help=tub()?'おふろに いれる いろを えらんでね':other>=0?roomName(other)+' に おふろが あるよ':'まずは おふろを おこう！'
  let id=p.bag.find(isTub),put=(other>=0?btn('🛁 '+roomName(other)+'へ','go()','on'):'')+(id?B('🛁 '+extras[id].name+'を おく','place('+id+')','on'):'')
- screen('バスボール',B('🛁 おふろの かぐ','Spa.shop()')+' '+(tub()?B('おふろに はいる','invite25(Bath.tub(),performance.now(),true)','on')+' '+btn('🦆 おもちゃを うかべる','floats()','on'):'')+'<p>'+help+'</p>'+(tub()?stockGrid(false):'<p>'+put+'</p>')+btn('🛍 おもちゃやへ かいにいく','goShop90()')+' '+btn('📖 ずかん　'+num()+' / 12','album()')+' '+B('とじる','home()'))
+ screen('バスボール',B('おふろの かぐ','Spa.shop()')+' '+(tub()?B('おふろに はいる','invite25(Bath.tub(),performance.now(),true)','on')+' '+btn('おもちゃを うかべる','floats()','on'):'')+'<p>'+help+'</p>'+(tub()?stockGrid(false):'<p>'+put+'</p>')+btn('おもちゃやへ かいにいく','goShop90()')+' '+btn('ずかん　'+num()+' / 12','album()')+' '+B('とじる','home()'))
 }
 function album(){
  screen('おふろずかん　'+num()+' / 12','<div class="bathbook23">'+sets.map((a,i)=>'<div class="set23" style="--paint:'+colors[i]+'">'+names[i]+a.map(v=>state().found[v]?btn(icon(v+4)+'<small>'+pets[v]+' ×'+state().found[v]+'</small>','detail('+v+')'):'<div class="hidden23">？</div>').join('')+'</div>').join('')+'</div>'+btn('バスボール','go()')+' '+btn('おもちゃやへ','goShop90()')+' '+B('とじる','home()'))
 }
 function detail(v){
  if(!state().found[v])return
- screen(pets[v],'<div class="prize23">'+icon(v+4)+'</div>'+names[sets.findIndex(a=>a.includes(v))]+'の バスボール　・　'+state().found[v]+'こ<p>'+(!street&&tub()?btn('🦆 うかべる','floats()'):'')+btn('ずかんに もどる','album()','on')+'</p>')
+ screen(pets[v],'<div class="prize23">'+icon(v+4)+'</div>'+names[sets.findIndex(a=>a.includes(v))]+'の バスボール　・　'+state().found[v]+'こ<p>'+(!street&&tub()?btn('うかべる','floats()'):'')+btn('ずかんに もどる','album()','on')+'</p>')
 }
 function chooseBall(i){
  if(playing86()||!names[i])return
@@ -2091,7 +2182,7 @@ function fizz(c,i,v,who,t,pair=animals.filter(a=>a.sit===tub()).length===2,o=tub
 function prize(){
  if(ticket?.v===undefined||ticket.owner!==p||!ticket.el?.isConnected)return
  let {i,v,fresh,o}=ticket;ticket=null;if(r.things.includes(o))chosenTub=o;bell(fresh?12:7)
- screen((fresh?'✨ はじめまして！':'また あえたね！'),'<div class="prize23">'+icon(v+4)+'</div><strong>'+(fresh?'<span class="new86">NEW!</span>':'')+pets[v]+'　×'+state().found[v]+'</strong><p>ずかんに のったよ　'+num()+' / 12</p>'+(state().stock[i]?btn('🫧 もういっかい（あと '+state().stock[i]+'こ）','chooseBall('+i+')','on'):btn(''+coinIcon100()+' 50・おもちゃやへ','goShop90('+i+')','on'))+' '+btn('🦆 うかべる','floats()','on')+' '+btn('📖 ずかん','album()','on')+' '+btn('おふろへ','menu()')+' '+B('とじる','home()'))
+ screen((fresh?'✨ はじめまして！':'また あえたね！'),'<div class="prize23">'+icon(v+4)+'</div><strong>'+(fresh?'<span class="new86">NEW!</span>':'')+pets[v]+'　×'+state().found[v]+'</strong><p>ずかんに のったよ　'+num()+' / 12</p>'+(state().stock[i]?btn('もういっかい（あと '+state().stock[i]+'こ）','chooseBall('+i+')','on'):btn(''+coinIcon100()+' 50・おもちゃやへ','goShop90('+i+')','on'))+' '+btn('うかべる','floats()','on')+' '+btn('ずかん','album()','on')+' '+btn('おふろへ','menu()')+' '+B('とじる','home()'))
 }
 return {tub,floats,water,selectTub,pick,toggle,menu,shop,goShop90,offer,buy,buyUse86,chooseBall,use,prize,album,detail,go,fizz,stock}
 })()
@@ -2132,7 +2223,7 @@ toyData.forEach(([name,cost,icon,x,y,w,h,width],i)=>{
 })
 function toyShop(id){
  let e=toyIds.includes(id)?extras[id]:null
- modal('おもちゃやさん',e?'<div class="single">'+tile(id,'toyShop')+'</div>'+balance(e.cost)+(p.coins<e.cost?'':B(''+coinIcon100()+' '+e.cost+' で かう','getToy('+id+')','on'))+' '+B('もどる','toyShop()'):B('ガチャガチャ　'+coinIcon100()+' 200','G44.lobby()','on')+' '+B('🫧 バスボール　'+coinIcon100()+' 50','Bath.shop()','on')+'<p>おうちに おいて タッチで あそぼう！</p>'+grid(toyIds.map(n=>tile(n,'toyShop').replace('<small>','<small>'+coinIcon100()+' '+extras[n].cost+'　')).join('')))
+ modal('おもちゃやさん',e?'<div class="single">'+tile(id,'toyShop')+'</div>'+balance(e.cost)+(p.coins<e.cost?'':B(''+coinIcon100()+' '+e.cost+' で かう','getToy('+id+')','on'))+' '+B('もどる','toyShop()'):B('ガチャガチャ　'+coinIcon100()+' 200','G44.lobby()','on')+' '+B('バスボール　'+coinIcon100()+' 50','Bath.shop()','on')+'<p>おうちに おいて タッチで あそぼう！</p>'+grid(toyIds.map(n=>tile(n,'toyShop').replace('<small>','<small>'+coinIcon100()+' '+extras[n].cost+'　')).join('')))
 }
 function balance(cost){return cost?'<div>'+coinIcon100()+' '+(p.coins>=cost?p.coins+' − '+cost+' ＝ '+(p.coins-cost)+' まい のこるよ':'あと '+(cost-p.coins)+' まい で かえるよ')+'</div>':''}
 const fabrics=new Map()
@@ -2324,7 +2415,7 @@ function fitting(k=0,u=active?.who32??animals[0].who32,j=clothes32(u)[k]){
  let pager=pages>1?'<div class="rack">'+B('◀ まえ',pick(ids[((page+pages-1)%pages)*4]))+'<b>'+(page+1)+' / '+pages+'</b>'+B('つぎ ▶',pick(ids[((page+1)%pages)*4]))+'</div>':''
  let action=price>p.coins?'<strong>あと '+coinIcon100()+' '+(price-p.coins)+' まい だよ</strong>':B(price?''+coinIcon100()+' '+price+' で かって きがえる':'これに する','wear('+[k,u,j]+')','on')
  const salonViews=k===1?'<div class="salonViews63" role="group" aria-label="しちゃくの むき"><strong aria-hidden="true">むき</strong>'+['まえ','よこ','うしろ'].map((label,i)=>'<button type="button" data-salon-view63="'+i+'" aria-pressed="'+(i===salonView63)+'">'+label+'</button>').join('')+'</div>':''
- const actors63=animals.map(a=>B(names32[a.who32],'fitting('+k+','+a.who32+')',u===a.who32?'on':'')).join(' ')+(street?'':' '+B('👗 ふく','fitting(0,'+u+')',k?'':'on')+' '+B('🎀 あたま','fitting(1,'+u+')',k?'on':''))
+ const actors63=animals.map(a=>B(names32[a.who32],'fitting('+k+','+a.who32+')',u===a.who32?'on':'')).join(' ')+(street?'':' '+B('ふく','fitting(0,'+u+')',k?'':'on')+' '+B('あたま','fitting(1,'+u+')',k?'on':''))
  const tools63=k===1?'<div class="salonTools63"><div class="salonActors63">'+actors63+'</div>'+salonViews+'</div>':actors63
  modal(street?['ようふくやさん','びよういん'][k]:'きがえ',tools63+
  '<div class="looks">'+opts+'</div>'+pager+action+' '+B(street?'やめる':'とじる','home()')+(!street&&p.closet[k].length===1?'<p>しょうてんがいで おしゃれを さがそう！</p>':''))
@@ -2360,7 +2451,7 @@ function wear(k,u,j){
 function getToy(id){
  if(!toyIds.includes(id)||p.coins<extras[id].cost)return
  p.coins-=extras[id].cost;p.bag.push(id);save();bell(7)
- modal('🎁 '+extras[id].name,'<p>もようがえ → もちもの に いれたよ！</p>'+B('🏠 かえる','goShop(0)')+' '+B('もっと みる','toyShop()')+' '+B('しょうてんがい','home()'))
+ modal('🎁 '+extras[id].name,'<p>もようがえ → もちもの に いれたよ！</p>'+B('かえる','goShop(0)')+' '+B('もっと みる','toyShop()')+' '+B('しょうてんがい','home()'))
 }
 let playing=new WeakMap()
 function animateToy(o,w,h,tick=performance.now()){
@@ -2578,12 +2669,12 @@ function progress84(){
 function shop(){
  if(due84())return Shops36.open()
  if(p.unsealing)return resume()
- panel('カードやさん',(unlocked84()?'':progress84())+'<b>ひとつ えらんでね　・　5まい いり</b><div class="rack19">'+series.map((s,k)=>!available84(50*k)?'<button disabled class="lock84"><span class="pack83">第2弾</span>'+pack(k)+'🔒<small>第1弾 120種から</small></button>':btn('<span class="pack83">第'+(k<3?1:2)+'弾</span>'+pack(k)+''+coinIcon100()+' 100<small>'+count(k)+' / 50 しゅるい</small>','offer('+k+')')).join('')+'</div><b>⭐ かならず 1まいは レアいじょう！</b>'+row(btn('📖 アルバム　'+total()+' / 300','album()','on')+btn('🔄 こうかん','exchange()')+B('もどる','home()'))+'<details><summary>カードの でる わりあい</summary>1〜4まいめ　'+oddsText82(odds1.normal)+'<br>5まいめ　'+oddsText82(odds1.guaranteed)+'<br>おなじ カードが でることも あるよ。ゲームの コインだけで あそべます。</details>')
+ panel('カードやさん',(unlocked84()?'':progress84())+'<b>ひとつ えらんでね　・　5まい いり</b><div class="rack19">'+series.map((s,k)=>!available84(50*k)?'<button disabled class="lock84"><span class="pack83">第2弾</span>'+pack(k)+'🔒<small>第1弾 120種から</small></button>':btn('<span class="pack83">第'+(k<3?1:2)+'弾</span>'+pack(k)+''+coinIcon100()+' 100<small>'+count(k)+' / 50 しゅるい</small>','offer('+k+')')).join('')+'</div><b>⭐ かならず 1まいは レアいじょう！</b>'+row(btn('アルバム　'+total()+' / 300','album()','on')+btn('こうかん','exchange()')+B('もどる','home()'))+'<details><summary>カードの でる わりあい</summary>1〜4まいめ　'+oddsText82(odds1.normal)+'<br>5まいめ　'+oddsText82(odds1.guaranteed)+'<br>おなじ カードが でることも あるよ。ゲームの コインだけで あそべます。</details>')
 }
 function offer(k){
  if(!available84(k*50))return shop()
  if(p.unsealing)return resume()
- panel(series[k],'<div class="scene19 offer19">'+pack(k)+'<div class="side19"><strong>5まい いり　'+coinIcon100()+' 100</strong>レアいじょう 1まい かくてい'+balance(100)+(p.coins>=100?btn('100 で かう','buy('+k+')','on'):B('🏠 おうちへ','goShop(0)'))+btn('もどる','shop()')+'</div></div>')
+ panel(series[k],'<div class="scene19 offer19">'+pack(k)+'<div class="side19"><strong>5まい いり　'+coinIcon100()+' 100</strong>レアいじょう 1まい かくてい'+balance(100)+(p.coins>=100?btn('100 で かう','buy('+k+')','on'):B('おうちへ','goShop(0)'))+btn('もどる','shop()')+'</div></div>')
 }
 function roll(k,guarantee){
  let lim=limits[k],odds=odds1
@@ -2601,14 +2692,14 @@ function swipe(el,fn,threshold){const swallow=e=>{e.preventDefault();e.stopImmed
  if(!el)return
  let start
  el.onpointerdown=e=>{start=[e.clientX,e.clientY];e.target.setPointerCapture?.(e.pointerId)}
- el.onpointercancel=()=>start=null
+ el.onpointercancel=el.onlostpointercapture=()=>start=null
  el.onpointerup=e=>{if(!start)return;let dx=e.clientX-start[0],dy=e.clientY-start[1];start=null;if(Math.abs(dx)>Math.max(threshold,Math.abs(dy)*1.2)){el.addEventListener("click",swallow,true);setTimeout(()=>el.removeEventListener("click",swallow,true),400);fn(dx<0?1:-1)}}
 }
 function resume(){
  let q=p.unsealing;if(!q)return shop()
  let k=Math.floor(q.ids[0]/50)
  if(q.step>0)return reveal()
- panel(series[k],'<div class="stage19"><div class="scene19">'+pack(k,true)+'</div>ゆびで よこに なぞってね　↔</div>'+row(btn('✂ パックを あける','tear()','on')))
+ panel(series[k],'<div class="stage19"><div class="scene19">'+pack(k,true)+'</div>ゆびで よこに なぞってね　↔</div>'+row(btn('パックを あける','tear()','on')))
  swipe(document.querySelectorAll('.cards19 .foil19')[0],tear,34)
 }
 function tear(){
@@ -2630,7 +2721,7 @@ function result(){
  if(p.unsealing){last={owner:p,...p.unsealing};delete p.unsealing;save()}
  if(!last||last.owner!==p)return album()
  let k=Math.floor(last.ids[0]/50)
- panel('アルバムに いれたよ！','<div class="results19">'+last.ids.map((id,i)=>btn(card(id)+(last.fresh[i]?'<b class="note19">NEW!</b>':''),'detail('+id+',true)','bare19')).join('')+'</div><b>あたらしい カード　'+last.fresh.filter(Boolean).length+'まい</b><p>'+series[k]+'　'+count(k)+' / 50</p>'+row((street?.shop===8&&available84(k*50)?(p.coins>=100?btn('おなじパックを かう　'+coinIcon100()+' 100','buy('+k+')','on'):'<small>あと '+(100-p.coins)+' まいで もう１パック</small>'):'')+btn('📖 アルバム','album('+k+','+Math.floor(last.ids[0]%50/9)+')')+(street?btn('おみせへ','shop()'):'')+B('とじる','home()')))
+ panel('アルバムに いれたよ！','<div class="results19">'+last.ids.map((id,i)=>btn(card(id)+(last.fresh[i]?'<b class="note19">NEW!</b>':''),'detail('+id+',true)','bare19')).join('')+'</div><b>あたらしい カード　'+last.fresh.filter(Boolean).length+'まい</b><p>'+series[k]+'　'+count(k)+' / 50</p>'+row((street?.shop===8&&available84(k*50)?(p.coins>=100?btn('おなじパックを かう　'+coinIcon100()+' 100','buy('+k+')','on'):'<small>あと '+(100-p.coins)+' まいで もう１パック</small>'):'')+btn('アルバム','album('+k+','+Math.floor(last.ids[0]%50/9)+')')+(street?btn('おみせへ','shop()'):'')+B('とじる','home()')))
 }
 let current=0,page=0
 function album(k=0,j=0){
@@ -2643,7 +2734,7 @@ function album(k=0,j=0){
  return btn(card(id)+(heart(id)?'<span class="love20">♥</span>':'')+(all[id]>1?'<span class="note19">×'+all[id]+'</span>':''),'detail('+id+')','bare19')
  }).join('')
  let ctrls=series.map((s,i)=>btn(marks[i]+' '+s+'<small>'+count(i)+'/50</small>','album('+i+')',k===i?'on':'')).join('')
- panel('アルバム　'+total()+' / 300','<div class="scene19"><div class="book19">'+pockets+'</div><div class="side19"><b>'+(n===50?'🏆 ぜんぶ あつめたよ！':series[k])+'</b><progress value="'+n+'" max="50"></progress>'+B('レシピずかん','Kitchen52.book(0)')+B('ガチャ コレクション','G44.book()','on')+'<div class="album83">'+ctrls+'</div>'+row(btn('◀','flip(-1)')+'<b>'+(j+1)+' / 6</b>'+btn('▶','flip(1)'))+row(btn('♥ おきにいり','browse(2)')+(p.unsealing?'':btn('🔄 こうかん','exchange()')))+(p.unsealing?btn('🎁 パックの つづき','resume()','on'):btn('🛍 カードやさん','visit()'))+'</div></div>')
+ panel('アルバム　'+total()+' / 300','<div class="scene19"><div class="book19">'+pockets+'</div><div class="side19"><b>'+(n===50?'ぜんぶ あつめたよ！':series[k])+'</b><progress value="'+n+'" max="50"></progress>'+B('レシピずかん','Kitchen52.book(0)')+B('ガチャ コレクション','G44.book()','on')+'<div class="album83">'+ctrls+'</div>'+row(btn('◀','flip(-1)')+'<b>'+(j+1)+' / 6</b>'+btn('▶','flip(1)'))+row(btn('♥ おきにいり','browse(2)')+(p.unsealing?'':btn('こうかん','exchange()')))+(p.unsealing?btn('パックの つづき','resume()','on'):btn('カードやさん','visit()'))+'</div></div>')
  swipe(document.querySelectorAll('.cards19 .book19')[0],flip,35)
 }
 function flip(d){album(current,(page+d+6)%6)}
@@ -2675,7 +2766,7 @@ function scene29(id,results=false,zoom=false){
  if(zoom){
  $('panel').innerHTML='<div class="focus29" role="dialog" aria-label="'+titles[id]+'" aria-modal="true">'+btn(canvas,'detail('+args+')','zoom29')+btn('‹ もどる','detail('+args+')','back29')+'</div>'
  }else{
- panel(series[k],'<div class="spread29"><div class="rim29">'+btn(canvas,'scene29('+args+',true)','open29')+'</div><div class="legend29"><div><span>✦ SSR ✦</span><small>'+no(id)+'　'+own()[id]+' まい</small></div><strong>'+titles[id]+'</strong><small>えを タッチで おおきく</small>'+btn('カードを みる','detail('+args+',true)')+decorMenu(id,results)+btn('📖 アルバム',jump(id))+(results?btn('5まいに もどる','result()'):'')+'</div></div>')
+ panel(series[k],'<div class="spread29"><div class="rim29">'+btn(canvas,'scene29('+args+',true)','open29')+'</div><div class="legend29"><div><span>✦ SSR ✦</span><small>'+no(id)+'　'+own()[id]+' まい</small></div><strong>'+titles[id]+'</strong><small>えを タッチで おおきく</small>'+btn('カードを みる','detail('+args+',true)')+decorMenu(id,results)+btn('アルバム',jump(id))+(results?btn('5まいに もどる','result()'):'')+'</div></div>')
  }
  landscape29($('art29'),id)
 }
@@ -2684,7 +2775,7 @@ function detail(id,results=false,portrait=false){
  if(!own()[id])return
  if(rank(id)===4&&!portrait)return scene29(id,results)
  let k=Math.floor(id/50)
- panel(series[k],'<div class="scene19"><div class="detail19">'+card(id,'large19')+'</div><div class="side19"><b>'+no(id)+'　'+ranks[rank(id)]+'</b><strong>'+titles[id]+'</strong>'+own()[id]+' まい'+(rank(id)===4?btn('✦ いちまいえ','detail('+[id,results]+')','on'):'')+(rank(id)===3?'<small>ゆびで なぞると にじいろに ひかるよ！</small>':rank(id)?'<small>ゆびで なぞると きらり！</small>':'')+decorMenu(id,results)+btn('📖 アルバム','album('+k+','+Math.floor(id%50/9)+')')+(results?btn('5まいに もどる','result()'):'')+'</div></div>')
+ panel(series[k],'<div class="scene19"><div class="detail19">'+card(id,'large19')+'</div><div class="side19"><b>'+no(id)+'　'+ranks[rank(id)]+'</b><strong>'+titles[id]+'</strong>'+own()[id]+' まい'+(rank(id)===4?btn('✦ いちまいえ','detail('+[id,results]+')','on'):'')+(rank(id)===3?'<small>ゆびで なぞると にじいろに ひかるよ！</small>':rank(id)?'<small>ゆびで なぞると きらり！</small>':'')+decorMenu(id,results)+btn('アルバム','album('+k+','+Math.floor(id%50/9)+')')+(results?btn('5まいに もどる','result()'):'')+'</div></div>')
  let node=document.querySelectorAll('.detail19 .tc19')[0]
  if(!node)return
  if(rank(id)===3)return tilt30(node)
@@ -2695,7 +2786,7 @@ function detail(id,results=false,portrait=false){
 const value20=[1,3,10,30,100],cost20=[5,12,35,90,200]
 const ids20=Array.from({length:titles.length},(_,i)=>i),points=()=>p.cardPoints||0,heart=id=>p.favorites?.includes(id),dupes=()=>ids20.filter(id=>own()[id]>1)
 const missing=()=>ids20.filter(id=>!own()[id]&&available84(id)),valid=id=>Number.isInteger(id)&&id>=0&&id<titles.length
-const spare=id=>own()[id]-1,bank=()=>'<span class="bank20">✦ '+points()+' pt</span>',back20=()=>btn('📖 アルバム','album('+current+','+page+')')
+const spare=id=>own()[id]-1,bank=()=>'<span class="bank20">✦ '+points()+' pt</span>',back20=()=>btn('アルバム','album('+current+','+page+')')
 const jump=id=>'album('+Math.floor(id/50)+','+Math.floor(id%50/9)+')'
 // The friend exchange uses the whole available pool of that rarity, including cards already owned.
 function friendPool101(id){
@@ -2716,9 +2807,9 @@ function exchange(){
  if(p.unsealing)return resume()
  const q=bulkPlan101()
  panel('カードこうかん',row(bank()+'<strong>こうかん できる カード　'+fmt101(q.n)+'まい</strong>')+
- '<div class="kiosk20">'+btn('<span>🐿️</span>ともだちと こうかん<small>おなじ レアどで ランダム</small>','friends()')+
- btn('<span>🎟️</span>ポイントに する<small>1しゅるいずつ</small>','browse(0)')+
- btn('<span>🎁</span>カードを もらう<small>ポイントで すきな カード</small>','browse(1)')+'</div>'+bulkButton101()+
+ '<div class="kiosk20">'+btn('ともだちと こうかん<small>おなじ レアどで ランダム</small>','friends()')+
+ btn('ポイントに する<small>1しゅるいずつ</small>','browse(0)')+
+ btn('カードを もらう<small>ポイントで すきな カード</small>','browse(1)')+'</div>'+bulkButton101()+
  '<p>どの カードも 1まいは のこるよ。かざった カードも あんしん！</p>'+
  row(back20()+(street?.shop===8?btn('カードやさん','shop()'):''))+
  '<details><summary>こうかんの きまり</summary>ともだち：いま かえる パックの おなじ レアど すべてから ランダム。<br>もっている カードや わたした カードが かえってくる ことも あるよ。<br>ポイント：ほしい みしゅとく カードを えらべるよ。<br>'+ranks.map((s,i)=>s+'　1まい → '+value20[i]+' pt　／　'+cost20[i]+' pt → 1まい').join('<br>')+'</details>')
@@ -2793,7 +2884,7 @@ function offers(){
 function friends(j=0){
  if(p.unsealing)return resume()
  let list=offers()
- if(!list.length)return panel('ともだちと こうかん','<p>🐿️　いまは こうかん できる ダブりカードが ないよ。</p>'+row(btn('ポイントに する','browse(0)')+btn('もどる','exchange()')))
+ if(!list.length)return panel('ともだちと こうかん','<p>いまは こうかん できる ダブりカードが ないよ。</p>'+row(btn('ポイントに する','browse(0)')+btn('もどる','exchange()')))
  j=clamp(j,0,list.length-1)
  let id=list[j],v=rank(id),pool=friendPool101(id)
  panel('ともだちと こうかん','<strong>「1まいずつ こうかん しよう！」</strong><div class="pair20"><div>わたす'+card(id)+'<small>'+titles[id]+'<br>'+own()[id]+'まい → '+spare(id)+'まい</small></div><b>⇄</b><div>もらう<span class="tc19 drawBack101" aria-label="ランダムな カード"><strong>？</strong><b>'+ranks[v]+'</b></span><small>'+pool.length+'しゅるいから ランダム<br>ダブる ことも あるよ</small></div></div>'+
@@ -2809,7 +2900,7 @@ function friendAccept101(q){
  a[id]--;a[to]++
  if(!save()){a[id]=from;a[to]=before;return panel('ほぞんできなかったよ','<p>カードは そのままだよ。</p>'+row(btn('もどる','exchange()')))}
  bell(9)
- panel('こうかん できたよ！','<div class="scene19 trade20">'+card(to,'deal19')+'<div class="side19"><strong>'+(fresh?'✨ NEW! あたらしい カード！':'もっている カードだったよ')+'</strong>'+titles[to]+'<small>いま '+a[to]+'まい</small>'+bank()+btn('カードを みる','detail('+to+')','on')+btn('アルバムへ',jump(to))+(offers().length?btn('もういちど','friends()'):'')+btn('こうかんへ','exchange()')+'</div></div>')
+ panel('こうかん できたよ！','<div class="scene19 trade20">'+card(to,'deal19')+'<div class="side19"><strong>'+(fresh?'NEW! あたらしい カード！':'もっている カードだったよ')+'</strong>'+titles[to]+'<small>いま '+a[to]+'まい</small>'+bank()+btn('カードを みる','detail('+to+')','on')+btn('アルバムへ',jump(to))+(offers().length?btn('もういちど','friends()'):'')+btn('こうかんへ','exchange()')+'</div></div>')
 }
 function accept(){
  let q=pending20;pending20=null
@@ -2837,9 +2928,9 @@ function favorite(id,results=false){
 function framed(id){return r.things.find(o=>o.id===frameOfCard83[id])}
 function decorMenu(id,results){
  return btn(heart(id)?'♥ おきにいり':'♡ おきにいり', 'favorite('+[id,results]+')',heart(id)?'on':'')+
- (views29[id]?btn('🖼 かべに かざる','wall30('+[id,room,-1,results]+')','on'):'')+
+ (views29[id]?btn('かべに かざる','wall30('+[id,room,-1,results]+')','on'):'')+
  btn(framed(id)?'🖼 かざる ばしょを かえる':(views29[id]?'カードを たてて かざる':street?'🏠 かえって かざる':'🖼 おへやに かざる'),'display('+id+')','on')+
- (!p.unsealing&&spare(id)>0?btn('🎟 ダブりを ポイントに','give('+id+')'):'')
+ (!p.unsealing&&spare(id)>0?btn('ダブりを ポイントに','give('+id+')'):'')
 }
 function display(id){
  if(!valid(id)||!own()[id]||drag||meal||tour)return
@@ -2855,7 +2946,7 @@ function display(id){
  }
  street=null;moves=[];priorLayout=layout()
  if(!r.things.includes(o))r.things.push(o)
- edit=true;sel=o;home();note('🖼 ばしょと がくを えらんで「できた」')
+ edit=true;sel=o;home();note('ばしょと がくを えらんで「できた」')
 }
 const prints=new Map()
 function frameCard(o,x,y,w,h){
@@ -2912,8 +3003,8 @@ function toTown(){
  home();note('おみせを タッチして あるこう！')
 }
 function townUI(){if(!tour)return Lane.ui();
- $('topbar').innerHTML='<b>🌳 どんぐり商店街</b>'+wallet()+(tour?'':B('📖 アルバム','Cards.album()','albumBtn'))+nav('basket','かご '+purchases().length,'shoppingBag()')
- $('bar').innerHTML=stores.map((n,i)=>B('<em>'+marks[i]+'</em>'+n,'goShop('+i+')',(street.dest===i||street.dest===null&&Math.abs(street.x-doorX99(i))<2)?'on':'')).join('')
+ $('topbar').innerHTML='<b>どんぐり商店街</b>'+wallet()+(tour?'':albumButton108())+nav('basket','かご '+purchases().length,'shoppingBag()')
+ $('bar').innerHTML=stores.map((n,i)=>B(n,'goShop('+i+')',(street.dest===i||street.dest===null&&Math.abs(street.x-doorX99(i))<2)?'on':'')).join('')
 }
 function arriveHome87(a){
  if(!a||street!==a)return
@@ -2987,7 +3078,7 @@ function shopDoor(inside=false){if(street.shop===11)return Exchange56.open();if(
 function shoppingBag(){if(!tour&&!street)return Kitchen52.book(0);
  let list=purchases()
  let buttons=list.map((q,i)=>B(foodPic(dishId(q.j))+(q.bread35?q.bread35.map(i=>['クロワッサン','くまパン','メロンパン','バゲット','いちごリング','シナモンロール'][i]).join('・'):recipes[q.j].name)+'<small>'+q.picks.length+'こ ・ '+q.total+'円</small>',street?'goShop(0)':'servePurchase('+i+')')).join('')
- modal(street?'おかいものかご':'なにを つくる？',(tour?'':B('れいぞうこ','Kitchen52.shelf()')+B('レシピずかん','Kitchen52.book(0)'))+(list.length?'<div class="kitchenGrid">'+buttons+'</div>':'<p>かごは からっぽだよ</p>')+(street?B('かいものを つづける','home()')+' '+B('🏠 かえる','goShop(0)','on'):B('🧺 しょうてんがい','toTown()')+' '+B('🥕 スープを つくる','openMarket()')))
+ modal(street?'おかいものかご':'なにを つくる？',(tour?'':B('れいぞうこ','Kitchen52.shelf()')+B('レシピずかん','Kitchen52.book(0)'))+(list.length?'<div class="kitchenGrid">'+buttons+'</div>':'<p>かごは からっぽだよ</p>')+(street?B('かいものを つづける','home()')+' '+B('かえる','goShop(0)','on'):B('しょうてんがい','toTown()')+' '+B('スープを つくる','openMarket()')))
  paintFood()
 }
 function servePurchase(i){
@@ -3004,7 +3095,7 @@ function storePaid(q){if(q.loose)return Kitchen52.paid(q);
 }
 function shopName(){if(recipeGame?.loose)return stores[street.shop]+'さん';return street?stores[street.shop]+'さん':'もりの やおやさん'}
 function market(title,body){
- $('panel').innerHTML='<article role="dialog" aria-modal="true" class="market">'+heading((street?marks[street.shop]:"🐿️")+" "+title)+body+'</article>'
+ $('panel').innerHTML='<article role="dialog" aria-modal="true" class="market">'+heading(title)+body+'</article>'
  paintFood()
 }
 function openMarket(){if(!tour)return Kitchen52.book(0);
@@ -3032,12 +3123,12 @@ function denom(q){return q.lv===1?[10,50]:q.lv===2?[10,50,100]:q.lv<5?[10,50,100
 function splitCash(n){let a=[];for(let v of [500,100,50,10,5,1])while(n>=v){a.push(v);n-=v}return a}
 function receipt(q){
  let lines=q.needs.map(v=>{let cost=unitPrice(q.lv,v.id);return '<div class="line"><span>'+foodPic(foodIndex52(v.id))+produce[v.id]+'</span><span>'+cost+'円 × '+v.goal+'</span></div>'}).join('')
- return '<div class="ticket">🧺 '+(q.free52?'しょくざい':recipes[q.j].name)+lines+'<p>ごうけい　'+(q.stage==='sum'?'？':q.total)+'円</p>'+(q.lv===1?splitCash(q.total).map(n=>money(n)).join(''):'')+(q.lv>=4&&q.stage!=='sum'?tender104(q.tender):'')+(q.stage==='paid'?'<p>おつり　'+(q.lv>=4?q.tender-q.total:0)+'円</p>':'')+'</div>'
+ return '<div class="ticket">'+(q.free52?'しょくざい':recipes[q.j].name)+lines+'<p>ごうけい　'+(q.stage==='sum'?'？':q.total)+'円</p>'+(q.lv===1?splitCash(q.total).map(n=>money(n)).join(''):'')+(q.lv>=4&&q.stage!=='sum'?tender104(q.tender):'')+(q.stage==='paid'?'<p>おつり　'+(q.lv>=4?q.tender-q.total:0)+'円</p>':'')+'</div>'
 }
 function hintPieces64(content){return '<div class="hintPieces64">'+content+'</div>'}
 function hintPiece64(content){return '<span class="hintPiece64">'+content+'</span>'}
 function hintCoin64(n){return '<span class="hintCoin64">'+n+'</span>'}
-function hintBox64(message,pictures){return '<div class="shopHint64"><b>💡 えで かんがえよう</b>'+pictures+'<span>'+message+'</span></div>'}
+function hintBox64(message,pictures){return '<div class="shopHint64"><b>えで かんがえよう</b>'+pictures+'<span>'+message+'</span></div>'}
 function quizShopHint64(h){
  if(h.kind==='change'){
   return hintBox64('10円を ひとつずつ、パンの ねだんの ぶんだけ とってみよう。',studyChangeHint104(h.price)+hintPieces64(hintPiece64('🍞 パン '+h.price+'円')+'<b>→ おつり ？</b>'))
@@ -3068,7 +3159,7 @@ function registerShopHint64(q){
 function register(){if(recipeGame.loose&&recipeGame.stage==='paid')return;
  let q=recipeGame,ui='',target=q.stage==='change'?q.tender-q.total:q.total
  if(q.stage==='paid'){
- ui='<div class="stamp">✓ おかいもの できたね！</div>かごに '+q.picks.length+'こ はいったよ<p>'+(street?B('🧺 つぎのおみせ','leaveShop(false)')+' '+B('🏠 かえる','leaveShop(true)','on'):B('🏠 かえって つくる','cookNow()','on'))+'</p>'
+ ui='<div class="stamp">✓ おかいもの できたね！</div>かごに '+q.picks.length+'こ はいったよ<p>'+(street?B('つぎのおみせ','leaveShop(false)')+' '+B('かえる','leaveShop(true)','on'):B('かえって つくる','cookNow()','on'))+'</p>'
  }else if(q.stage==='sum'){
  ui='<div class="task">ぜんぶで いくら？</div><div class="choices">'+q.options.map(n=>B(n+'円','answerSum('+n+')')).join('')+'</div>'
  }else{
@@ -3076,7 +3167,7 @@ function register(){if(recipeGame.loose&&recipeGame.stage==='paid')return;
  let task=change?q.tender+'円 はらったよ<br>おつりは いくら？':q.lv===1?'おてほんと おなじ おかねを<br>ならべよう':q.total+'円 ぴったり はらおう'
  ui='<div class="task">'+task+'</div><div class="coins">'+denom(q).map(n=>money(n,true)).join('')+'</div>'+cashTray103(q.cash,sum)+B('↶ もどす','removeCash()')+' '+B(change?'これが おつり！':'はらう','payCash()','on')
  }
- let actions=q.stage==='paid'?'':B('← かご','backToBasket()')+' '+B('💡 ヒント','cashHint()')
+ let actions=q.stage==='paid'?'':B('← かご','backToBasket()')+' '+B('ヒント','cashHint()')
  market(shopName()+'　・　おかいけい','<div class="till">'+receipt(q)+'<div>'+ui+'</div></div><div class="msg" aria-live="polite">'+(q.error||(q.stage==='sum'?'ねだんを あわせて みよう。':q.stage==='paid'?'ありがとう！':q.stage==='change'?'おつりの おかねを ならべよう。':'おかねを ひとつずつ ならべよう。'))+'</div>'+(q.stage!=='paid'&&q.shopHelp64?registerShopHint64(q):'')+actions)
 }
 function backToBasket(){if(recipeGame.free52)return Kitchen52.undoBack();recipeGame.stage=null;drawKitchen('かごを たしかめよう')}
@@ -3123,12 +3214,12 @@ function drawKitchen(msg){
  let q=recipeGame,done=q.needs.every(v=>q.picks.filter(n=>n===v.id).length===v.goal)
  let top=q.needs.map(v=>{let n=q.picks.filter(id=>id===v.id).length,ok=n===v.goal;return '<div class="need '+(ok?'filled':'')+'">'+foodPic(foodIndex52(v.id))+'<div>'+v.hint+'<small>'+(ok?'✓ そろった':n+'こ いれた')+'</small></div></div>'}).join('')
  let cards=q.order.map(id=>B(foodPic(foodIndex52(id))+'<span>'+produce[id]+'<em>１こ '+unitPrice(q.lv,id)+'円</em></span>','pickFood('+id+')')).join('')
- market(shopName()+'　・　'+recipes[q.j].name,'<div class="kitchenGrid">'+top+'</div><div id="cookhint" aria-live="polite">'+(done?'そろったよ！ レジへ いこう':msg)+'</div><div class="kitchenGrid pantry">'+cards+'</div>'+B('← メニュー',q.loose?'Kitchen52.detail('+q.j+')':street?'shopDoor()':'cookbook(fridgeChoice)')+' '+B('ひとつ もどす','undoFood()')+' '+(done?B('🧺 おかいけい','checkout()','on'):B('💡 ヒント','foodHint()')))
+ market(shopName()+'　・　'+recipes[q.j].name,'<div class="kitchenGrid">'+top+'</div><div id="cookhint" aria-live="polite">'+(done?'そろったよ！ レジへ いこう':msg)+'</div><div class="kitchenGrid pantry">'+cards+'</div>'+B('← メニュー',q.loose?'Kitchen52.detail('+q.j+')':street?'shopDoor()':'cookbook(fridgeChoice)')+' '+B('ひとつ もどす','undoFood()')+' '+(done?B('おかいけい','checkout()','on'):B('ヒント','foodHint()')))
  paintFood()
 }
 function pickFood(id){let q=recipeGame;if(!q||q.stage)return;let v=q.needs.find(a=>a.id===id)
  if(!v||q.picks.filter(n=>n===id).length>=v.goal){bell(-7);drawKitchen(v?'それは もう そろったよ':'ほかの しなものを さがそう');return}
- q.picks.push(id);bell(2+q.picks.length);drawKitchen('🧺 '+produce[id]+' を いれたよ！')}
+ q.picks.push(id);bell(2+q.picks.length);drawKitchen(produce[id]+' を いれたよ！')}
 function undoFood(){recipeGame.picks.pop();drawKitchen('ひとつずつ いれよう')}
 function foodHint(){let q=recipeGame;for(let v of q.needs){let n=v.goal-q.picks.filter(id=>id===v.id).length;if(n>0){drawKitchen(produce[v.id]+' を あと '+n+'こ！');return}}}
 function cookNow(){let q=recipeGame;if(!q||q.stage!=="paid"||!q.needs.every(v=>v.goal===q.picks.filter(i=>i===v.id).length))return
@@ -3141,7 +3232,7 @@ if(!meal)return
 let m=meal,s={fetch:'🥕 やさいを とりにいこう',open:'🧺 やさいを えらぼう',carry:'🧺 キッチンへ はこぼう',cook:'🍳 スープを つくろう',serve:'🍲 みんな あつまれ！',eat:'🥄 いただきます！',happy:'💕 ごちそうさま！'}[m.phase]
 if(m.recipe&&m.phase==='cook')s='🍳 '+recipes[m.recipe.j].name
 if(m.recipe&&['fetch','open'].includes(m.phase))s='🧺 ざいりょうを とりだそう'
-$('bar').innerHTML='<b>'+s+'</b>'+B('× やめる','endMeal()')}
+$('bar').innerHTML='<b>'+caption108(s)+'</b>'+B('× やめる','endMeal()')}
 function endMeal(msg){
 if(!meal)return
 meal=null
@@ -3263,10 +3354,10 @@ roomPlus.forEach(([name,icon,cost,cells,height,hint],i)=>{
 function shop(t){
  if(t===3&&!tour)return Decor47.shopList()
  tab=t
- const tabs=[...themes,'🌟 あたらしい かぐ']
+ const tabs=[...themes,'あたらしい かぐ']
  let links=(tour?'':B('うりばへ','shop(3)'))+'<div class="shelves">'+[3,0,1,2].map(j=>B(tabs[j],'shop('+j+')',j===t?'on':'')).join('')+'</div>'
- let list=t===3?'<div class="groupTitle">コレクション</div>'+grid(tile(257,'offer'))+'<div class="groupTitle">しんしつ</div>'+grid(tile(228,'offer'))+['📚 べんきょうと おしゃれ','🎵 リビング','🫧 くらしと みずべ'].map((s,k)=>'<div class="groupTitle">'+s+'</div><div class="groupItems">'+[0,1,2,3].map(j=>tile(31+4*k+j,'offer')).join('')+'</div>').join(''):grid((t===0?[257,228,23,24,21,22,25].map(i=>tile(i,'offer')).join(''):'')+items.map((_,k)=>tile(t*7+k,'offer')).join(''))
- modal('かぐやさん',links+list+B('🧺 しょうてんがい','toTown()'))
+ let list=t===3?'<div class="groupTitle">コレクション</div>'+grid(tile(257,'offer'))+'<div class="groupTitle">しんしつ</div>'+grid(tile(228,'offer'))+['べんきょうと おしゃれ','リビング','くらしと みずべ'].map((s,k)=>'<div class="groupTitle">'+s+'</div><div class="groupItems">'+[0,1,2,3].map(j=>tile(31+4*k+j,'offer')).join('')+'</div>').join(''):grid((t===0?[257,228,23,24,21,22,25].map(i=>tile(i,'offer')).join(''):'')+items.map((_,k)=>tile(t*7+k,'offer')).join(''))
+ modal('かぐやさん',links+list+B('しょうてんがい','toTown()'))
 }
 function seeProduct(id,angle=0){if(retiredFurniture89.has(id)||isCar42(id)||id>=275&&id<=278)return;
  let e=extras[id],count=p.bag.filter(i=>i===id).length,placed=p.rooms.reduce((n,room)=>n+room.things.filter(v=>v.id===id).length,0)
@@ -3441,7 +3532,7 @@ function specialtyRoom90(id){let kind=isYard23(id)?5:isTub(id)||isSpa24(id)?2:nu
 function placeOwned90(id){if(!p.bag.includes(id))return;let i=specialtyRoom90(id);if(i<0)return note('おく おへやを つくってね');if(street||i!==room)enter(i);place(id)}
 function buy(id){if(retiredFurniture89.has(id)||isCar42(id)||id>=275&&id<=278)return;if(extras[id]){let cost=extras[id].cost;if(p.coins<cost)return;let i=specialtyRoom90(id);if(i>=0&&(street||i!==room))enter(i);p.coins-=cost;p.bag.push(id);if(i<0){home();note('もちものに しまったよ。おく おへやを つくってね');return}place(id);return}let k=id%7,t=Math.floor(id/7);if(!owned(id)){if(p.coins<prices[k])return;p.coins-=prices[k];if(k===4)p.walls.push(t);else if(k===5)p.rugs.push(t);else p.bag.push(id)}place(id)}
 function decorate(){moves=[];priorLayout=layout();edit=true;sel=null;home();note('かぐを えらんで、みどりの しるしを タッチ！')}
-function finishEdit(){if(drag)return;Home48.step([],0,0);let first=!p.arranged&&priorLayout!==layout();if(first)p.arranged=true;animals.forEach(seat);edit=false;sel=null;home();if(first){bell(10);if(journey().every(Boolean))journal();else note('⭐ もようがえ できたね！')}}
+function finishEdit(){if(drag)return;Home48.step([],0,0);let first=!p.arranged&&priorLayout!==layout();if(first)p.arranged=true;animals.forEach(seat);edit=false;sel=null;home();if(first){bell(10);if(journey().every(Boolean))journal();else note('もようがえ できたね！')}}
 
 function place(id){if(retiredFurniture89.has(id)||isGachaToy102(id))return;if(isYard23(id)&&r.kind!==5)return note('おにわに おいてね');if((isTub(id)||isSpa24(id))&&r.kind!==2)return note('おふろばに おいてね');moves=[];if(!edit)priorLayout=layout();let k=id%7;sel=null;edit=true;if(!extras[id]&&(k===4||k===5)){r[k===4?'wall':'rug']=Math.floor(id/7);if(k===4)r.paper47=-1}else{let i=p.bag.indexOf(id);if(i<0)return;let o={id,a:0};for(let n=0;n<60;n++){let j=(n+(isMini44(id)?(id>=253?13:43):id===228?13:isCar42(id)?13:isTub(id)?12:toyIds.includes(id)?52:id>=31?0:25))%60;o.x=j%10;o.z=Math.floor(j/10);if(fits(o)){p.bag.splice(i,1);r.things.push(o);sel=o;break}}if(!sel)note('あきが ないので もちものに しまったよ');else if(id>=31)note('おく ばしょを えらんで「できた」')}home()}
 function putAway(){
@@ -5685,14 +5776,14 @@ const state=()=>{let d=p.adult??={right:0,answered:0,seen:[],missed:[]};if(!Obje
 const ranges={0:[0,30],1:[30,60],3:[60,80],4:[80,100],5:[100,bank.length]}
 const pool=mode=>{const r=ranges[mode];return r?Array.from({length:r[1]-r[0]},(_,i)=>i+r[0]):[]}
 function entry(){
- return B('☕ 大人向け　<span>常識・マナー・漢字・略語・ニュース</span>','Adult.menu()','adultEntry')
+ return B('大人向け　<span>常識・マナー・漢字・略語・ニュース</span>','Adult.menu()','adultEntry')
 
 }
 function menu(){
  let d=state();d.session=null;let options=
 
- '<div class="a21pick">'+[0,1,3,4,5,2].map(i=>button('<span>'+icons[i]+'</span>'+modes[i]+'<small>'+['言葉・数字・地理など','仕事・食事・公共の場','5ジャンルから出題','難しい読みを三択で','ニュースで見る国際機関','架空ニュースで役割を当てる'][i]+'</small>','start('+i+')')).join('')+'</div>'+
- (d.missed.length?button('🔖 間違えた問題を復習（残り'+d.missed.length+'問）','review()','on'):'')
+ '<div class="a21pick">'+[0,1,3,4,5,2].map(i=>button(modes[i]+'<small>'+['言葉・数字・地理など','仕事・食事・公共の場','5ジャンルから出題','難しい読みを三択で','ニュースで見る国際機関','架空ニュースで役割を当てる'][i]+'</small>','start('+i+')')).join('')+'</div>'+
+ (d.missed.length?button('間違えた問題を復習（残り'+d.missed.length+'問）','review()','on'):'')
  modal('大人向けクイズ','<div class="a21"><p>1回5問の三択　・　解説付き</p>'+options+'<p class="a21stats">通算 '+d.answered+'問中 '+d.right+'問正解　｜　挑戦済み ' +d.seen.length+' / '+bank.length+'</p><small>5問完了で30コイン ＋ 正解ごとに10コイン<br>復習は1回最大5問で、コイン対象外です。<br>ニュースの復習には別の架空の見出しが出ます。</small><p>'+B('← きょうか','studySubjects77()')+'</p></div>')
 }
 
@@ -5729,7 +5820,7 @@ function show(){
  return '<div class="'+(v===0?'yes':v===chosen?'no':'')+'">'+name+(v===0?'　✓ 正解':v===chosen?'　あなたの回答':'')+'</div>'
  }).join('')
  let foot=done?'<div class="a21ex" role="status"><strong>'+(chosen===0?'正解！':'正解は '+('ABC'[order.indexOf(0)])+' です')+'</strong>　'+a[4]+'</div>'+button(at===q.ids.length-1?'結果を見る':'次の問題 ▶','next('+at+')','on'):button('終了して戻る','menu()')
- modal((q.review?'復習':modes[q.mode])+'　'+(at+1)+' / '+q.ids.length,'<div class="a21"><small>'+label(id)+(q.variants[at]!==null?' ・ 別の見出しで復習':'')+'</small><h2>'+a[0]+'</h2>'+(a[5]?'<p class="a79clue">'+a[5]+'</p>':'')+'<div class="a21answers">'+choices+'</div>'+foot+'</div>')
+ modal(quizHeading107(q.review?'復習':modes[q.mode],at+1,q.ids.length),'<div class="a21"><small>'+label(id)+(q.variants[at]!==null?' ・ 別の見出しで復習':'')+'</small><h2>'+a[0]+'</h2>'+(a[5]?'<p class="a79clue">'+a[5]+'</p>':'')+'<div class="a21answers">'+choices+'</div>'+foot+'</div>')
 }
 function answer(at,index){
  let d=state(),q=d.session
@@ -5751,7 +5842,7 @@ function next(at){
  if(at+1<q.ids.length){q.at++;save();show();return}
  let ok=q.chosen.filter(v=>v===0).length,gain=q.review?0:30+10*ok
  d.session=null;p.coins+=gain;save();hud();bell(10)
- modal(q.review?'復習の結果':'クイズの結果','<div class="a21"><h2>'+q.ids.length+'問中 '+ok+'問正解'+(gain?'　'+coinIcon100()+' ＋'+gain:'')+'</h2><div class="a21summary">'+q.ids.map((id,i)=>{const a=shown80(q,i);return '<details><summary>'+(q.chosen[i]?'✕ ':'○ ')+a[0]+'</summary><strong>正解　'+a[1]+'</strong><br>'+a[4]+'</details>'}).join('')+'</div><p>'+(d.missed.length?button('🔖 復習する','review()','on')+' ':'')+button('大人向けへ','menu()')+' '+B('おへやへ','home()')+'</p></div>')
+ modal(q.review?'復習の結果':'クイズの結果','<div class="a21"><h2>'+q.ids.length+'問中 '+ok+'問正解'+(gain?'　'+coinIcon100()+' ＋'+gain:'')+'</h2><div class="a21summary">'+q.ids.map((id,i)=>{const a=shown80(q,i);return '<details><summary>'+(q.chosen[i]?'✕ ':'○ ')+a[0]+'</summary><strong>正解　'+a[1]+'</strong><br>'+a[4]+'</details>'}).join('')+'</div><p>'+(d.missed.length?button('復習する','review()','on')+' ':'')+button('大人向けへ','menu()')+' '+B('おへやへ','home()')+'</p></div>')
 }
 function restore(v,num,arr,check){
  const unique=(a,max)=>{let ids=arr(a,n=>num(n,0,bank.length-1));check(ids.length<=max&&new Set(ids).size===ids.length);return ids}
@@ -5961,8 +6052,8 @@ const EnglishListen72=(()=>{
   }
   if(mode===2)return drawShop75()
   const now=seq[state],target=answer()
-  const actions=solved?'<p class="englishWord72"><strong lang="en">'+(mode?phrase(now):items[now][0])+'</strong>　'+items[now][1]+(mode?' '+quantities[now]+'こ':'')+'</p><div class="englishActions72">'+a(state+1===seq.length?'おしまい':'つぎへ','next()','on')+a('🔊 もういちど きく','hear()')+'</div>':
-   '<div class="englishActions72"><button type="button" id="listenBtn72" class="on" onclick="EnglishListen72.hear()">'+(played?'🔊 もういちど きく':'🔊 きく')+'</button></div>'
+  const actions=solved?'<p class="englishWord72"><strong lang="en">'+(mode?phrase(now):items[now][0])+'</strong>　'+items[now][1]+(mode?' '+quantities[now]+'こ':'')+'</p><div class="englishActions72">'+a(state+1===seq.length?'おしまい':'つぎへ','next()','on')+a('もういちど きく','hear()')+'</div>':
+   '<div class="englishActions72"><button type="button" id="listenBtn72" class="on" onclick="EnglishListen72.hear()">'+(played?'もういちど きく':'きく')+'</button></div>'
   modal('きいて さがす','<div id="englishListen72"><div class="englishPrompt72"><span>'+(reviewing74?'おさらい':modeName())+' '+(state+1)+' / '+seq.length+'</span><h2>'+(mode?'なにが いくつか きこう':'きこえた ものを えらぼう')+'</h2></div>'+actions+
    '<div class="englishTiles72'+(mode?' quantity73':'')+'">'+tiles.map(code=>{
     const i=Math.floor(code/4),n=code%4,art=foodPic(foodIndex52(produce.indexOf(items[i][1])))
@@ -5977,11 +6068,11 @@ const EnglishListen72=(()=>{
   const disable=!played||solved?' disabled':''
   const shelf=tiles.map(i=>'<button data-shelf75="'+i+'" aria-label="'+items[i][1]+'を いれる"'+disable+' onclick="EnglishListen72.add75('+i+')">'+picture75(i)+'<small>'+items[i][1]+'</small></button>').join('')
   const cart=basket75.map((i,k)=>'<button aria-label="'+items[i][1]+'を もどす"'+(solved?' disabled':'')+' onclick="EnglishListen72.remove75('+k+')">'+picture75(i)+'<span aria-hidden="true">↶</span></button>').join('')
-  const controls=solved?a(state+1===seq.length?'おしまい':'つぎの ちゅうもん','next()','on')+a('🔊 もういちど きく','hear()'):
-    '<button id="listenBtn72" class="on" onclick="EnglishListen72.hear()">'+(played?'🔊 もういちど きく':'🔊 ちゅうもんを きく')+'</button>'+
+  const controls=solved?a(state+1===seq.length?'おしまい':'つぎの ちゅうもん','next()','on')+a('もういちど きく','hear()'):
+    '<button id="listenBtn72" class="on" onclick="EnglishListen72.hear()">'+(played?'もういちど きく':'ちゅうもんを きく')+'</button>'+
     '<button id="hand75" onclick="EnglishListen72.hand75()"'+(played?'':' disabled')+'>かごを わたす</button>'
   modal('こもれび やおや','<div id="englishListen72" class="shopLesson75"><div class="englishPrompt72"><span>'+(reviewing74?'おさらい':challenge76?'２しゅるい':'ちゅうもん')+' '+(state+1)+' / '+seq.length+'</span><h2>えいごで おてつだい</h2></div>'+
-   '<div class="shelf75" aria-label="やおやの たな">'+shelf+'</div><div class="cart75"><strong>🧺 かご：'+fill+'こ</strong><div>'+cart+(fill?'':'<small>たなの えを タッチしてね</small>')+'</div></div>'+
+   '<div class="shelf75" aria-label="やおやの たな">'+shelf+'</div><div class="cart75"><strong>かご：'+fill+'こ</strong><div>'+cart+(fill?'':'<small>たなの えを タッチしてね</small>')+'</div></div>'+
    (solved?'<p class="englishWord72"><strong lang="en">'+order75(now)+'</strong>　'+orderJa76(now)+'</p>':'')+
    '<div class="englishActions72">'+controls+a(exitText75(),'leave()')+'</div><p id="englishStatus72" role="status">'+shopMessage75+'</p></div>')
   paintFood();wireClose()
@@ -6023,10 +6114,10 @@ const EnglishListen72=(()=>{
   sound.volume=.9
   sound.onplaying=()=>{
    if(id!==attempt||!live())return
-   const el=$('listenBtn72');if(el)el.textContent='🔊 もういちど きく'
+   const el=$('listenBtn72');if(el)el.textContent='もういちど きく'
    played=true
    if(!solved)unlock75()
-   status('🔊 おとの さいせいちゅう')
+   status('おとの さいせいちゅう')
   }
   sound.onended=()=>{if(id===attempt&&live())status(solved?'✓ できたね！':mode===2?'きこえた たべものを かごに いれよう':'きこえた ものを えらんでね')}
   const failed=()=>{
@@ -6073,37 +6164,64 @@ const EnglishListen72=(()=>{
  return {menu,start,hear,pick,read,next,leave,playing,review74,bonus76,add75,remove75,hand75}
 })()
 const BreadLesson71=(()=>{
- let step=0,chosen=[],answer=null,hint=false,solved=false,owner=null,feedback=''
+ let step=0,chosen=[],answer=null,hint=false,solved=false,owner=null,feedback='',paid=false
  const products=[['クロワッサン',30,0],['くまパン',50,1],['メロンパン',70,2],['いちごリング',60,4]]
+ const shelfIds=[0,1,2,3,4,5],shelfNames=['クロワッサン','くまパン','メロンパン','バゲット','いちごリング','シナモンロール']
+ const reward106=15
  const prompt=['パンを ３こ、ふくろに いれてね。','パンが ５こ。２こ うれたよ。のこりは いくつ？','ちがう パンを ２つ、ちょうど 100円で えらんでね。']
- const art=(i=6,css='')=>'<i aria-hidden="true" class="roll35 '+css+'" style="background-position:'+i%3*50+'% '+Math.floor(i/3)*50+'%"></i>'
+ const art=(i=1,css='')=>'<i aria-hidden="true" class="roll35 '+css+'" style="background-position:'+i%3*50+'% '+Math.floor(i/3)*50+'%"></i>'
  const action=(t,f,style='')=>B(t,'BreadLesson71.'+f,style)
  const total=()=>chosen.reduce((sum,i)=>sum+products[i][1],0)
- const live=()=>p===owner&&!tour&&!!$('breadLesson71')
- function start(){if(tour||!p)return;owner=p;step=0;reset();render()}
+ const root=()=>$('breadLesson71')
+ const live=()=>p===owner&&!tour&&!!root()
+ function start(){if(tour||!p)return;owner=p;step=0;paid=false;reset();render()}
  function reset(){chosen=[];answer=null;hint=false;solved=false;feedback=''}
- function option(label,body,id,on){
-  return '<button type="button" data-bread71="'+id+'" aria-label="'+label+'" aria-pressed="'+on+'" '+(solved?'disabled ':'')+'onclick="BreadLesson71.pick('+id+')">'+body+'</button>'
+ function option(label,body,id){
+  return '<button type="button" data-bread71="'+id+'" aria-label="'+label+'" aria-pressed="false" onclick="BreadLesson71.pick('+id+')">'+body+'</button>'
  }
- function dots(n,filled){return '<div class="coinGrid71" aria-hidden="true">'+Array.from({length:n},(_,i)=>'<i'+(i<filled?' class="set71"':'')+'>10</i>').join('')+'</div>'}
+ function bag106(){
+  const ids=step===0?shelfIds:products.map(v=>v[2])
+  const count=step===0?3:2
+  const n=Math.max(count,chosen.length)
+  return '<div class="breadBag106"><span>'+art(8,'basket106')+' ふくろに <strong>'+chosen.length+'こ</strong>'+(step===2?'　<strong>'+total()+'円</strong> / 100円':' / 3こ')+'</span><div class="bagSlots71">'+Array.from({length:n},(_,i)=>'<i class="bagSlot106">'+(chosen[i]!==undefined?art(ids[chosen[i]]):'○')+'</i>').join('')+'</div></div>'
+ }
+ function sold106(){
+  return '<div class="breadFive71" aria-label="パン5こ、うち2こは売れたよ">'+Array.from({length:5},(_,i)=>'<div class="breadCount106'+(i<2?' gone106':'')+'">'+art(1)+(i<2?'<small>うれた</small>':'<small>　</small>')+'</div>').join('')+'</div>'
+ }
  function clue(){
   if(!hint)return ''
-  if(step===0)return '<div class="breadClue71"><b>💡 ふくろに ３つの ばしょが あるよ。</b><div class="bagSlots71" aria-label="パン３この ばしょ">'+Array.from({length:3},(_,i)=>'<i>'+(chosen.length>i?art(6):'○')+'</i>').join('')+'</div>'+(chosen.length>3?'<small>ふくろに はいらない パンを もどそう。</small>':'')+'</div>'
-  if(step===1)return '<div class="breadClue71"><b>💡 うれた ２こを よけて、のこりを かぞえよう。</b><div class="sold71"><div>'+art().repeat(3)+'</div><span>→</span><div aria-label="うれた パン２こ" class="soldBag71">'+art(6,'soldMove71').repeat(2)+'</div></div></div>'
+  if(step===0)return '<div class="breadClue71">ふくろの まるい ばしょに ３この パンを いれてね。'+(chosen.length>3?'<small>いれすぎた パンを おして もどそう。</small>':'')+'</div>'
+  if(step===1)return '<div class="breadClue71">うれた パンを のぞいて、のこった パンを ひとつずつ かぞえよう。</div>'
   const n=chosen.length?products[chosen[0]][1]/10:0
-  return '<div class="breadClue71"><b>💡 100円は 10円が 10まい。</b><small>パンを ひとつ えらんだら、のこりの 10円を かぞえよう。</small>'+dots(10,n)+'</div>'
+  return '<div class="breadClue71"><b>100円は 10円が 10まい。</b><small>はじめの パンの ねだんぶんを とったら、のこりの おかねで かえる パンは どれ？</small><div class="tender104"><div class="tenderCoins104">'+Array.from({length:10},(_,i)=>i<n?'<span class="yen mini y10 spent104" role="img" aria-label="つかった 10円玉">10</span>':money(10)).join('')+'</div></div></div>'
  }
- function render(keep=false){
-  const old=$('breadLesson71')?.closest('article');const scroll=keep?old?.scrollTop||0:0
-  if(step>=3){modal('パンやさんの おてつだい','<div id="breadLesson71" class="breadDone71">'+art(1)+'<h2>おてつだい できたね！</h2><p>３つの おねがいを クリア。ありがとう！</p><div class="breadActions71">'+action('もういちど','start()','on')+action('← おみせで あそぶ','leave()')+'</div></div>');return}
+ function actions(){return (solved?action(step===2?'おしまい':'つぎの おねがい','next()','on'):action('たしかめる','check()','on')+action('ヒント','showHint()'))+action('← もどる','leave()')}
+ // Only replace the article when the step changes. A tap must not detach the tapped card,
+ // steal focus, or reset the scroll position on mobile.
+ function refresh(updateActions=false){
+  if(!live()||step>=3)return
+  const el=root()
+  el.querySelectorAll('[data-bread71]').forEach(button=>{
+   const i=Number(button.dataset.bread71),on=step===1?answer===i:chosen.includes(i)
+   button.setAttribute('aria-pressed',String(on));button.disabled=solved
+   const state=button.querySelector('.breadState106')
+   if(state)state.textContent=on?'✓ ふくろ':'タッチ'
+  })
+  el.querySelector('.breadCart106').innerHTML=step===1?'':bag106()
+  el.querySelector('.breadHint106').innerHTML=clue()
+  el.querySelector('.breadResult71').textContent=feedback
+  if(updateActions)el.querySelector('.breadActions71').innerHTML=actions()
+ }
+ function render(){
+  if(step>=3){
+   modal('パンやさんの おてつだい','<div id="breadLesson71" class="breadDone71">'+art(1)+'<h2>おてつだい できたね！</h2><p>３つの おねがいを クリア。ありがとう！</p><p class="breadReward106">'+coinIcon100()+' ＋'+reward106+'円</p><div class="breadActions71">'+action('もういちど','start()','on')+action('← もどる','leave()')+'</div></div>');return
+  }
   let body=''
-  if(step===0)body='<div class="breadShelf71 six71" aria-label="パンだな">'+Array.from({length:6},(_,i)=>option('パン '+(i+1),art(6)+(chosen.includes(i)?'<small>✓ ふくろ</small>':'<small>たな</small>'),i,chosen.includes(i))).join('')+'</div><p class="breadTotal71">🛍️ ふくろに <strong>'+chosen.length+'こ</strong></p>'
-  if(step===1)body='<div class="breadFive71" aria-label="はじめに パンが５こ">'+art().repeat(5)+'</div><div class="breadShelf71 numbers71">'+[2,3,4].map(n=>option(n+'こ',n+'こ',n,answer===n)).join('')+'</div>'
-  if(step===2)body='<div class="breadShelf71 budget71">'+products.map(([name,cost,id],i)=>option(name+' '+cost+'円',art(id)+'<small>'+name+'</small><b>'+cost+'円</b>',i,chosen.includes(i))).join('')+'</div><p class="breadTotal71">🛍️ えらんだ パン '+chosen.length+'こ　<strong>'+total()+'円</strong> / 100円</p>'
-  modal('パンやさんの おてつだい','<section id="breadLesson71"><div class="breadOrder71"><span>おねがい '+(step+1)+' / 3</span><h2>'+prompt[step]+'</h2></div>'+body+clue()+
-   '<div class="breadActions71">'+(solved?action(step===2?'おしまい':'つぎの おねがい','next()','on'):action('たしかめる','check()','on')+action('💡 ヒント','showHint()'))+action('← おみせで あそぶ','leave()')+'</div>'+
-   '<p class="breadResult71" role="status">'+feedback+'</p></section>')
-  $('breadLesson71').closest('article').scrollTop=scroll
+  if(step===0)body='<div class="breadShelf71 six71" aria-label="パンだな">'+shelfIds.map((id,i)=>option(shelfNames[i],art(id)+'<small class="breadState106">タッチ</small>',i)).join('')+'</div>'
+  if(step===1)body=sold106()+'<div class="breadShelf71 numbers71">'+[2,3,4].map(n=>option(n+'こ',n+'こ',n)).join('')+'</div>'
+  if(step===2)body='<div class="breadShelf71 budget71">'+products.map(([name,cost,id],i)=>option(name+' '+cost+'円',art(id)+'<small>'+name+'</small><strong>'+cost+'円</strong><small class="breadState106">タッチ</small>',i)).join('')+'</div>'
+  modal('パンやさんの おてつだい','<div id="breadLesson71" data-step106="'+step+'"><div class="breadOrder71"><span>おねがい '+(step+1)+' / 3</span><h2>'+prompt[step]+'</h2></div>'+body+'<div class="breadCart106"></div><div class="breadHint106"></div><p class="breadResult71" role="status"></p><div class="breadActions71">'+actions()+'</div></div>')
+  refresh()
  }
  function pick(i){
   if(!live()||solved)return
@@ -6111,46 +6229,56 @@ const BreadLesson71=(()=>{
   else {
    if(!Number.isInteger(i)||i<0||i>=(step===0?6:products.length))return
    if(chosen.includes(i))chosen=chosen.filter(j=>j!==i)
-   else if(step===2&&chosen.length>=2){feedback='ふくろから ひとつ もどして、えらびなおそう。';render(true);return}
+   else if(step===2&&chosen.length>=2){feedback='ふくろから ひとつ もどして、えらびなおそう。';refresh();return}
    else chosen.push(i)
   }
-  feedback='';render(true);document.querySelector('[data-bread71="'+i+'"]')?.focus({preventScroll:true})
+  feedback='';refresh()
  }
- function showHint(){if(!live()||solved)return;hint=true;render(true);$('breadLesson71').querySelector('.breadClue71')?.scrollIntoView({block:'nearest'})}
+ function showHint(){if(!live()||solved)return;hint=true;refresh();root().querySelector('.breadClue71')?.scrollIntoView({block:'nearest'})}
  function check(){
   if(!live()||solved)return
   solved=step===0?chosen.length===3:step===1?answer===3:chosen.length===2&&total()===100
   if(solved){hint=false;feedback='✓ ぴったり！';bell(9)}
   else{hint=true;feedback='ヒントを みて、もういちど やってみよう。'}
-  render(true);$('breadLesson71').querySelector('.breadActions71 .on')?.focus({preventScroll:true})
-  if(!solved)$('breadLesson71').querySelector('.breadClue71')?.scrollIntoView({block:'nearest'})
+  refresh(solved)
+  if(!solved)root().querySelector('.breadClue71')?.scrollIntoView({block:'nearest'})
  }
- function next(){if(!live()||!solved)return;step++;reset();render()}
+ function next(){
+  if(!live()||!solved||step>=3)return
+  if(step===2){
+   if(paid)return
+   if(!Number.isSafeInteger(p.coins+reward106)){feedback='コインが いっぱいだよ。';refresh();return}
+   p.coins+=reward106
+   if(!save()){p.coins-=reward106;feedback='ほぞん できなかったよ。もういちど おしてね。';refresh();return}
+   paid=true;step=3;hud();bell(12);render();return
+  }
+  step++;reset();render()
+ }
  function leave(){if(!live())return;owner=null;studyShops77()}
  return {start,pick,showHint,check,next,leave}
 })()
 function studyGrid77(){
- return grid(subs.map((s,i)=>B('<i>'+faces[i]+'</i>'+s+'<small>Lv.'+p.levels[i]+'　'+topics[i][p.levels[i]-1]+'</small>','level('+i+')')).join(''))
+ return grid(subs.map((s,i)=>B(s+'<small>Lv.'+p.levels[i]+'　'+topics[i][p.levels[i]-1]+'</small>','level('+i+')')).join(''))
 }
 function study(){
  if(edit)animals.forEach(seat);edit=false;sel=null;hud()
  if(tour)return modal('まなぶ',studyGrid77())
  modal('まなぶ','<div class="studyHub77"><p>きょうは なにを やってみる？</p><div class="studyChoices77">'+
- B('<i aria-hidden="true">📖</i><span><strong>きょうかから えらぶ</strong><small>かず・ことば・えいご など</small></span>','studySubjects77()','studyRoute77 subjects77')+
+ B('<span class="studyIcon108">'+icon('book')+'</span><span><strong>きょうかから えらぶ</strong><small>かず・ことば・えいご など</small></span>','studySubjects77()','studyRoute77 subjects77')+
  B('<i class="roll35" style="background-position:50% 0" aria-hidden="true"></i><span><strong>おみせで あそぶ</strong><small>パンや・やおやの おてつだい</small></span>','studyShops77()','studyRoute77 shops77')+
  '</div></div>')
 }
 function studySubjects77(){
  if(tour)return study()
  modal('きょうかから えらぶ','<div class="studySub77">'+studyGrid77()+
- B('<i aria-hidden="true">🔊</i><span><strong>えいご：きいて さがす</strong><small>ことばや かずを きいて、えから えらぶ</small></span>','EnglishListen72.menu()','breadEntry71 listenEntry72')+
+ B('<span><strong>えいご：きいて さがす</strong><small>ことばや かずを きいて、えから えらぶ</small></span>','EnglishListen72.menu()','breadEntry71 listenEntry72')+
  '<div class="studyBack77">'+B('← まなぶ','study()')+'</div>'+Adult.entry()+'</div>')
 }
 function studyShops77(){
  if(tour)return study()
  modal('おみせで あそぶ','<div class="studySub77 studyJobs77">'+
  B('<i class="roll35" style="background-position:50% 0" aria-hidden="true"></i><span><strong>パンやさんの おてつだい</strong><small>かぞえる・のこり・おかね</small></span>','BreadLesson71.start()','breadEntry71')+
- B('<i aria-hidden="true">🧺</i><span><strong>やおやさんの おてつだい</strong><small>えいごの ちゅうもんを きいて、かごに いれる</small></span>','EnglishListen72.start(2,false)','breadEntry71 listenEntry72')+
+ B('<span class="studyIcon108">'+icon('basket')+'</span><span><strong>やおやさんの おてつだい</strong><small>えいごの ちゅうもんを きいて、かごに いれる</small></span>','EnglishListen72.start(2,false)','breadEntry71 listenEntry72')+
  '<div class="studyBack77">'+B('← まなぶ','study()')+'</div></div>')
 }
 const topics=[
@@ -6433,8 +6561,9 @@ function helpCard(){
  let c=q.cards[q.n]
  if(c.mem){q.showMemory();return}
  if(c.shopHint64){$('feedback').innerHTML=quizShopHint64(c.shopHint64);return}
- $('feedback').textContent='💡 '+c.hint
+ $('feedback').textContent=c.hint
 }
+function quizHeading107(subject,n,total,lv=null){return '<span class="quizHeading107"><span class="quizSubject107">'+safe(subject)+(lv===null?'':'<span class="quizLevel107">Lv.'+lv+'</span>')+'</span><span class="quizProgress107" aria-label="'+n+'問目 全'+total+'問">'+n+' / '+total+'</span></span>'}
 function question(missed=false){
  let q=quiz;q.miss=missed;q.done=false
  if(!q.review){q.seed=q.seed??rnd(1e9);q.wrong=q.wrong||[];q.cards=q.cards||(q.ids33?q.ids33.map(id=>card33(q.i,q.l,id,q.seed)):deck(q.i,q.l,q.seed))}
@@ -6442,7 +6571,7 @@ function question(missed=false){
  q.ans=a.indexOf(v);q.a=a;q.s=s
  let render=()=>{
  if(quiz!==q||q.cards[q.n]!==card)return
- modal((q.review?'おさらい':subs[q.i])+'　Lv.'+q.l+'　'+(q.n+1)+' / '+q.cards.length,'<div class="lesson"><div class="dots">'+q.cards.map((_,j)=>j<q.n?'●':j===q.n?'◆':'○').join('　')+'</div>'+(h?'<canvas id=clock width=210 height=210></canvas>':'')+'<h1>'+prompt33(card)+'</h1>'+studyTender104(card.shopHint64)+'<div class="answers cols'+a.length+(mem||q.i===3&&q.l<=3||card.reverse?' graphic33':'')+'">'+a.map((z,j)=>B(card.reverse?clock33(z):panel32(z),'answer('+j+',this)')).join('')+'</div><div id=feedback aria-live=polite></div>'+B(mem?'👀 もういちど':'💡 ヒント','helpCard()')+(card.voice&&typeof window!=='undefined'&&window.speechSynthesis?' '+B('🔊 きく','speakCard()'):'')+'</div>')
+ modal(quizHeading107(q.review?'おさらい':subs[q.i],q.n+1,q.cards.length,q.l),'<div class="lesson"><div class="dots">'+q.cards.map((_,j)=>j<q.n?'●':j===q.n?'◆':'○').join('　')+'</div>'+(h?'<canvas id=clock width=210 height=210></canvas>':'')+'<h1>'+prompt33(card)+'</h1>'+studyTender104(card.shopHint64)+'<div class="answers cols'+a.length+(mem||q.i===3&&q.l<=3||card.reverse?' graphic33':'')+'">'+a.map((z,j)=>B(card.reverse?clock33(z):panel32(z),'answer('+j+',this)')).join('')+'</div><div id=feedback aria-live=polite></div>'+B(mem?'もういちど':'ヒント','helpCard()')+(card.voice&&typeof window!=='undefined'&&window.speechSynthesis?' '+B('きく','speakCard()'):'')+'</div>')
  if(h){let c=$('clock').getContext('2d');c.translate(105,105);c.textAlign='center';c.font='bold 19px sans-serif';for(let j=0;j<60;j++){let u=j*pi/30;c.fillStyle='#703e23';c.fillRect(97*Math.sin(u),-97*Math.cos(u),2,2);if(j%5===0)c.fillText(j/5||12,80*Math.sin(u),6-80*Math.cos(u))}for(let [a,len,col] of [[(h+m/60)*pi/6,48,'#b24121'],[m*pi/30,70,'#277898']]){c.save();c.rotate(a);c.fillStyle=col;c.fillRect(-4,-len,8,len+5);c.restore()}}
  }
  if(mem){
@@ -6462,16 +6591,16 @@ function answer(j,btn){
  }
  q.done=true;btn.className='on';bell(7)
  if(!q.miss)q.ok++;else if(!q.review)q.wrong.push(q.n)
- q.n++;$('feedback').textContent='🌟 せいかい！'
+ q.n++;$('feedback').textContent='せいかい！'
  if(q.n<q.cards.length){q.miss=false;setTimeout(()=>{if(quiz===q)question()},550);return}
  quiz=null
- if(q.review){modal('おさらい できたね！','<h1>🌟 '+q.n+'もん できたよ</h1>'+B('📖 まなぶ','study()')+' '+B('🏠 おへやへ','home()'));return}
+ if(q.review){modal('おさらい できたね！','<h1>'+q.n+'もん できたよ</h1>'+B('まなぶ','study()')+' '+B('おへやへ','home()'));return}
  let i=q.i,gain=30+q.ok*10+(q.auto?20:0)
  p.coins+=gain;p.stats[i][0]+=q.ok;p.stats[i][1]+=5
  if(q.auto)p.levels[i]=clamp(q.l+(q.ok>=4?1:q.ok<=1?-1:0),1,5)
  recap={i,l:q.l,cards:q.wrong.map(n=>q.cards[n])}
  save();hud()
- modal('できたね！','<h1>'+coinIcon100()+' ＋'+gain+'</h1>いっぱつ せいかい　'+q.ok+' / 5'+(q.auto?'　⭐ ＋20 ふくむ':'')+'<p>つぎの おすすめ　Lv.'+p.levels[i]+'　'+topics[i][p.levels[i]-1]+'</p>'+(q.wrong.length?'<p>'+B('🌱 まちがえた '+q.wrong.length+'もんを おさらい','review()','on')+'</p>':'')+B('⭐ やること','journal()')+' '+B('🪑 かぐや','shop(0)')+' '+B('📖 まなぶ','study()'))
+ modal('できたね！','<h1>'+coinIcon100()+' ＋'+gain+'</h1>いっぱつ せいかい　'+q.ok+' / 5'+(q.auto?'　⭐ ＋20 ふくむ':'')+'<p>つぎの おすすめ　Lv.'+p.levels[i]+'　'+topics[i][p.levels[i]-1]+'</p>'+(q.wrong.length?'<p>'+B('まちがえた '+q.wrong.length+'もんを おさらい','review()','on')+'</p>':'')+B('やること','journal()')+' '+B('かぐや','shop(0)')+' '+B('まなぶ','study()'))
 }
 let tour=null,opening=false
 const chapters=['あるく','まなぶ','かぐを おく','おかいもの']
@@ -6503,8 +6632,8 @@ function enterFree(){
  if(tour)stopTour()
  p.introSeen=true;delete p.introAt;cover(false);loadKid(db.n)
 
- if(purchases().length)note('🍲 かごに しょくざいが あるよ！')
- else if(!r.things.length)note('もようがえ → もちもの から かぐを おこう！');else note('⭐ やること を みてみよう！')
+ if(purchases().length)note('かごに しょくざいが あるよ！')
+ else if(!r.things.length)note('もようがえ → もちもの から かぐを おこう！');else note('やること を みてみよう！')
 }
 function lessonsMenu(){
  if(tour)stopTour()
@@ -6628,9 +6757,9 @@ function guidePaint(t){
  let [x,y]=m
  g.save();g.beginPath();g.arc(x,y,(tour.step==='bunny'?80:44)+4*Math.sin(t/180),0,2*pi)
  g.strokeStyle='#66441b';g.lineWidth=12;g.stroke();g.strokeStyle='#ffdf53';g.lineWidth=8;g.stroke();g.restore()
- const rect=$('c').getBoundingClientRect(),finger=$('finger')
- finger.style.left=rect.left+x*rect.width/1200+'px'
- finger.style.top=rect.top+y*rect.height/820+'px'
+ const rect=$('c').getBoundingClientRect(),root=$('c').parentElement.getBoundingClientRect(),finger=$('finger')
+ finger.style.left=rect.left-root.left+x*rect.width/1200+'px'
+ finger.style.top=rect.top-root.top+y*rect.height/820+'px'
  finger.hidden=false
 }
 function touchLesson(x,y){
@@ -6665,7 +6794,7 @@ function nextPractice(){
  if(all)tour.profile.introSeen=true
  if(all)delete tour.profile.introAt
  save()
- modal('できたね！','<div class="bravo">🏅</div><p>'+(all?'もう ひとりで あそべるね！':'「'+chapters[tour.ch]+'」が できたよ！')+'</p>'+(chairText?'<p>'+chairText+'</p>':'')+'<p>'+ (all?'かいものや りょうりは、⭐ やること から あそべるよ':'⭐ やること から つぎの あそびを さがそう')+'</p>'+B('▶ おうちで あそぶ','enterFree()','on')+' '+B('📖 あそびかた','lessonsMenu()'))
+ modal('できたね！','<div class="bravo">🏅</div><p>'+(all?'もう ひとりで あそべるね！':'「'+chapters[tour.ch]+'」が できたよ！')+'</p>'+(chairText?'<p>'+chairText+'</p>':'')+'<p>'+ (all?'かいものや りょうりは、⭐ やること から あそべるよ':'⭐ やること から つぎの あそびを さがそう')+'</p>'+B('▶ おうちで あそぶ','enterFree()','on')+' '+B('あそびかた','lessonsMenu()'))
  guideStep('complete');return
  }
  home();setChapter(tour.ch+1)
@@ -7833,7 +7962,7 @@ function snap(){
  const full=(p.trips38||[]).filter(isFavorite70).length>=PHOTO_LIMIT69
  const warning=full?'ぜんぶ おきにいり。ひとつ はずすと とれるよ。':drop?'おきにいり いがいの ふるい しゃしんが '+drop+'まい へるよ。':''
  scene('preview67','<span>しゃしんの プレビュー</span><span id="previewNotice69" role="status"'+(warning?'':' hidden')+'>'+warning+'</span>',
- btn('← もどる','cancelSnap67()')+(full?btn('アルバムを みる','fullAlbum70()',true):btn('📷 このまま とる','saveSnap67()',true)))
+ btn('← もどる','cancelSnap67()')+(full?btn('アルバムを みる','fullAlbum70()',true):btn('このまま とる','saveSnap67()',true)))
  if(warning)canvas.closest('#trip38').classList.add('photoNotice69')
  canvas.setAttribute('aria-label','アルバムに のこる しゃしん')
  canvas.setAttribute('role','img')
@@ -8393,4 +8522,65 @@ return {zoom(el){let wide=el.parentNode.classList.toggle("wide57");el.setAttribu
 
 for(let k of db.kids)if(k.introSeen===undefined)k.introSeen=true
 if(!db.kids.length)db.kids.push({introSeen:false,name:'こども1',coins:40,levels:Array(6).fill(1),stats:subs.map(()=>[0,0]),...newHouse()});loadKid(db.n);showWelcome();requestAnimationFrame(frame)
+// Mobile rotation sends resize and visualViewport events at different times.
+// Re-read the visible geometry, including the delayed Safari updates, without rebuilding the game.
+const View109=(()=>{
+ const root=document.documentElement,stage=document.querySelector('main'),canvas=$('c');
+ let dimensions='',frameId=0,checks=[],pressed=null,staleClick=false;
+ const precise=n=>Math.round(n*100)/100;
+ function geometry(){
+  const v=window.visualViewport;
+  // Keep native pinch zoom available. Do not continually resize the app to a zoomed window.
+  const normal=v&&Math.abs(v.scale-1)<.015&&v.width>0&&v.height>0;
+  return normal?[precise(v.width),precise(v.height),precise(v.pageLeft),precise(v.pageTop)]:
+   [root.clientWidth,root.clientHeight,0,0];
+ }
+ function cancel(){
+  const held=pressed;
+  if(held)staleClick=true;
+  pressed=null;
+  const pointer=held?.id??drag?.id;
+  cancelTouch();
+  if(pointer!=null)for(const el of [canvas,...(held?.path||[])]){
+   if(el?.hasPointerCapture?.(pointer))try{el.releasePointerCapture(pointer)}catch(_){}
+  }
+  Lane.cancelHeld88();
+ }
+ function sync(){
+  frameId=0;
+  const [w,h,x,y]=geometry(),key=[w,h,x,y].join('/');
+  if(!w||!h||key===dimensions)return;
+  cancel();dimensions=key;
+  root.style.setProperty('--view-w109',w+'px');
+  root.style.setProperty('--view-h109',h+'px');
+  root.style.setProperty('--view-x109',x+'px');
+  root.style.setProperty('--view-y109',y+'px');
+  // Read after the new CSS geometry is committed; no saved coordinates across rotations.
+  stage.getBoundingClientRect();canvas.getBoundingClientRect();
+  sides27();pointGuide();
+ }
+ function queue(){if(!frameId)frameId=requestAnimationFrame(sync)}
+ function settle(){
+  cancel();queue();
+  checks.forEach(clearTimeout);
+  checks=[70,180,360,650].map(t=>setTimeout(queue,t));
+ }
+ window.addEventListener('resize',queue);
+ window.addEventListener('orientationchange',settle);
+ window.screen.orientation?.addEventListener('change',settle);
+ window.visualViewport?.addEventListener('resize',queue);
+ window.visualViewport?.addEventListener('scroll',queue);
+ window.addEventListener('pageshow',settle);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)settle()});
+ // Prevent a finger that was down before rotation from activating the newly positioned control.
+ document.addEventListener('pointerdown',e=>{if(e.isPrimary){pressed={id:e.pointerId,path:e.composedPath()};staleClick=false}},true);
+ document.addEventListener('pointerup',e=>{if(e.isPrimary)pressed=null},true);
+ document.addEventListener('pointercancel',e=>{if(e.isPrimary){pressed=null;staleClick=true}},true);
+ document.addEventListener('click',e=>{
+  if(staleClick&&(e.detail!==0||e.pointerType)){staleClick=false;e.preventDefault();e.stopImmediatePropagation()}
+ },true);
+ sync();
+ return {sync,geometry};
+})();
+
 </script></html>
