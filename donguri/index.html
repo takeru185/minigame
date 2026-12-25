@@ -4,7 +4,42 @@
 #trip38 .dock38{flex-wrap:wrap}
 #trip38 .dock38 button[onclick^="Trip38.chooseFrame64"]{min-height:42px}
 </style>
-<title>どんぐりの家 Ver.100</title><style>
+<title>どんぐりの家 Ver.105</title><style id="version104">
+ #welcome .version104{position:absolute;z-index:4;top:3%;left:2%;display:inline-flex;align-items:center;max-width:50%;padding:4px 9px;color:#fff7e1;background:#35543ce8;border:1px solid #fff4d0;border-radius:16px;box-shadow:0 2px 5px #25160755;font:bold clamp(12px,2.5vmin,17px)/1.25 system-ui;letter-spacing:.02em;pointer-events:none}
+ #panel .settingsVersion104{display:block;margin:0 auto 9px;padding:5px 9px;width:max-content;max-width:100%;border-radius:10px;background:#e6efd4;color:#37533a;font:bold clamp(13px,2.7vmin,18px)/1.3 system-ui}
+ </style><style id="tender104">
+ #panel .tender104{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 8px;margin:5px auto;padding:5px 8px;background:#fff4cf;border:1px solid #d5b87c;border-radius:10px;box-sizing:border-box;max-width:100%;color:#67411c;font-size:clamp(13px,2.7vmin,19px);line-height:1.25}
+ #panel .tender104>strong{font:inherit;font-weight:800;white-space:normal}
+ #panel .tender104 .tenderCoins104{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px;min-width:0;max-width:100%}
+ #panel .tender104 .yen.mini{display:inline-grid;place-items:center;flex:0 0 auto;box-sizing:border-box;width:clamp(27px,6.5vmin,42px);height:clamp(27px,6.5vmin,42px);padding:0;margin:0;border:2px double #9da49f;border-radius:50%;color:#484d49;background:radial-gradient(ellipse at 32% 20%,#fff,#c2ced3);font:bold clamp(11px,2.55vmin,17px)/1 system-ui;box-shadow:0 1px #898678;text-shadow:0 1px white}
+ #panel .tender104 .yen.y10{background:linear-gradient(135deg,#ffd2a2,#ce8045);border-color:#af642c;color:#753d21}
+ #panel .tender104 .yen.y5,#panel .tender104 .yen.y500{background:linear-gradient(135deg,#fff9b6,#f0bf57);border-color:#bd8c31;color:#835412}
+ #panel .tender104 .spent104{opacity:.48;text-decoration:line-through}
+ #panel .market .ticket .tender104{margin:5px 0 0;padding:5px 3px}
+ #panel #bake35 .paper35 .tender104{margin:3px auto;padding:3px 7px}
+ #panel .lesson .tender104{margin:4px auto;max-width:100%}
+ @media(orientation:landscape) and (max-height:440px){#panel .tender104{padding:3px 5px;margin:3px auto;gap:3px 5px}#panel .tender104 .yen.mini{width:27px;height:27px;font-size:11px}}
+ </style><style id="cash103">
+ #panel .market .cashTray103{padding:6px 8px 8px;box-sizing:border-box;min-width:0}
+ #panel .market .cashCoins103{display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-start;align-items:center;gap:5px;min-height:34px;max-height:124px;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;padding:3px;overscroll-behavior:contain}
+ #panel .market .cashCoins103:empty{display:none}
+ #panel .market .cashCoins103 .yen.mini,#panel .market .cashHint103 .yen.mini{flex:0 0 auto;box-sizing:border-box;width:clamp(31px,7.4vmin,44px);height:clamp(31px,7.4vmin,44px);font-size:clamp(12px,2.9vmin,18px);margin:0;border-width:2px;box-shadow:0 1px #898678}
+ #panel .market .cashTotal103{display:block;margin:3px auto 0;font-size:clamp(15px,3.2vmin,24px);font-weight:900;color:#61391b}
+ #panel .market .cashHint103{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px;max-width:100%;box-sizing:border-box}
+ @media(orientation:landscape) and (max-height:500px){#panel .market .cashCoins103{max-height:84px;gap:4px}}
+ </style><style>
+#g44 .edition102{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1vmin;margin:0 auto 1.3vmin;max-width:580px}
+#panel #g44 .edition102 button{padding:.45em .6em;font-weight:800}
+#g44 .edition102 small{display:block;font-size:.75em}
+#g44 .series102{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1vmin;max-width:720px;margin:0 auto}
+#panel #g44 .series102 button{padding:.4em .1em;font-size:.92em}
+#g44 .stalls44 .stall44 span{line-height:1.16}
+#g44 .edit45{box-sizing:border-box}
+@media(orientation:landscape){#g44 .edit45{flex-wrap:nowrap;gap:1.6vmin;padding:.5vmin}#g44 .board45{width:min(41%,52vh);flex:none}#g44 .side45{flex:1;width:auto;min-width:0}#g44 .choices45{max-height:40vh}#g44 .choices45 button{font-size:clamp(10px,2.8vmin,14px)}}
+@media(orientation:portrait){#g44 .side45{width:100%;max-width:100%}}
+@media(orientation:landscape) and (max-height:480px){#g44 .stalls44{gap:.8vmin;margin-bottom:1.3vmin}#g44 .stalls44 .stall44 img{height:34vmin}#g44 .edition102{margin-bottom:1vmin}#g44 .grid44{margin-top:1vmin;margin-bottom:1.3vmin}#g44 .edition102 small{display:inline;margin-left:.5em}}
+@media(max-aspect-ratio:9/10){#g44 .series102{grid-template-columns:repeat(2,minmax(0,1fr))}#g44 .stalls44 .stall44 img{height:24vh}}
+</style><style>#panel .cards19 .bulk101{display:grid;gap:.4em;max-width:440px;margin:.7em auto}.bulk101>div{display:grid;grid-template-columns:1fr 1.3fr 1.7fr;align-items:center;gap:.4em;padding:.4em .65em;border-radius:.65em;background:#f6e1ba}.bulk101>div strong{text-align:right;color:#815218}.bulkGain101{font-size:1.5em;color:#906022}.drawBack101{background:linear-gradient(135deg,#385d49,#203d31);color:#fff8dc;border:3px solid #d7af68;display:grid!important;place-content:center;gap:.3em}.drawBack101 strong{font-size:2.7em}@media(orientation:landscape){#panel .cards19 .bulk101{grid-template-columns:repeat(2,minmax(0,1fr));max-width:96%;gap:.35em}.bulk101>div{padding:.32em .45em;grid-template-columns:.8fr 1.05fr 1.5fr;font-size:.86em}.bulk101+p{margin:.65em auto}.bulkGain101+p{margin:.5em auto}}</style><style>
 .coinIcon100{display:inline-flex!important;align-items:center;justify-content:center;vertical-align:-.22em;width:1.35em;height:1.35em;line-height:1;flex:none;margin:0;padding:0}
 .coinIcon100>svg{display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;flex:none}
 </style><style>#panel>article:has(#tryRoom63){width:min(94vw,870px);padding:clamp(7px,1.6vmin,16px)}
@@ -641,7 +676,7 @@ input{-webkit-user-select:text;user-select:text;font-size:max(16px,2.5vmin)}
 #panel #ex56 .wide57{flex-direction:column}
 #panel #ex56 .wide57 button.zoom57{width:100%}
 @media(max-width:680px){#panel #ex56 .detail56 button.zoom57{margin:auto;width:90%}#panel #ex56 .wide57 button.zoom57{width:100%}}
-</style><main><noscript>ダウンロードしてブラウザで開いてください。</noscript><canvas id=c width=1200 height=820></canvas><aside aria-label="おうちのメニュー" id=topbar></aside><footer aria-label="あそびかた" id=bar></footer><section id=panel></section><nav class="roomrail27" id="left27" aria-label="おへやへ いどう・ひだり" hidden></nav><nav class="roomrail27" id="right27" aria-label="おへやへ いどう・みぎ" hidden></nav><div id=toast role=status aria-live=polite></div><div id=warn></div><button id="artRetry58" type="button" onclick="retryArt58()" hidden>絵を もういちど よみこむ</button><div id="welcome"><div class="splash"><div id="music53"><button id="listen53" aria-expanded="false" onclick="Bgm53.toggle()">♪ BGM</button><div id="levels53" hidden></div></div><img alt="どんぐりの家" src="v57/a2ab4f9c47a1d161d9b3.jpeg"><div id="loading">よみこみちゅう…</div><div id="launch" hidden></div></div></div><div id="coach" hidden></div><div id="finger" aria-hidden="true" hidden>👆</div></main>
+</style><main><noscript>ダウンロードしてブラウザで開いてください。</noscript><canvas id=c width=1200 height=820></canvas><aside aria-label="おうちのメニュー" id=topbar></aside><footer aria-label="あそびかた" id=bar></footer><section id=panel></section><nav class="roomrail27" id="left27" aria-label="おへやへ いどう・ひだり" hidden></nav><nav class="roomrail27" id="right27" aria-label="おへやへ いどう・みぎ" hidden></nav><div id=toast role=status aria-live=polite></div><div id=warn></div><button id="artRetry58" type="button" onclick="retryArt58()" hidden>絵を もういちど よみこむ</button><div id="welcome"><div class="splash"><small id="titleVersion104" class="version104" aria-label="ゲームのバージョン"></small><div id="music53"><button id="listen53" aria-expanded="false" onclick="Bgm53.toggle()">♪ BGM</button><div id="levels53" hidden></div></div><img alt="どんぐりの家" src="v57/a2ab4f9c47a1d161d9b3.jpeg"><div id="loading">よみこみちゅう…</div><div id="launch" hidden></div></div></div><div id="coach" hidden></div><div id="finger" aria-hidden="true" hidden>👆</div></main>
 <style>
 #panel .shopHint64{display:grid;gap:4px;margin:.55em auto;padding:.48em .55em;border:2px dashed #b19459;border-radius:12px;background:#fff9e7;color:#49331d;font-size:clamp(13px,2.45vmin,18px);line-height:1.28;overflow-wrap:anywhere}
 #panel .shopHint64 b{display:inline;margin:0;padding:0;background:none;color:inherit;border:0;box-shadow:none;font:inherit;font-weight:700}
@@ -1167,7 +1202,7 @@ function readBackup(data){
  let cells=new Set()
  let things=arr(a.things,o=>{
  let f={id:item(o.id,true),x:num(o.x,0,9),z:num(o.z,0,5),a:num(o.a,0,3),off:!!o.off},[w,h]=!z.spa24&&f.id===22?(f.a%2?[1,2]:[2,1]):!z.spa25&&isTub(f.id)?[4,2]:size(f)
- if(f.id===274&&Number.isInteger(o.track50)&&o.track50>=0&&o.track50<4)f.track50=o.track50;if(f.id===257&&o.slots45)f.slots45=arr(o.slots45,i=>num(i,-1,27),7);if(o.teddy===true&&bed43(f))f.teddy=true; if(isTub(f.id)&&o.floats){f.floats=arr(o.floats,n=>num(n,0,11));check(f.floats.length<=4&&new Set(f.floats).size===f.floats.length)}
+ if(f.id===274&&Number.isInteger(o.track50)&&o.track50>=0&&o.track50<4)f.track50=o.track50;if(f.id===257&&o.slots45)f.slots45=arr(o.slots45,i=>num(i,-1,55),7);if(o.teddy===true&&bed43(f))f.teddy=true; if(isTub(f.id)&&o.floats){f.floats=arr(o.floats,n=>num(n,0,11));check(f.floats.length<=4&&new Set(f.floats).size===f.floats.length)}
  for(let x=f.x;x<f.x+w;x++)for(let y=f.z;y<f.z+h;y++){let c=x+10*y;check(x<10&&y<6&&!cells.has(c));cells.add(c)}
  return f})
  return {light51:num(a.light51??1,0,3),air51:!!a.air51,cover51:!!a.cover51,paper47:z.paper47.includes(a.paper47)?a.paper47:-1,deck47:z.deck47.includes(a.deck47)?a.deck47:-1,painting:a.painting==null?undefined:{id:num(a.painting.id,0,299),frame:num(a.painting.frame,0,3),side:num(a.painting.side??0,0,2)},title:a.kind===4?name28(a.title):"",symbol:a.symbol==null?undefined:num(a.symbol,0,symbols28.length-1),kind:a.kind===undefined?undefined:num(a.kind,0,5),wall:num(a.wall,0,2),rug:num(a.rug,-1,2),things}})
@@ -1343,7 +1378,7 @@ function clearRoom22(confirm=false){
 function hideRug(){if(!edit)return;r.rug=-1;sel=null;home()}
 function bag(){
  let order=[[1,6,3,21,23,24],[228,2,9,16,3,32,31],[22,211,212,213,214,215,216,217,218,39,40],[25,39],[],[219,220,221,222,223,224,225,226,227,202,203,204,205,206,207,208,209,210]][r.kind??0]
- let ids=[...new Set(p.bag)].filter(i=>i<229||i>256).filter(i=>r.kind===5||!isYard23(i))
+ let ids=[...new Set(p.bag)].filter(i=>!isGachaToy102(i)).filter(i=>r.kind===5||!isYard23(i))
  let first=ids.filter(i=>order.includes(i)).sort((a,b)=>order.indexOf(a)-order.indexOf(b))
  let rest=[...ids.filter(i=>!first.includes(i)),...(r.kind===5?[]:p.walls.map(i=>i*7+4)),...p.rugs.map(i=>i*7+5)]
  let list=a=>grid(a.map(i=>tile(i,'place')).join(''))
@@ -1395,7 +1430,7 @@ function heading(s){return '<header>'+wallet()+'<strong>'+s+'</strong><button ar
 function modal(s,h){requestAnimationFrame(previews);$('panel').innerHTML='<article role="dialog" aria-modal="true">'+heading(s)+h+'</article>'}
 
 function families(){modal('だれのおうち？','<div>♪ BGM の おんりょう<div id="inside53">'+Bgm53.buttons()+'</div></div>'+B('🌳 タイトルへ','showWelcome()')+' '+B('📖 あそびかた','lessonsMenu()')+B('もっている かぶ','Exchange56.port()')+grid(db.kids.map((k,i)=>B('🏠 '+safe(k.name), 'loadKid('+i+')',p===k?'on':'')).join('')+B('＋ つくる','kid()')))}
-function settings(){modal('おうちの人へ','<input id=nm maxlength=8 value="'+safe(p.name)+'"> 名前<p>基本レベルを変えると、教科別の難易度を設定し直します。</p><select id=lev><option value=0>いまの設定を保つ</option>'+['3〜4歳','5〜6歳','小学1〜2年','小学3〜4年','小学5〜6年'].map((s,i)=>'<option value='+(i+1)+'>'+s+'</option>').join('')+'</select> '+B('保存する','config()','on')+codeUI24()+grid(subs.map((s,i)=>'<div>'+s+'　Lv.'+p.levels[i]+'<small>初回正解 '+p.stats[i].join(' / ')+' 問</small></div>').join(''))+'<small>5問中4問以上で1段階アップ、1問以下で1段階ダウン。自動保存はこのブラウザ内のみです。</small><div class=records><small>この子の記録を別の端末や次の版に移せます。設定を変えたら先に保存してください。</small><p>'+B('記録を書き出す','backup()')+' '+B('記録を読み込む','this.nextElementSibling.click()')+'<input type=file hidden accept=".json,application/json" onchange="restoreFile(this.files[0]);this.value=null"></p></div>')}
+function settings(){modal('おうちの人へ','<small class="settingsVersion104">ゲームのバージョン '+gameVersion104()+'</small><input id=nm maxlength=8 value="'+safe(p.name)+'"> 名前<p>基本レベルを変えると、教科別の難易度を設定し直します。</p><select id=lev><option value=0>いまの設定を保つ</option>'+['3〜4歳','5〜6歳','小学1〜2年','小学3〜4年','小学5〜6年'].map((s,i)=>'<option value='+(i+1)+'>'+s+'</option>').join('')+'</select> '+B('保存する','config()','on')+codeUI24()+grid(subs.map((s,i)=>'<div>'+s+'　Lv.'+p.levels[i]+'<small>初回正解 '+p.stats[i].join(' / ')+' 問</small></div>').join(''))+'<small>5問中4問以上で1段階アップ、1問以下で1段階ダウン。自動保存はこのブラウザ内のみです。</small><div class=records><small>この子の記録を別の端末や次の版に移せます。設定を変えたら先に保存してください。</small><p>'+B('記録を書き出す','backup()')+' '+B('記録を読み込む','this.nextElementSibling.click()')+'<input type=file hidden accept=".json,application/json" onchange="restoreFile(this.files[0]);this.value=null"></p></div>')}
 function config(){p.name=safe($('nm').value.trim())||p.name;if(+$('lev').value){p.levels.fill(+$('lev').value)}home();if(!p.introSeen)showWelcome()}
 
 function expandRoom(){if(p.rooms.length>=roomLimit27)return note("おへやは 8つまでだよ");if(p.coins<500)return note('あと '+(500-p.coins)+' まい');p.coins-=500;p.rooms.push(fresh());enter(p.rooms.length-1);personalize28(room,true)}
@@ -2662,16 +2697,53 @@ const ids20=Array.from({length:titles.length},(_,i)=>i),points=()=>p.cardPoints|
 const missing=()=>ids20.filter(id=>!own()[id]&&available84(id)),valid=id=>Number.isInteger(id)&&id>=0&&id<titles.length
 const spare=id=>own()[id]-1,bank=()=>'<span class="bank20">✦ '+points()+' pt</span>',back20=()=>btn('📖 アルバム','album('+current+','+page+')')
 const jump=id=>'album('+Math.floor(id/50)+','+Math.floor(id%50/9)+')'
+// The friend exchange uses the whole available pool of that rarity, including cards already owned.
+function friendPool101(id){
+ return valid(id)?ids20.filter(to=>available84(to)&&rank(to)===rank(id)&&(to===id||own()[to]<Number.MAX_SAFE_INTEGER)):[]
+}
+function bulkPlan101(){
+ const rows=dupes().map(id=>[id,spare(id)]),by=ranks.map(()=>({n:0n,pt:0n}))
+ for(const [id,n] of rows){const x=by[rank(id)];x.n+=BigInt(n);x.pt+=BigInt(n)*BigInt(value20[rank(id)])}
+ const n=by.reduce((s,x)=>s+x.n,0n),gain=by.reduce((s,x)=>s+x.pt,0n)
+ return {rows,by,n,gain,ok:gain>0n&&BigInt(points())+gain<=BigInt(Number.MAX_SAFE_INTEGER)}
+}
+const fmt101=n=>n.toLocaleString('ja-JP')
+function bulkButton101(){
+ const q=bulkPlan101()
+ return !q.rows.length?'':row(btn('ダブりを まとめて ポイントに　＋'+fmt101(q.gain)+' pt','bulk101()','on'))
+}
 function exchange(){
  if(p.unsealing)return resume()
- let n=dupes().reduce((sum,id)=>sum+spare(id),0)
- panel('カードこうかん',row(bank()+'<strong>こうかん できる カード　'+n+'まい</strong>')+
- '<div class="kiosk20">'+btn('<span>🐿️</span>ともだちと こうかん<small>おなじ レアどで 1まいずつ</small>','friends()')+
- btn('<span>🎟️</span>ポイントに する<small>ダブった ぶんだけ</small>','browse(0)')+
- btn('<span>🎁</span>カードを もらう<small>ポイントで えらぼう</small>','browse(1)')+'</div>'+
+ const q=bulkPlan101()
+ panel('カードこうかん',row(bank()+'<strong>こうかん できる カード　'+fmt101(q.n)+'まい</strong>')+
+ '<div class="kiosk20">'+btn('<span>🐿️</span>ともだちと こうかん<small>おなじ レアどで ランダム</small>','friends()')+
+ btn('<span>🎟️</span>ポイントに する<small>1しゅるいずつ</small>','browse(0)')+
+ btn('<span>🎁</span>カードを もらう<small>ポイントで すきな カード</small>','browse(1)')+'</div>'+bulkButton101()+
  '<p>どの カードも 1まいは のこるよ。かざった カードも あんしん！</p>'+
  row(back20()+(street?.shop===8?btn('カードやさん','shop()'):''))+
- '<details><summary>こうかんの きまり</summary>'+ranks.map((s,i)=>s+'　1まい → '+value20[i]+' pt　／　'+cost20[i]+' pt → 1まい').join('<br>')+'</details>')
+ '<details><summary>こうかんの きまり</summary>ともだち：いま かえる パックの おなじ レアど すべてから ランダム。<br>もっている カードや わたした カードが かえってくる ことも あるよ。<br>ポイント：ほしい みしゅとく カードを えらべるよ。<br>'+ranks.map((s,i)=>s+'　1まい → '+value20[i]+' pt　／　'+cost20[i]+' pt → 1まい').join('<br>')+'</details>')
+}
+function bulk101(){
+ if(p.unsealing)return resume()
+ const q=bulkPlan101()
+ if(!q.rows.length)return exchange()
+ if(!q.ok)return panel('ポイントに する','<p>ポイントが いっぱいに なるよ。先に ポイントを つかおう。</p>'+row(btn('もどる','exchange()')))
+ panel('まとめて ポイントに する？',row(bank()+'<strong>ダブり '+fmt101(q.n)+'まい</strong>')+
+ '<div class="bulk101">'+q.by.map((x,i)=>x.n?'<div><b>'+ranks[i]+'</b><span>'+fmt101(x.n)+'まい</span><strong>＋'+fmt101(x.pt)+' pt</strong></div>':'').join('')+'</div>'+
+ '<p>それぞれ 1まいずつ のこすよ。おきにいりも かざった カードも そのまま！</p>'+
+ '<strong class="bulkGain101">＋'+fmt101(q.gain)+' pt</strong><p>こうかんご：'+fmt101(BigInt(points())+q.gain)+' pt</p>'+
+ row(btn('やめる','exchange()')+btn('まとめて ポイントに する','accept()','on')))
+ pending20={player:p,bulk101:true,rows:q.rows,points101:points(),gain101:q.gain}
+}
+function bulkAccept101(q){
+ const now=bulkPlan101()
+ if(!now.ok||points()!==q.points101||now.gain!==q.gain101||JSON.stringify(now.rows)!==JSON.stringify(q.rows))return bulk101()
+ const old=points(),a=own()
+ for(const [id] of now.rows)a[id]=1
+ p.cardPoints=old+Number(now.gain)
+ if(!save()){for(const [id,n] of now.rows)a[id]=n+1;p.cardPoints=old;return panel('ほぞんできなかったよ','<p>カードと ポイントは そのままだよ。</p>'+row(btn('もどる','exchange()')))}
+ bell(9)
+ panel('＋'+fmt101(now.gain)+' pt もらったよ！',row(bank())+'<p>'+fmt101(now.n)+'まいを ポイントに したよ。<br>それぞれ 1まいずつ のこったよ！</p>'+row(btn('ほしい カード','browse(1)','on')+btn('こうかんへ','exchange()')))
 }
 function browse(mode,k=-1,j=0){
  if(mode!==2&&p.unsealing)return resume()
@@ -2686,7 +2758,7 @@ function browse(mode,k=-1,j=0){
  }).join('')
  if(mode===1&&k>=3&&!unlocked84())return panel('ほしい カード',nav+progress84()+row(btn('カードやさんへ','visit()','on')+btn('こうかんへ','exchange()')))
  let info=['まだ ダブりが ないよ','ここは ぜんぶ あつめたよ！','カードを ひらいて ♡ を おしてね'][mode]
- panel(['ポイントに する','ほしい カード','♥ おきにいり'][mode],nav+(tiles?'<div class="shelf20">'+tiles+'</div>':'<p>'+info+'</p>')+
+ panel(['ポイントに する','ほしい カード','♥ おきにいり'][mode],nav+(mode===0?bulkButton101():'')+(tiles?'<div class="shelf20">'+tiles+'</div>':'<p>'+info+'</p>')+
  row((pages>1?btn('◀',call(k,(j+pages-1)%pages))+ '<b>'+(j+1)+' / '+pages+'</b>'+btn('▶',call(k,(j+1)%pages)):'')+(mode===2?back20():btn('こうかんへ','exchange()'))))
 }
 function give(id,k=-1,j=0){
@@ -2716,27 +2788,34 @@ function want(to,k=-1,j=0,fromBook=false){
  if(rest>=0)pending20={player:p,to}
 }
 function offers(){
- let left=dupes(),right=missing(),pairs=[]
- for(let id of left){
- let to=right.find(v=>rank(v)===rank(id)&&Math.floor(v/50)===Math.floor(id/50))??right.find(v=>rank(v)===rank(id))
- if(to===undefined)continue
- pairs.push([id,to]);right.splice(right.indexOf(to),1)
- }
- return pairs
+ return dupes().filter(id=>friendPool101(id).length>0)
 }
 function friends(j=0){
  if(p.unsealing)return resume()
  let list=offers()
- if(!list.length)return panel('ともだちと こうかん','<p>🐿️　いまは おなじ レアどで こうかん できる カードが ないよ。</p>'+row(btn('ポイントに する','browse(0)')+btn('もどる','exchange()')))
+ if(!list.length)return panel('ともだちと こうかん','<p>🐿️　いまは こうかん できる ダブりカードが ないよ。</p>'+row(btn('ポイントに する','browse(0)')+btn('もどる','exchange()')))
  j=clamp(j,0,list.length-1)
- let [id,to]=list[j],name=['🐿️ りす','🐧 ペンギン','🦉 ふくろう','🐰 うさぎ','🦕 きょうりゅう','🐻 くま'][Math.floor(to/50)]
- panel(name+' の おさそい','<strong>「1まいずつ こうかん しよう！」</strong><div class="pair20"><div>わたす'+card(id)+'<small>'+titles[id]+'<br>'+own()[id]+'まい → '+spare(id)+'まい</small></div><b>⇄</b><div>もらう'+secret43(to)+'<small>'+series[Math.floor(to/50)]+'<br>あたらしい カード！</small></div></div>'+
- row(btn('もどる','exchange()')+(list.length>1?btn('ほかの おさそい','friends('+((j+1)%list.length)+')'):'')+btn('こうかん する','accept()','on')))
- pending20={player:p,id,to,n:1}
+ let id=list[j],v=rank(id),pool=friendPool101(id)
+ panel('ともだちと こうかん','<strong>「1まいずつ こうかん しよう！」</strong><div class="pair20"><div>わたす'+card(id)+'<small>'+titles[id]+'<br>'+own()[id]+'まい → '+spare(id)+'まい</small></div><b>⇄</b><div>もらう<span class="tc19 drawBack101" aria-label="ランダムな カード"><strong>？</strong><b>'+ranks[v]+'</b></span><small>'+pool.length+'しゅるいから ランダム<br>ダブる ことも あるよ</small></div></div>'+
+ row(btn('もどる','exchange()')+(list.length>1?btn('ほかの カード','friends('+((j+1)%list.length)+')'):'')+btn('こうかん する','accept()','on')))
+ pending20={player:p,id,friend101:true}
+}
+function friendAccept101(q){
+ const id=q.id
+ if(!valid(id)||spare(id)<1)return exchange()
+ const pool=friendPool101(id)
+ if(!pool.length)return exchange()
+ const to=pool[Math.floor(Math.random()*pool.length)],a=own(),before=a[to],fresh=!before,from=a[id]
+ a[id]--;a[to]++
+ if(!save()){a[id]=from;a[to]=before;return panel('ほぞんできなかったよ','<p>カードは そのままだよ。</p>'+row(btn('もどる','exchange()')))}
+ bell(9)
+ panel('こうかん できたよ！','<div class="scene19 trade20">'+card(to,'deal19')+'<div class="side19"><strong>'+(fresh?'✨ NEW! あたらしい カード！':'もっている カードだったよ')+'</strong>'+titles[to]+'<small>いま '+a[to]+'まい</small>'+bank()+btn('カードを みる','detail('+to+')','on')+btn('アルバムへ',jump(to))+(offers().length?btn('もういちど','friends()'):'')+btn('こうかんへ','exchange()')+'</div></div>')
 }
 function accept(){
  let q=pending20;pending20=null
- if(!q||q.player!==p||p.unsealing)return
+ if(!q||q.player!==p||p.unsealing||!document.querySelector('.cards19 [onclick="Cards.accept()"]'))return
+ if(q.bulk101)return bulkAccept101(q)
+ if(q.friend101)return friendAccept101(q)
  let {id,to,n,k,j}=q
  if(id!==undefined&&(!valid(id)||!Number.isInteger(n)||n<1||spare(id)<n))return exchange()
  if(to!==undefined&&(!valid(to)||!available84(to)||own()[to]|| (id!==undefined?rank(id)!==rank(to):points()<cost20[rank(to)])))return exchange()
@@ -2814,7 +2893,7 @@ function stall(x){
  rect(-175,550,350,24,'#b56d39');rect(-185,574,370,16,'#794225')
  g.restore()
 }
-return {arrival84,hit31,wall30,hang30,painting30,scene29,exchange,browse,confirm20,give,want,friends,accept,favorite,display,frameCard,shop,offer,buy,resume,tear,next,result,album,flip,detail,visit,stall,rank,roll,draw,titles}
+return {arrival84,hit31,wall30,hang30,painting30,scene29,exchange,browse,confirm20,give,want,friends,bulk101,accept,favorite,display,frameCard,shop,offer,buy,resume,tear,next,result,album,flip,detail,visit,stall,rank,roll,draw,titles}
 })()
 
 
@@ -2943,12 +3022,17 @@ function checkout(){
  q.stage=q.lv<3?'pay':'sum';q.options=shuffle([q.total,q.total+(q.lv===5?9:10),q.total>(q.lv===5?19:20)?q.total-(q.lv===5?19:20):q.total+30])
  q.error='';q.hints=0;q.shopHelp64=false;register()
 }
-function money(n,button=false){return button?B(n,'addCash('+n+')','yen y'+n):'<span class="yen mini y'+n+'">'+n+'</span>'}
+function money(n,button=false){return button?B(n,'addCash('+n+')','yen y'+n):'<span class="yen mini y'+n+'" role="img" aria-label="'+n+'円玉">'+n+'</span>'}
+function cashCoins103(cash){return cash.map(n=>money(n)).join('')}
+function tender104(amount,coins=splitCash(amount),label='おあずかり'){return '<div class="tender104"><strong>'+label+' '+amount+'円</strong><div class="tenderCoins104" aria-label="'+label+'の おかね">'+cashCoins103(coins)+'</div></div>'}
+function studyTender104(h){return h?.kind==='change'?tender104(100,Array(10).fill(10),'もっている おかね'):''}
+function studyChangeHint104(price){return '<div class="tender104"><strong>ねだんの ぶんを とろう</strong><div class="tenderCoins104">'+Array.from({length:10},(_,i)=>i<price/10?'<span class="yen mini y10 spent104" role="img" aria-label="つかった 10円玉">10</span>':money(10)).join('')+'</div></div>'}
+function cashTray103(cash,sum){return '<div class="tray cashTray103"><div class="cashCoins103" aria-label="ならべた おかね">'+cashCoins103(cash)+'</div><strong class="cashTotal103" aria-live="polite">ごうけい '+sum+'円</strong></div>'}
 function denom(q){return q.lv===1?[10,50]:q.lv===2?[10,50,100]:q.lv<5?[10,50,100,500]:[1,5,10,50,100,500]}
 function splitCash(n){let a=[];for(let v of [500,100,50,10,5,1])while(n>=v){a.push(v);n-=v}return a}
 function receipt(q){
  let lines=q.needs.map(v=>{let cost=unitPrice(q.lv,v.id);return '<div class="line"><span>'+foodPic(foodIndex52(v.id))+produce[v.id]+'</span><span>'+cost+'円 × '+v.goal+'</span></div>'}).join('')
- return '<div class="ticket">🧺 '+(q.free52?'しょくざい':recipes[q.j].name)+lines+'<p>ごうけい　'+(q.stage==='sum'?'？':q.total)+'円</p>'+(q.lv===1?splitCash(q.total).map(n=>money(n)).join(''):'')+(q.lv>=4&&q.stage!=='sum'?'<small>おあずかり　'+q.tender+'円</small>':'')+(q.stage==='paid'?'<p>おつり　'+(q.lv>=4?q.tender-q.total:0)+'円</p>':'')+'</div>'
+ return '<div class="ticket">🧺 '+(q.free52?'しょくざい':recipes[q.j].name)+lines+'<p>ごうけい　'+(q.stage==='sum'?'？':q.total)+'円</p>'+(q.lv===1?splitCash(q.total).map(n=>money(n)).join(''):'')+(q.lv>=4&&q.stage!=='sum'?tender104(q.tender):'')+(q.stage==='paid'?'<p>おつり　'+(q.lv>=4?q.tender-q.total:0)+'円</p>':'')+'</div>'
 }
 function hintPieces64(content){return '<div class="hintPieces64">'+content+'</div>'}
 function hintPiece64(content){return '<span class="hintPiece64">'+content+'</span>'}
@@ -2956,7 +3040,7 @@ function hintCoin64(n){return '<span class="hintCoin64">'+n+'</span>'}
 function hintBox64(message,pictures){return '<div class="shopHint64"><b>💡 えで かんがえよう</b>'+pictures+'<span>'+message+'</span></div>'}
 function quizShopHint64(h){
  if(h.kind==='change'){
-  return hintBox64('10円を ひとつずつ、パンの ねだんの ぶんだけ とってみよう。',hintPieces64(hintPiece64('さいふ 100円')+hintCoin64(10).repeat(10))+hintPieces64(hintPiece64('🍞 パン '+h.price+'円')+'<b>→ おつり ？</b>'))
+  return hintBox64('10円を ひとつずつ、パンの ねだんの ぶんだけ とってみよう。',studyChangeHint104(h.price)+hintPieces64(hintPiece64('🍞 パン '+h.price+'円')+'<b>→ おつり ？</b>'))
  }
  if(h.kind==='unit'){
   return hintBox64('りんご 1この ねだんを、こすうの ぶんだけ たそう。',hintPieces64(hintPiece64('🍎 '+h.price+'円').repeat(h.count)+'<b>→ ぜんぶで ？</b>'))
@@ -2972,8 +3056,8 @@ function registerShopHint64(q){
   }).join('')
   return hintBox64('しなものごとに ねだんを だして、ぜんぶ たそう。',hintPieces64(pictures+'<b>→ ぜんぶで ？</b>'))
  }
- let chosen=[...new Set(q.cash)].map(n=>hintCoin64(n)+(q.cash.filter(x=>x===n).length>1?'×'+q.cash.filter(x=>x===n).length:'')).join(' ')
- let picked=hintPieces64(hintPiece64(chosen?'おいた おかね':'おいた おかねは まだ ないよ')+chosen)
+ let chosen=cashCoins103(q.cash)
+ let picked=hintPieces64(hintPiece64(chosen?'おいた おかね':'おいた おかねは まだ ないよ')+(chosen?'<span class="cashHint103">'+chosen+'</span>':''))
  if(q.stage==='change'){
   let formula=hintPiece64('あずかった '+q.tender+'円')+'<b>−</b>'+hintPiece64('かいもの '+q.total+'円')+'<b>→ おつり ？</b>'
   return hintBox64('あずかった おかねから、かいものの ねだんを ひこう。',hintPieces64(formula)+picked)
@@ -2990,10 +3074,10 @@ function register(){if(recipeGame.loose&&recipeGame.stage==='paid')return;
  }else{
  let change=q.stage==='change',sum=q.cash.reduce((a,b)=>a+b,0)
  let task=change?q.tender+'円 はらったよ<br>おつりは いくら？':q.lv===1?'おてほんと おなじ おかねを<br>ならべよう':q.total+'円 ぴったり はらおう'
- ui='<div class="task">'+task+'</div><div class="coins">'+denom(q).map(n=>money(n,true)).join('')+'</div><div class="tray">'+(q.cash.length?[...new Set(q.cash)].map(n=>money(n)+'×'+q.cash.filter(x=>x===n).length).join(' ')+'　':'')+sum+'円</div>'+B('↶ もどす','removeCash()')+' '+B(change?'これが おつり！':'はらう','payCash()','on')
+ ui='<div class="task">'+task+'</div><div class="coins">'+denom(q).map(n=>money(n,true)).join('')+'</div>'+cashTray103(q.cash,sum)+B('↶ もどす','removeCash()')+' '+B(change?'これが おつり！':'はらう','payCash()','on')
  }
  let actions=q.stage==='paid'?'':B('← かご','backToBasket()')+' '+B('💡 ヒント','cashHint()')
- market(shopName()+'　・　おかいけい','<div class="till">'+receipt(q)+'<div>'+ui+'</div></div><div class="msg" aria-live="polite">'+(q.error||'れんしゅうの おかねだよ。おへやのコインは へらないよ')+'</div>'+(q.stage!=='paid'&&q.shopHelp64?registerShopHint64(q):'')+actions)
+ market(shopName()+'　・　おかいけい','<div class="till">'+receipt(q)+'<div>'+ui+'</div></div><div class="msg" aria-live="polite">'+(q.error||(q.stage==='sum'?'ねだんを あわせて みよう。':q.stage==='paid'?'ありがとう！':q.stage==='change'?'おつりの おかねを ならべよう。':'おかねを ひとつずつ ならべよう。'))+'</div>'+(q.stage!=='paid'&&q.shopHelp64?registerShopHint64(q):'')+actions)
 }
 function backToBasket(){if(recipeGame.free52)return Kitchen52.undoBack();recipeGame.stage=null;drawKitchen('かごを たしかめよう')}
 function answerSum(n){
@@ -3007,7 +3091,7 @@ function addCash(n){
  let q=recipeGame;if(!['pay','change'].includes(q.stage)||!denom(q).includes(n))return
  let rest=cashTarget(q)-q.cash.reduce((a,b)=>a+b,0)
  if(n>rest){q.error=rest?'それだと おおすぎるよ。ちいさい おかねを えらぼう':'ぴったり そろっているよ！';q.shopHelp64=true;bell(-5)}
- else{q.cash.push(n);q.error='';bell(3+q.cash.length%6)}register()
+ else{q.cash.push(n);q.error='';bell(3+q.cash.length%6)}register();const tray=document.querySelector('#panel .cashCoins103');if(tray)tray.scrollTop=tray.scrollHeight
 }
 function removeCash(){recipeGame.cash.pop();recipeGame.error='';register()}
 function payCash(){
@@ -3359,7 +3443,7 @@ function buy(id){if(retiredFurniture89.has(id)||isCar42(id)||id>=275&&id<=278)re
 function decorate(){moves=[];priorLayout=layout();edit=true;sel=null;home();note('かぐを えらんで、みどりの しるしを タッチ！')}
 function finishEdit(){if(drag)return;Home48.step([],0,0);let first=!p.arranged&&priorLayout!==layout();if(first)p.arranged=true;animals.forEach(seat);edit=false;sel=null;home();if(first){bell(10);if(journey().every(Boolean))journal();else note('⭐ もようがえ できたね！')}}
 
-function place(id){if(retiredFurniture89.has(id)||id>=229&&id<=256)return;if(isYard23(id)&&r.kind!==5)return note('おにわに おいてね');if((isTub(id)||isSpa24(id))&&r.kind!==2)return note('おふろばに おいてね');moves=[];if(!edit)priorLayout=layout();let k=id%7;sel=null;edit=true;if(!extras[id]&&(k===4||k===5)){r[k===4?'wall':'rug']=Math.floor(id/7);if(k===4)r.paper47=-1}else{let i=p.bag.indexOf(id);if(i<0)return;let o={id,a:0};for(let n=0;n<60;n++){let j=(n+(isMini44(id)?(id>=253?13:43):id===228?13:isCar42(id)?13:isTub(id)?12:toyIds.includes(id)?52:id>=31?0:25))%60;o.x=j%10;o.z=Math.floor(j/10);if(fits(o)){p.bag.splice(i,1);r.things.push(o);sel=o;break}}if(!sel)note('あきが ないので もちものに しまったよ');else if(id>=31)note('おく ばしょを えらんで「できた」')}home()}
+function place(id){if(retiredFurniture89.has(id)||isGachaToy102(id))return;if(isYard23(id)&&r.kind!==5)return note('おにわに おいてね');if((isTub(id)||isSpa24(id))&&r.kind!==2)return note('おふろばに おいてね');moves=[];if(!edit)priorLayout=layout();let k=id%7;sel=null;edit=true;if(!extras[id]&&(k===4||k===5)){r[k===4?'wall':'rug']=Math.floor(id/7);if(k===4)r.paper47=-1}else{let i=p.bag.indexOf(id);if(i<0)return;let o={id,a:0};for(let n=0;n<60;n++){let j=(n+(isMini44(id)?(id>=253?13:43):id===228?13:isCar42(id)?13:isTub(id)?12:toyIds.includes(id)?52:id>=31?0:25))%60;o.x=j%10;o.z=Math.floor(j/10);if(fits(o)){p.bag.splice(i,1);r.things.push(o);sel=o;break}}if(!sel)note('あきが ないので もちものに しまったよ');else if(id>=31)note('おく ばしょを えらんで「できた」')}home()}
 function putAway(){
  if(!sel||drag)return
  let i=r.things.indexOf(sel);if(i<0)return
@@ -3377,7 +3461,7 @@ function rotate(){
  if(!fits(next,sel))return note('ひろいところで まわしてね')
  rememberMove(sel);sel.a=next.a;save();hud()
 }
-function size(o){if(new48(o.id))return extras[o.id].grid;if(isMini44(o.id))return o.id>=253?[3,1]:[1,1];if(o.id===228)return o.a%2?[2,4]:[4,2];if(isTub(o.id)||isSpa24(o.id)||isYard23(o.id))return [extras[o.id].cells,extras[o.id].depth];if(o.id===25)return [1,1];if(o.id>=31&&o.id<=42){let cells=extras[o.id].cells;return o.a%2?[1,cells]:[cells,1]}if(o.id>=28)return [1,1];if(o.id===23)return [1,1];if(o.id===24)return o.a%2?[1,3]:[3,1];if(extras[o.id])return o.a%2?[1,2]:[2,1];let a=[[1,1],[2,1],[2,2],[1,1],[1,1],[1,1],[2,1]][o.id%7];return o.a%2?a.slice().reverse():a}
+function size(o){if(new48(o.id))return extras[o.id].grid;if(isMini44(o.id))return (o.id===257||gachaMedal102(gachaSlot102(o.id)))?[3,1]:[1,1];if(o.id===228)return o.a%2?[2,4]:[4,2];if(isTub(o.id)||isSpa24(o.id)||isYard23(o.id))return [extras[o.id].cells,extras[o.id].depth];if(o.id===25)return [1,1];if(o.id>=31&&o.id<=42){let cells=extras[o.id].cells;return o.a%2?[1,cells]:[cells,1]}if(o.id>=28)return [1,1];if(o.id===23)return [1,1];if(o.id===24)return o.a%2?[1,3]:[3,1];if(extras[o.id])return o.a%2?[1,2]:[2,1];let a=[[1,1],[2,1],[2,2],[1,1],[1,1],[1,1],[2,1]][o.id%7];return o.a%2?a.slice().reverse():a}
 
 function fits(o,exclude=o,targetRoom=r){let [w,d]=size(o);return o.x>=0&&o.z>=0&&o.x+w<=10&&o.z+d<=6&&!targetRoom.things.some(v=>{let [a,b]=size(v);return v!==exclude&&v.x<o.x+w&&v.x+a>o.x&&v.z<o.z+d&&v.z+b>o.z})}
 let g=ctx;
@@ -3409,36 +3493,56 @@ const fleet42=[
 const bedSheet43=sources.push('v57/47752918c06bf07cb350.webp')-1
 const doubleArt43=[bedSheet43,0,0,1536,1536*1078/1088]
 extras[228].views=[doubleArt43,doubleArt43]
-function isMini44(n){return Number.isInteger(n)&&n>=229&&n<=257}
+// Stable slot IDs: 0..23 and 24..27 are the original toys/medals.
+ // New toys occupy 28..51 and new medals 52..55, independent of the original case and card-frame IDs.
+function gachaSlot102(id){return Number.isInteger(id)?id>=229&&id<=256?id-229:id>=700&&id<=727?id-700+28:-1:-1}
+function gachaId102(i){return Number.isInteger(i)&&i>=0&&i<56?(i<28?229+i:700+i-28):-1}
+function gachaMedal102(i){return i>=24&&i<28||i>=52&&i<56}
+function gachaPrizeSlot102(k,j){return k<4?k*6+j:28+(k-4)*6+j}
+function gachaMedalSlot102(k){return k<4?24+k:52+k-4}
+function gachaSeries102(i){return i<24?Math.floor(i/6):i<28?i-24:i<52?4+Math.floor((i-28)/6):4+i-52}
+function isGachaToy102(id){return gachaSlot102(id)>=0}
+function isMini44(n){return n===257||isGachaToy102(n)}
 const G44=(()=>{
- const names=['もりの パンやさん','すやすや あかちゃん','どんぐり ミニカー','まほうの スノードーム']
- const short=['パンやさん','あかちゃん','ミニカー','スノードーム']
- const hue=['#ce5a46','#38769d','#32775e','#86559a']
- const toys=['くまさんパン','うさぎの クリームパン','いちごの デニッシュ','チョココロネ','クロワッサンの かご','やきたてパンの たな','おつきさまの うさぎ','はちみつの くま','きのこの リス','けいとの ねこ','おはなの ひよこ','くもの こぎつね','いちごミルクワゴン','ミントコンパクト','りんごトラック','ピーチキャンピングカー','ロイヤルクラシック','ルビースーパーカー','さくらと うさぎ','ほしぞらの てんもんだい','うみの おしろ','ゆきの クリスマスツリー','にじの ユニコーン','つきよの おちゃかい','パンやさんの メダル','すやすや メダル','ミニカー メダル','まほうの メダル']
+ const names=['もりの パンやさん','すやすや あかちゃん','どんぐり ミニカー','まほうの スノードーム','うみの なかまたち','ちいさな ゆうえんち','もりの おんがくたい','もりの おしごと']
+ const short=['パンやさん','あかちゃん','ミニカー','スノードーム','うみの なかま','ゆうえんち','おんがくたい','おしごと']
+ const hue=['#ce5a46','#38769d','#32775e','#86559a','#3c9798','#c76987','#885780','#698456']
+ const toys=['くまさんパン','うさぎの クリームパン','いちごの デニッシュ','チョココロネ','クロワッサンの かご','やきたてパンの たな','おつきさまの うさぎ','はちみつの くま','きのこの リス','けいとの ねこ','おはなの ひよこ','くもの こぎつね','いちごミルクワゴン','ミントコンパクト','りんごトラック','ピーチキャンピングカー','ロイヤルクラシック','ルビースーパーカー','さくらと うさぎ','ほしぞらの てんもんだい','うみの おしろ','ゆきの クリスマスツリー','にじの ユニコーン','つきよの おちゃかい','パンやさんの メダル','すやすや メダル','ミニカー メダル','まほうの メダル','イルカ','ペンギン','ラッコ','ウミガメ','タツノオトシゴ','ジンベエザメ','かんらんしゃ','メリーゴーランド','ジェットコースター','ティーカップ','ミニきしゃ','ゴーカート','ピアノの うさぎ','ギターの くま','バイオリンの きつね','ドラムの リス','トランペットの ねこ','ハープの ひつじ','おいしゃさんの くま','パティシエの うさぎ','しょうぼうしの いぬ','がかの ねこ','ゆうびんやさんの リス','うちゅうひこうしの きつね','うみの メダル','ゆうえんち メダル','おんがくたい メダル','おしごと メダル']
  const range=n=>Array.from({length:n},(_,i)=>i)
- const series=i=>i>=24?i-24:Math.floor(i/6)
- const stock=i=>p.bag.filter(id=>id===229+i).length
- const qty=i=>stock(i)+p.rooms.reduce((n,a)=>n+a.things.filter(o=>o.id===229+i).length,0)
- const count=k=>range(6).filter(i=>qty(k*6+i)).length
- const img=(i,cls='')=>'<img draggable="false" class="'+cls+'" alt="'+(cls==='hidden44'?'？':toys[i]||short[i-28]||'ショーケース')+'" src="'+sources[base44+i]+'">'
+ const series=gachaSeries102
+ const stock=i=>p.bag.filter(id=>id===gachaId102(i)).length
+ const qty=i=>stock(i)+p.rooms.reduce((n,a)=>n+a.things.filter(o=>o.id===gachaId102(i)).length,0)
+ const count=k=>range(6).filter(j=>qty(gachaPrizeSlot102(k,j))).length
+ const safeSeries=k=>Number.isInteger(k)&&k>=0&&k<8
+ const itemSrc=i=>sources[i<28?base44+i:base102+i-28]
+ const machineSrc=k=>sources[k<4?base44+28+k:base102+28+k-4]
+ const imageTag=(src,alt,cls='')=>'<img draggable="false" class="'+cls+'" alt="'+alt+'" src="'+src+'">'
+ const img=(i,cls='')=>imageTag(itemSrc(i),cls==='hidden44'?'？':toys[i],cls)
+ const machineImg=k=>imageTag(machineSrc(k),names[k])
+ const caseImg=()=>imageTag(sources[base44+32],'ショーケース','wood45')
  const b=(t,f,c='')=>B(t,'G44.'+f,c)
  const bar=(...x)=>'<div class="line44">'+x.join('')+'</div>'
  const inShop=()=>street?.shop===7&&street.dest===null
- let phase='',owner,which=0,coins=0,angle=0
+ let phase='',owner,which=0,coins=0,angle=0,lobbyGroup=0
  function show(title,body,state,back=''){
   phase=state;owner=p;clearTimeout(timer);$('toast').textContent=''
   $('panel').innerHTML='<div id="g44" role="dialog" aria-label="'+title+'" style="--t:'+hue[which]+'"><div class="head44">'+(back?b('‹ もどる',back):wallet())+'<strong>'+title+'</strong>'+(back?wallet():B('とじる','home()'))+'</div><div class="body44">'+body+'</div></div>'
  }
  function shop(){if(inShop())Shops36.open();else home()}
- function lobby(){
+ const editionCount=e=>range(4).reduce((sum,j)=>sum+count(e*4+j),0)
+ function editions(group,where){
+  return '<div class="edition102">'+range(2).map(e=>b('だい'+(e+1)+'だん <small>'+editionCount(e)+' / 24</small>',where+'('+(where==='book'?e*4:e)+')',e===group?'go44':'')).join('')+'</div>'
+ }
+ function lobby(group=lobbyGroup){
   if(!inShop())return
-  show('ガチャガチャ','<div class="stalls44">'+short.map((s,k)=>b(img(28+k)+'<span style="background:'+hue[k]+'">'+s+'</span><small>'+count(k)+' / 6</small>','machine('+k+')','stall44')).join('')+'</div>'+bar('<b>１かい　'+coinIcon100()+' 200</b>',b('コレクション','book(0)','go44')),'lobby','shop()')
+  lobbyGroup=group===1?1:0
+  show('ガチャガチャ',editions(lobbyGroup,'lobby')+'<div class="stalls44">'+range(4).map(j=>{const k=lobbyGroup*4+j;return b(machineImg(k)+'<span style="background:'+hue[k]+'">'+short[k]+'</span><small>'+count(k)+' / 6</small>','machine('+k+')','stall44')}).join('')+'</div>'+bar('<b>１かい　'+coinIcon100()+' 200</b>',b('コレクション','book('+lobbyGroup*4+')','go44')),'lobby','shop()')
  }
  function machine(k){
-  if(!inShop())return
-  which=k;coins=0;angle=0
+  if(!inShop()||!safeSeries(k))return
+  which=k;lobbyGroup=Math.floor(k/4);coins=0;angle=0
   let enough=p.coins>=200
-  show(names[k],'<div class="split44"><div class="vendor44">'+img(28+k)+'<button id="knob44" aria-label="ハンドル"></button><i id="fall44"></i></div><div class="info44"><strong>１かい　'+coinIcon100()+' 200</strong><div class="samples44">'+range(6).map(i=>img(k*6+i,qty(k*6+i)?'':'hidden44')).join('')+'</div><div id="step44" aria-live="polite">'+(enough?'100えんを ２まい いれてね':'あと '+(200-p.coins)+'えん たりないよ')+'</div><div id="pay44">'+(enough?b('100','pay(0)','coin44')+b('100','pay(1)','coin44'):'')+'</div>'+b('コレクション　'+count(k)+' / 6','book('+k+')')+'</div></div>','coins','lobby()')
+  show(names[k],'<div class="split44"><div class="vendor44">'+machineImg(k)+'<button id="knob44" aria-label="ハンドル"></button><i id="fall44"></i></div><div class="info44"><strong>１かい　'+coinIcon100()+' 200</strong><div class="samples44">'+range(6).map(j=>{let i=gachaPrizeSlot102(k,j);return img(i,qty(i)?'':'hidden44')}).join('')+'</div><div id="step44" aria-live="polite">'+(enough?'100えんを ２まい いれてね':'あと '+(200-p.coins)+'えん たりないよ')+'</div><div id="pay44">'+(enough?b('100','pay(0)','coin44')+b('100','pay(1)','coin44'):'')+'</div>'+b('コレクション　'+count(k)+' / 6','book('+k+')')+'</div></div>','coins','lobby()')
   let el=$('knob44'),last=null
   const bearing=e=>{let a=el.getBoundingClientRect();return Math.atan2(e.clientY-a.y-a.height/2,e.clientX-a.x-a.width/2)}
   el.onpointerdown=e=>{if(phase!=='turn'||!e.isPrimary)return;el.setPointerCapture(e.pointerId);last=bearing(e)}
@@ -3451,7 +3555,13 @@ const G44=(()=>{
   }
   el.onpointercancel=el.onlostpointercapture=()=>{last=null}
   el.onclick=()=>{if(phase==='turn')spin()}
-  el.style.backgroundImage='url("'+sources[base44+28+k]+'")'
+  el.style.backgroundImage='url("'+machineSrc(k)+'")'
+  if(k>=4){ // New machine art is normalized to 300×800, turning circle front-facing.
+   const diameter=.45,left=.275,top=.585
+   const hh=diameter*3/8
+   Object.assign(el.style,{width:(diameter*100)+'%',left:(left*100)+'%',top:(top*100)+'%',backgroundSize:(100/diameter)+'% '+(100/hh)+'%',backgroundPosition:(100*left/(1-diameter))+'% '+(100*top/(1-hh))+'%'})
+   Object.assign($('fall44').style,{top:'77%',left:'34%'})
+  }
  }
  function pay(j){
   if(owner!==p||phase!=='coins'||p.coins<200||!inShop())return
@@ -3459,7 +3569,7 @@ const G44=(()=>{
   let a=el.getBoundingClientRect(),z=$('knob44').parentElement.getBoundingClientRect(),token=el.cloneNode(true)
   token.removeAttribute('onclick');token.style.cssText='position:fixed;z-index:9;pointer-events:none;left:'+a.left+'px;top:'+a.top+'px'
   $('g44').appendChild(token)
-  if(token.animate)token.animate([{transform:'none'},{transform:'translate('+(z.left+z.width*.834-a.left-a.width/2)+'px,'+(z.top+z.height*.635-a.top-a.height/2)+'px) scale(.085,.42)'}],{duration:410,easing:'ease-in',fill:'forwards'})
+  if(token.animate)token.animate([{transform:'none'},{transform:'translate('+(z.left+z.width*(which<4?.834:.825)-a.left-a.width/2)+'px,'+(z.top+z.height*(which<4?.635:.645)-a.top-a.height/2)+'px) scale(.085,.42)'}],{duration:410,easing:'ease-in',fill:'forwards'})
   setTimeout(()=>token.remove(),420)
   el.disabled=true;bell(4+j*3);el.classList.add('paid44')
   if(++coins<2){$('step44').textContent='もう １まい！';return}
@@ -3470,11 +3580,12 @@ const G44=(()=>{
  function spin(){
   if(owner!==p||phase!=='turn'||!inShop()||coins!==2||p.coins<200||!$('knob44'))return
   phase='spin'
-  const i=which*6+rnd(6),fresh=!qty(i),root=$('g44')
-  p.coins-=200;p.bag.push(229+i)
-  const prize=count(which)===6&&!qty(24+which)
-  if(prize)p.bag.push(253+which)
-  save();hud();bell(-3)
+  const i=gachaPrizeSlot102(which,rnd(6)),fresh=!qty(i),root=$('g44'),oldCoins=p.coins,oldBag=p.bag.length
+  p.coins-=200;p.bag.push(gachaId102(i))
+  const medal=gachaMedalSlot102(which),prize=count(which)===6&&!qty(medal)
+  if(prize)p.bag.push(gachaId102(medal))
+  if(!save()){p.coins=oldCoins;p.bag.splice(oldBag);hud();machine(which);note('ほぞんできなかったよ。おかねも おもちゃも そのまま！');return}
+  hud();bell(-3)
   $('knob44').classList.remove('ready44');$('knob44').style.transition='transform .63s ease-out';$('knob44').style.transform='rotate(360deg)'
   $('step44').textContent='ガチャ ガチャ …';$('pay44').innerHTML=''
   root.querySelector('.head44').innerHTML=wallet()+'<strong>'+names[which]+'</strong><span></span>'
@@ -3490,24 +3601,25 @@ const G44=(()=>{
   })
  }
  function book(k=0){
-  which=k
-  let n=count(k),total=range(4).reduce((a,x)=>a+count(x),0)
-  show('コレクション　'+total+' / 24',bar(...short.map((s,j)=>b(s,'book('+j+')',j===k?'go44':'')))+
-   '<div class="grid44">'+range(6).map(j=>{let i=k*6+j,q=qty(i)
+  if(!safeSeries(k))return
+  which=k;lobbyGroup=Math.floor(k/4)
+  let n=count(k),total=range(8).reduce((a,x)=>a+count(x),0)
+  show('コレクション　'+total+' / 48',editions(lobbyGroup,'book')+'<div class="series102">'+range(4).map(j=>{let h=lobbyGroup*4+j;return b(short[h]+' '+count(h)+'/6','book('+h+')',h===k?'go44':'')}).join('')+'</div>'+
+   '<div class="grid44">'+range(6).map(j=>{let i=gachaPrizeSlot102(k,j),q=qty(i)
     return q?b(img(i)+'<span>'+toys[i]+' ×'+q+'</span>','detail('+i+')','tile44'):'<div class="tile44">'+img(i,'hidden44')+'<span>？？？</span></div>'}).join('')+'</div>'+
-   bar(n===6?b('★ '+toys[24+k],'shelf('+k+')','go44'):'<b>'+n+' / 6　あと '+(6-n)+'しゅで メダルを ゲット</b>',inShop()?b('ガチャを する','machine('+k+')','go44'):b('おもちゃやへ','visit()')),'book',inShop()?'lobby()':'album()')
+   bar(n===6?b('★ '+toys[gachaMedalSlot102(k)],'shelf('+k+')','go44'):'<b>'+n+' / 6　あと '+(6-n)+'しゅで メダルを ゲット</b>',inShop()?b('ガチャを する','machine('+k+')','go44'):b('おもちゃやへ','visit()')),'book',inShop()?'lobby()':'album()')
  }
  function visit(){if(!street)toTown();if(street)Lane.jump(7)}
  function album(){Cards.album()}
  function detail(i,won=false,fresh=false,prize=false){
-  if(!qty(i))return
+  if(gachaId102(i)<0||!qty(i))return
   which=series(i)
   let controls=bar('<small>ショーケースに かざれるよ</small>',b('コレクション','book('+which+')'))
   show(won?(fresh?'はじめて ゲット！':'もう１こ ゲット！'):names[which],'<div class="display44">'+img(i,'big44')+'<strong>'+toys[i]+'</strong><span>もっている かず　'+qty(i)+'こ</span>'+
    (prize?b('★ ６しゅ かんせい！ メダルを みる','shelf('+which+')','gold44'):'')+controls+
    (won&&inShop()?(p.coins>=200?b('もういっかい　'+coinIcon100()+' 200','machine('+which+')','go44'):'<small>あと '+(200-p.coins)+'えんで もういっかい</small>'):'')+'</div>','detail',won?'lobby()':'book('+which+')')
  }
- function shelf(k){if(qty(24+k))detail(24+k)}
+ function shelf(k){if(safeSeries(k)&&qty(gachaMedalSlot102(k)))detail(gachaMedalSlot102(k))}
  let current
  function openCase(o){current=o;o.slots45??=Array(7).fill(-1);editor()}
  function available(i){
@@ -3518,9 +3630,9 @@ const G44=(()=>{
  function editor(n=-1){
  if(!r.things.includes(current))return
  let slots=current.slots45,m=n===6
- let board='<div class="board45">'+img(32,'wood45')+slots.map((i,j)=>
+ let board='<div class="board45">'+caseImg()+slots.map((i,j)=>
  '<button aria-label="'+(i>=0?toys[i]:j===6?'メダル':'あき '+(j+1))+'" onclick="G44.slot('+n+','+j+')" class="'+(n===j?'sel45':'')+'" style="left:'+(j===6?50:24.4+j%3*25.6)+'%;bottom:'+(j===6?76.9:j<3?47.2:19.4)+'%">'+(i<0?'＋':img(i))+'</button>').join('')+'</div>'
- let choices=range(28).filter(i=>(i>=24)===m&&available(i)>0)
+ let choices=range(56).filter(i=>gachaMedal102(i)===m&&available(i)>0)
  let side=n<0?'<b>かざる ばしょを タッチ</b><p>うえの まるには<br>メダルを かざれるよ</p>':
  '<b>'+(m?'メダル':slots[n]>=0?'いれかえる もの・ばしょ':'かざる もの')+'を えらんでね</b>'+bar(slots[n]>=0?b('はずす','setSlot('+n+',-1)'):'',b('やめる','editor()'))+
  (choices.length?'<div class="choices45">'+choices.map(i=>b(img(i)+'<small>'+toys[i]+' ×'+available(i)+'</small>','setSlot('+n+','+i+')')).join('')+'</div>':'<p>'+(m?'６しゅ あつめると<br>メダルが もらえるよ':'あいている おもちゃが ないよ')+'</p>')
@@ -3535,20 +3647,20 @@ const G44=(()=>{
  ;[s[a],s[n]]=[s[n],s[a]];save();bell(6);editor()
  }
  function setSlot(n,i){
- if(phase!=='editor'||!r.things.includes(current)||i!==-1&&((i>=24)!==(n===6)||available(i)<1))return
+ if(phase!=='editor'||!r.things.includes(current)||!Number.isInteger(n)||n<0||n>6||i!==-1&&(gachaId102(i)<0||gachaMedal102(i)!==(n===6)||available(i)<1))return
  current.slots45[n]=i;save();bell(7);editor()
  }
  return {lobby,shop,book,visit,album,machine,pay,spin,detail,shelf,openCase,editor,slot,setSlot,toys}
 })()
 function migrate45(v){
  for(let a of v.rooms)a.things=a.things.filter(o=>{
- if(o.id<229||o.id>256)return true
+ if(!isGachaToy102(o.id))return true
  v.bag.push(o.id);return false})
  delete v.order44
- let left=Array(28).fill(0)
- for(let i of v.bag)if(i>=229&&i<=256)left[i-229]++
- for(let k=0;k<4;k++)if(!left[24+k]&&left.slice(k*6,k*6+6).every(Boolean)){v.bag.push(253+k);left[24+k]++}
- for(let a of v.rooms)for(let o of a.things)if(o.id===257&&o.slots45)o.slots45=o.slots45.map((i,n)=>i>=0&&i<28&&(n===6)===(i>=24)&&left[i]>0?(left[i]--,i):-1)
+ let left=Array(56).fill(0)
+ for(let id of v.bag){const i=gachaSlot102(id);if(i>=0)left[i]++}
+ for(let k=0;k<8;k++){const m=gachaMedalSlot102(k);if(!left[m]&&Array.from({length:6},(_,j)=>left[gachaPrizeSlot102(k,j)]).every(Boolean)){v.bag.push(gachaId102(m));left[m]++}}
+ for(let a of v.rooms)for(let o of a.things)if(o.id===257&&o.slots45)o.slots45=o.slots45.map((i,n)=>gachaId102(i)>=0&&(n===6)===gachaMedal102(i)&&left[i]>0?(left[i]--,i):-1)
  return v
 }
 function draw45(o,x,y,w,h){
@@ -3557,14 +3669,14 @@ function draw45(o,x,y,w,h){
  if(sel===o)label('▼',x,y-h,24,'#dcff99')
  o.slots45?.forEach((i,n)=>{
  if(i<0)return
- let m=n===6,f=face(229+i,0),s=Math.min(w*(m?.21:.237)/f[3],h*(m?.18:.211)/f[4])
+ let m=n===6,f=face(gachaId102(i),0),s=Math.min(w*(m?.21:.237)/f[3],h*(m?.18:.211)/f[4])
  stamp(g,f,x+(m?0:n%3-1)*.256*w,y-h*(m?.769:n<3?.472:.194),s*f[3],s*f[4])
  })
 }
 function miniSize44(o,x,y,s){
- let f=face(o.id,0),i=o.id-229
- let w=(i>=24?256:i===5?104:i>=12&&i<18?99:i>=18?82:i>=6?87:75)*s
- return fit28(x,y+(i>=24?18:14)*s,w,w*f[4]/f[3],o)
+ let f=face(o.id,0),i=gachaSlot102(o.id),wide=o.id===257||gachaMedal102(i)
+ let w=(wide?256:i===5?104:i>=12&&i<18?99:i>=18?82:i>=6?87:75)*s
+ return fit28(x,y+(wide?18:14)*s,w,w*f[4]/f[3],o)
 }
 function miniTap44(o,t){if(o.id===257)G44.openCase(o)}
 const base44=sources.length
@@ -3572,6 +3684,11 @@ const base44=sources.length
  let f=[sources.push(url)-1,0,0,1536,1536*h/w]
  if(i===32)extras[257]={name:'ショーケース',icon:'かざる',cost:800,cells:3,depth:1,hint:'タッチして ガチャの おもちゃ６こと メダル１まいを かざろう。しまうと なかみは コレクションに もどるよ。',views:[f,f]}
  if(i<28)extras[229+i]={name:G44.toys[i],icon:'ガチャ',views:[f,f]}
+})
+const base102=sources.length
+;[[318,352,"v102/gacha-258c9f6e9b03b5c4ca6f.webp"],[342,352,"v102/gacha-92dea0a6d9d8ebce019c.webp"],[352,342,"v102/gacha-c923299158e3467f6f14.webp"],[352,250,"v102/gacha-80772917dbab1cfcb142.webp"],[227,352,"v102/gacha-2241d9486344222fa2a9.webp"],[352,265,"v102/gacha-fdf21ad113fd7e6ab10a.webp"],[286,352,"v102/gacha-6820aa8359c068c7a745.webp"],[295,352,"v102/gacha-6cbd058f81353b2c1cf4.webp"],[352,311,"v102/gacha-e17e3e0588a413cf37d0.webp"],[352,323,"v102/gacha-416e836c8c7dc2054094.webp"],[352,212,"v102/gacha-b80ada27b25a827fb60b.webp"],[352,258,"v102/gacha-606c101c1eb08d3d7aba.webp"],[314,352,"v102/gacha-6758c2ef6fd1c0578de1.webp"],[293,352,"v102/gacha-79375c877fa2225325d9.webp"],[323,352,"v102/gacha-bbb139527abed70edc18.webp"],[345,352,"v102/gacha-872d292007e3b261c522.webp"],[321,352,"v102/gacha-391b10e24bb71b274249.webp"],[346,352,"v102/gacha-742354127036056f13dd.webp"],[234,352,"v102/gacha-0a9ec2c3cd72df787467.webp"],[211,352,"v102/gacha-f1ab13c011285cdfd12f.webp"],[238,352,"v102/gacha-57ecb90ae9aa34f7978c.webp"],[285,352,"v102/gacha-b74a6ab3acb13571a8eb.webp"],[292,352,"v102/gacha-34270948c5d3ca397f7c.webp"],[239,352,"v102/gacha-8bdb5f00c41b851e5cf7.webp"],[239,240,"v102/gacha-6807409c8201a4f77aa9.webp"],[240,240,"v102/gacha-1e893f0a9b3c5832ee8d.webp"],[238,240,"v102/gacha-87366f40d3fcc03eff4b.webp"],[239,240,"v102/gacha-120cfff8d018b528f8f6.webp"],[300,800,"v102/gacha-4cd5a11c1048374c9117.webp"],[300,800,"v102/gacha-324dba2757ee9ed95838.webp"],[300,800,"v102/gacha-f364c1d1100e3e1c2442.webp"],[300,800,"v102/gacha-2bedb4aac2475b3e4786.webp"]].forEach(([w,h,url],j)=>{
+ const n=sources.push(url)-1
+ if(j<28){const i=28+j,f=[n,0,0,1536,1536*h/w];extras[gachaId102(i)]={name:G44.toys[i],icon:'ガチャ',views:[f,f]}}
 })
 const Neighbors46=(()=>{
 const start=sources.length
@@ -6325,7 +6442,7 @@ function question(missed=false){
  q.ans=a.indexOf(v);q.a=a;q.s=s
  let render=()=>{
  if(quiz!==q||q.cards[q.n]!==card)return
- modal((q.review?'おさらい':subs[q.i])+'　Lv.'+q.l+'　'+(q.n+1)+' / '+q.cards.length,'<div class="lesson"><div class="dots">'+q.cards.map((_,j)=>j<q.n?'●':j===q.n?'◆':'○').join('　')+'</div>'+(h?'<canvas id=clock width=210 height=210></canvas>':'')+'<h1>'+prompt33(card)+'</h1><div class="answers cols'+a.length+(mem||q.i===3&&q.l<=3||card.reverse?' graphic33':'')+'">'+a.map((z,j)=>B(card.reverse?clock33(z):panel32(z),'answer('+j+',this)')).join('')+'</div><div id=feedback aria-live=polite></div>'+B(mem?'👀 もういちど':'💡 ヒント','helpCard()')+(card.voice&&typeof window!=='undefined'&&window.speechSynthesis?' '+B('🔊 きく','speakCard()'):'')+'</div>')
+ modal((q.review?'おさらい':subs[q.i])+'　Lv.'+q.l+'　'+(q.n+1)+' / '+q.cards.length,'<div class="lesson"><div class="dots">'+q.cards.map((_,j)=>j<q.n?'●':j===q.n?'◆':'○').join('　')+'</div>'+(h?'<canvas id=clock width=210 height=210></canvas>':'')+'<h1>'+prompt33(card)+'</h1>'+studyTender104(card.shopHint64)+'<div class="answers cols'+a.length+(mem||q.i===3&&q.l<=3||card.reverse?' graphic33':'')+'">'+a.map((z,j)=>B(card.reverse?clock33(z):panel32(z),'answer('+j+',this)')).join('')+'</div><div id=feedback aria-live=polite></div>'+B(mem?'👀 もういちど':'💡 ヒント','helpCard()')+(card.voice&&typeof window!=='undefined'&&window.speechSynthesis?' '+B('🔊 きく','speakCard()'):'')+'</div>')
  if(h){let c=$('clock').getContext('2d');c.translate(105,105);c.textAlign='center';c.font='bold 19px sans-serif';for(let j=0;j<60;j++){let u=j*pi/30;c.fillStyle='#703e23';c.fillRect(97*Math.sin(u),-97*Math.cos(u),2,2);if(j%5===0)c.fillText(j/5||12,80*Math.sin(u),6-80*Math.cos(u))}for(let [a,len,col] of [[(h+m/60)*pi/6,48,'#b24121'],[m*pi/30,70,'#277898']]){c.save();c.rotate(a);c.fillStyle=col;c.fillRect(-4,-len,8,len+5);c.restore()}}
  }
  if(mem){
@@ -6364,7 +6481,9 @@ function cover(show){
  $('welcome').hidden=!show
  for(let id of ['c','topbar','bar','panel'])$(id).inert=show
 }
+function gameVersion104(){return document.title.match(/Ver\.\d+(?:\.\d+)*/)?.[0]||''}
 function showWelcome(){
+ $('titleVersion104').textContent=gameVersion104()
  if(tour)stopTour()
  cancelTouch();home();clearTip();cover(true)
  let first=!p.introSeen,play=first?(p.introAt?'れんしゅうの つづき':'はじめる'):'つづきから'
@@ -6977,12 +7096,12 @@ function shape(i){
 function cashJob(){job={id:rnd(6),only:true};checkout()}
 function checkout(){
  let i=job.id,price=cost[i],change=20-price
- view(panel('おつりは いくら？',pic(i)+'<p>'+names[i]+'　'+price+'円<br>20円 − '+price+'円 ＝ ？</p>'+shuffle([change,change+2,change-2]).map(v=>btn(v+'円','answer('+v+')')).join('')+'<div id="hint35"></div>','bill35'),job.only?'レジの おしごと':'４ / ４　レジ',btn('やめる','lobby()'))
+ view(panel('おつりは いくら？',pic(i)+'<p>'+names[i]+'　'+price+'円</p>'+tender104(20,[10,10])+'<p>20円 − '+price+'円 ＝ ？</p>'+shuffle([change,change+2,change-2]).map(v=>btn(v+'円','answer('+v+')')).join('')+'<div id="hint35"></div>','bill35'),job.only?'レジの おしごと':'４ / ４　レジ',btn('やめる','lobby()'))
 }
 function answer(v){
  if(!job)return
  let ans=20-cost[job.id]
- if(v!==ans){bell(-3);$('hint35').textContent='のこりを かぞえよう　'+'●'.repeat(5)+'　'+'●'.repeat(Math.min(5,ans-5))+'　'+'●'.repeat(Math.max(0,ans-10));return}
+ if(v!==ans){bell(-3);$('hint35').innerHTML='<small>のこりの おかねを かぞえよう</small><div class="tender104"><div class="tenderCoins104">'+cashCoins103(splitCash(ans))+'</div></div>';return}
  let reward=job.only?5:15,i=job.id;job=null;p.coins+=reward;save();hud();bell(12)
  view(panel('ありがとう！',pic(i)+'<p>おつり '+ans+'円　せいかい！<br>おきゅうりょう '+coinIcon100()+' ＋'+reward+'円</p>'+btn('もういちど','order()')+btn('おみせへ','lobby()','on'),'bill35'),'おしごと かんりょう')
 }
@@ -8065,6 +8184,7 @@ const stories=[
 ['あつい日！ アイスが かんばい！|あたらしい いちご味が 大ヒット！','公園で アイスが うれたよ。|ミルク味の ファンが ふえたよ。','つぎの 味を かんがえ中。|コーンを こんがり やいたよ。','すずしくて アイスが のこったよ。|いちごが すこし ねあがり。','れいとうこが こわれて とけちゃった！|ゆきの日で お店は がらがら。']]
 const stories96=[["森の おまつりで はちみつ屋台が 大にんき！|はちみつが たくさん とれたよ！ びんが いっぱい。","カフェから はちみつの ちゅうもんが きたよ。|きれいな はちみつびんが こうひょうだよ。","びんを はかりに のせて おもさを たしかめたよ。|くまさんが お店を きれいに おそうじ。","お客さんが すくなくて びんが のこったよ。|さむい 朝で お花が あまり さいていないよ。","ひょうが ふって お花が いたんでしまったよ！|はちみつを はこぶ はこが たおれて こぼれちゃった！"],["おまつりで 三色だんごが 大にんき！|おいわいの おみやげが たくさん たのまれたよ。","ゆずのおもちが こうひょうだよ。|おちゃ屋さんが おもちの つめあわせを かったよ。","おもちに こなを まぶしているよ。|おもちを つつんで かごに ならべたよ。","雨の日は おもちが すこし のこったよ。|お米を はこぶ 車が おくれているよ。","大雨で おまつりが 中止。おもちが たくさん のこったよ！|もちつきの どうぐが こわれて おもちが つくれないよ！"],["かぐの てんじ会に お客さんが いっぱい！|かぐの 大きな ちゅうもん。車に たくさん つんで はこぶよ！","小さな いすが うれたよ。|いい 木材が とどいて りすさん にっこり。","木の ながさを はかって かぐの じゅんび。|ひきだしを ぴかぴかに みがいたよ。","小さな つくえが うれのこったよ。|かぐの ざいりょうが すこし たりないよ。","大雨で こうぼうが 雨もり。かぐが ぬれちゃった！|かぐを つくる きかいが こわれて しごとが とまったよ！"],["ピクニックの アイス屋さんに ながい れつ！|あたらしい ベリーの パフェが 大ヒット！","カフェから アイスの ちゅうもんが きたよ。|かぼちゃ味の アイスが こうひょうだよ。","アイスの ケースの ガラスを きれいに したよ。|コーンを ならべて じゅんび ばんたん。","すずしい 日で テラスの お客さんが すくないよ。|ミルクを はこぶ 車が おくれているよ。","大雨で アイスの 屋台が お休みだよ！|れいとうこが こわれて アイスが とけちゃった！"]]
 const gifts=Array.from({length:4},(_,i)=>extras[275+i].name)
+const giftMin105=50
 const step=21600000,offset=32400000,slot=()=>Math.floor((Date.now()+offset)/step),fmt=n=>n.toLocaleString('ja-JP'),unit=i=>i===4?'口':'株'
 function date(t){let d=new Date(t*step);return (d.getUTCMonth()+1)+'/'+d.getUTCDate()+' '+d.getUTCHours()+'時'}
 const five=v=>Array(5).fill(v)
@@ -8228,10 +8348,10 @@ function settle(){
 function gift(){
  if(!atShop())return
  let s=sync()
- menu('株主優待　・　おれいの しな','<p>５株 もっていると 会社ごとに １回 もらえるよ。</p>'+gifts.map((x,i)=>'<div class="holding56">'+'<canvas width="240" height="164" style="width:23%" data-preview="'+(275+i)+'"></canvas>'+'<div>'+names[i]+'<small>'+x+"　・　"+extras[275+i].hint+'</small></div>'+(s.gift[i]?'✓ うけとりずみ':s.n[i]>=5?b('うけとる','claim('+i+')','on'):'あと '+(5-s.n[i])+'株')+'</div>').join(''))
+ menu('株主優待　・　おれいの しな','<p>'+giftMin105+'株以上 もっていると 会社ごとに １回 もらえるよ。<br><small>分割で ふえた かぶも かぞえるよ。</small></p>'+gifts.map((x,i)=>'<div class="holding56">'+'<canvas width="240" height="164" style="width:23%" data-preview="'+(275+i)+'"></canvas>'+'<div>'+names[i]+'<small>'+x+"　・　"+extras[275+i].hint+'</small></div>'+(s.gift[i]?'✓ うけとりずみ':s.n[i]>=giftMin105?b('うけとる','claim('+i+')','on'):'あと '+fmt(giftMin105-s.n[i])+'株')+'</div>').join(''))
 }
 function claim(i){
- let s=sync();if(!atShop()||!gifts[i]||s.gift[i]||s.n[i]<5)return
+ let s=sync();if(!atShop()||!Number.isInteger(i)||i<0||i>=gifts.length||s.gift[i]||s.n[i]<giftMin105)return
  p.bag.push(275+i)
 
  s.gift[i]=1;save();bell(10);gift();note(gifts[i]+'を もらったよ！')
