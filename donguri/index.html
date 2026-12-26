@@ -4,7 +4,7 @@
 #trip38 .dock38{flex-wrap:wrap}
 #trip38 .dock38 button[onclick^="Trip38.chooseFrame64"]{min-height:42px}
 </style>
-<title>どんぐりの家 Ver.112</title><style id="version104">
+<title>どんぐりの家 Ver.114</title><style id="version104">
  #welcome .version104{position:absolute;z-index:4;top:3%;left:2%;display:inline-flex;align-items:center;max-width:50%;padding:4px 9px;color:#fff7e1;background:#35543ce8;border:1px solid #fff4d0;border-radius:16px;box-shadow:0 2px 5px #25160755;font:bold clamp(12px,2.5vmin,17px)/1.25 system-ui;letter-spacing:.02em;pointer-events:none}
  #panel .settingsVersion104{display:block;margin:0 auto 9px;padding:5px 9px;width:max-content;max-width:100%;border-radius:10px;background:#e6efd4;color:#37533a;font:bold clamp(13px,2.7vmin,18px)/1.3 system-ui}
  </style><style id="tender104">
@@ -1257,6 +1257,59 @@ main.rails110 #topbar{width:min(calc(100% - 2 * var(--rail-space110) - 4px),max(
  #panel .cats47{grid-template-columns:repeat(4,minmax(0,1fr))}
  #panel .cats47 button[data-furniture-cat="7"]{grid-column:span 2!important}
  #panel .cats47 button{font-size:clamp(11px,2.1vmin,15px);min-height:34px}
+}
+</style><style id="study113">/* Learning menu cards share a centered title, explanation and (where present) icon. */
+#panel .studyChoices77 .studyRoute77,
+#panel .studyJobs77 .breadEntry71 {
+ display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+ gap:5px;min-width:0;padding:8px 10px;white-space:normal;min-height:100px;
+ border-radius:13px;
+}
+#panel .studyChoices77 .studyRoute77>i,
+#panel .studyChoices77 .studyRoute77>.studyIcon108,
+#panel .studyJobs77 .breadEntry71>i,
+#panel .studyJobs77 .breadEntry71>.studyIcon108{
+ width:clamp(30px,9vmin,46px);height:clamp(30px,9vmin,46px);flex:none;margin:0 auto;
+}
+#panel .studyRoute77>span:not(.studyIcon108),
+#panel .studyJobs77 .breadEntry71>span:not(.studyIcon108),
+#panel .studySub77:not(.studyJobs77) .listenEntry72>span{
+ width:100%;min-width:0;display:block;text-align:center;
+}
+#panel .studyChoices77 .studyRoute77 strong,
+#panel .studyJobs77 .breadEntry71 strong,
+#panel .studySub77:not(.studyJobs77) .listenEntry72 strong,
+#panel .studySub77 button.adultEntry strong{
+ display:block;font-size:clamp(15px,3.6vmin,21px);line-height:1.2;font-weight:800;text-align:center;
+}
+#panel .studyChoices77 .studyRoute77 small,
+#panel .studyJobs77 .breadEntry71 small,
+#panel .studySub77:not(.studyJobs77) .listenEntry72 small,
+#panel .studySub77 button.adultEntry span{
+ display:block;font-size:clamp(12px,2.9vmin,15px);font-weight:650;line-height:1.3;margin:3px 0 0;text-align:center;
+}
+#panel .studySub77:not(.studyJobs77) .listenEntry72,
+#panel .studySub77 button.adultEntry{
+ display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;
+ gap:0;width:100%;min-height:60px;margin:7px 0 8px;padding:7px 8px;white-space:normal;border-radius:13px;
+}
+#panel .studyJobs77 .breadEntry71{margin:0}
+#panel .studyJobs77{display:grid;grid-template-columns:1fr;gap:9px}
+#panel .studyJobs77 .studyBack77{grid-column:1/-1;margin:0}
+#panel .levels button{text-align:center;padding-inline:.45em;white-space:normal;line-height:1.25}
+#panel .a21pick button{text-align:center}
+@media(orientation:landscape){
+ #panel article:has(.studyJobs77){width:min(94vw,690px);max-width:100%}
+ #panel .studyJobs77{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ #panel .studyChoices77 .studyRoute77,#panel .studyJobs77 .breadEntry71{min-height:96px;padding:7px 8px}
+}
+@media(orientation:landscape) and (max-height:440px){
+ #panel .studySub77:not(.studyJobs77) .listenEntry72,#panel .studySub77 button.adultEntry{min-height:48px;padding:4px 8px;margin:5px 0 6px}
+ #panel .studySub77:not(.studyJobs77) .listenEntry72 small,#panel .studySub77 button.adultEntry span{margin-top:2px}
+}
+#panel .levels{width:100%;max-width:550px}
+@media(orientation:landscape){
+ #panel article:has(.levels){width:min(94vw,620px);max-width:100%}
 }
 </style><script>
 const $=s=>document.getElementById(s),ctx=$('c').getContext('2d'),pi=Math.PI,
@@ -5866,7 +5919,7 @@ function menu(){
 
  '<div class="a21pick">'+[0,1,3,4,5,2].map(i=>button(modes[i]+'<small>'+['言葉・数字・地理など','仕事・食事・公共の場','5ジャンルから出題','難しい読みを三択で','ニュースで見る国際機関','架空ニュースで役割を当てる'][i]+'</small>','start('+i+')')).join('')+'</div>'+
  (d.missed.length?button('間違えた問題を復習（残り'+d.missed.length+'問）','review()','on'):'')
- modal('大人向けクイズ','<div class="a21"><p>1回5問の三択　・　解説付き</p>'+options+'<p class="a21stats">通算 '+d.answered+'問中 '+d.right+'問正解　｜　挑戦済み ' +d.seen.length+' / '+bank.length+'</p><small>5問完了で30コイン ＋ 正解ごとに10コイン<br>復習は1回最大5問で、コイン対象外です。<br>ニュースの復習には別の架空の見出しが出ます。</small><p>'+B('← きょうか','studySubjects77()')+'</p></div>')
+ modal('大人向けクイズ','<div class="a21"><p>1回5問の三択　・　解説付き</p>'+options+'<p class="a21stats">通算 '+d.answered+'問中 '+d.right+'問正解　｜　挑戦済み ' +d.seen.length+' / '+bank.length+'</p><small>5問完了で50コイン ＋ 正解ごとに10コイン<br>復習は1回最大5問で、コイン対象外です。<br>ニュースの復習には別の架空の見出しが出ます。</small><p>'+B('← きょうか','studySubjects77()')+'</p></div>')
 }
 
 
@@ -5922,7 +5975,7 @@ function next(at){
  let d=state(),q=d.session
  if(!q||q.at!==at||q.chosen.length!==at+1)return
  if(at+1<q.ids.length){q.at++;save();show();return}
- let ok=q.chosen.filter(v=>v===0).length,gain=q.review?0:30+10*ok
+ let ok=q.chosen.filter(v=>v===0).length,gain=q.review?0:50+10*ok
  d.session=null;p.coins+=gain;save();hud();bell(10)
  modal(q.review?'復習の結果':'クイズの結果','<div class="a21"><h2>'+q.ids.length+'問中 '+ok+'問正解'+(gain?'　'+coinIcon100()+' ＋'+gain:'')+'</h2><div class="a21summary">'+q.ids.map((id,i)=>{const a=shown80(q,i);return '<details><summary>'+(q.chosen[i]?'✕ ':'○ ')+a[0]+'</summary><strong>正解　'+a[1]+'</strong><br>'+a[4]+'</details>'}).join('')+'</div><p>'+(d.missed.length?button('復習する','review()','on')+' ':'')+button('大人向けへ','menu()')+' '+B('おへやへ','home()')+'</p></div>')
 }
@@ -6234,9 +6287,9 @@ const EnglishListen72=(()=>{
    settled91=true
    if(!reviewing74){
     if(mode===2){
-     if(challenge76){if(!bonusEarned91){reward91=5;bonusEarned91=true}}
-     else reward91=8
-    }else reward91=18+10*(seq.length-missed74.size)
+     if(challenge76){if(!bonusEarned91){reward91=10;bonusEarned91=true}}
+     else reward91=35
+    }else reward91=25+5*(seq.length-missed74.size)
     if(reward91){p.coins+=reward91;save();hud();bell(12)}
    }
   }
@@ -6249,7 +6302,7 @@ const BreadLesson71=(()=>{
  let step=0,chosen=[],answer=null,hint=false,solved=false,owner=null,feedback='',paid=false
  const products=[['クロワッサン',30,0],['くまパン',50,1],['メロンパン',70,2],['いちごリング',60,4]]
  const shelfIds=[0,1,2,3,4,5],shelfNames=['クロワッサン','くまパン','メロンパン','バゲット','いちごリング','シナモンロール']
- const reward106=15
+ const reward106=35
  const prompt=['パンを ３こ、ふくろに いれてね。','パンが ５こ。２こ うれたよ。のこりは いくつ？','ちがう パンを ２つ、ちょうど 100円で えらんでね。']
  const art=(i=1,css='')=>'<i aria-hidden="true" class="roll35 '+css+'" style="background-position:'+i%3*50+'% '+Math.floor(i/3)*50+'%"></i>'
  const action=(t,f,style='')=>B(t,'BreadLesson71.'+f,style)
@@ -6623,7 +6676,7 @@ function deck(i,l,seed){
  return questions
 }
 function level(i){
- modal(subs[i]+'　レベルを えらぼう','<div class="levels">'+topics[i].map((t,j)=>B('Lv.'+(j+1)+'　'+t+' <small class="amount33">'+amounts33[i][j]+'問</small>'+(p.levels[i]===j+1?'　⭐':' '),'selectLesson('+i+','+(j+1)+')',p.levels[i]===j+1?'on':'')).join('')+'</div><p>⭐ おすすめに ちょうせんすると ＋20まい</p>'+B('← きょうか','studySubjects77()'))
+ modal(subs[i]+'　レベルを えらぼう','<div class="levels">'+topics[i].map((t,j)=>B('Lv.'+(j+1)+'　'+t+' <small class="amount33">'+amounts33[i][j]+'問</small>'+(p.levels[i]===j+1?'　⭐':' '),'selectLesson('+i+','+(j+1)+')',p.levels[i]===j+1?'on':'')).join('')+'</div><p>⭐ おすすめに ちょうせんすると ＋25円</p>'+B('← きょうか','studySubjects77()'))
 }
 function start(i,l){quiz={ids33:deal33(i,l),i,l,n:0,ok:0,auto:l===p.levels[i],seed:rnd(1e9),wrong:[]};question()}
 let recap=null
@@ -6677,12 +6730,12 @@ function answer(j,btn){
  if(q.n<q.cards.length){q.miss=false;setTimeout(()=>{if(quiz===q)question()},550);return}
  quiz=null
  if(q.review){modal('おさらい できたね！','<h1>'+q.n+'もん できたよ</h1>'+B('まなぶ','study()')+' '+B('おへやへ','home()'));return}
- let i=q.i,gain=30+q.ok*10+(q.auto?20:0)
+ let i=q.i,gain=50+q.ok*5+(q.auto?25:0)
  p.coins+=gain;p.stats[i][0]+=q.ok;p.stats[i][1]+=5
  if(q.auto)p.levels[i]=clamp(q.l+(q.ok>=4?1:q.ok<=1?-1:0),1,5)
  recap={i,l:q.l,cards:q.wrong.map(n=>q.cards[n])}
  save();hud()
- modal('できたね！','<h1>'+coinIcon100()+' ＋'+gain+'</h1>いっぱつ せいかい　'+q.ok+' / 5'+(q.auto?'　⭐ ＋20 ふくむ':'')+'<p>つぎの おすすめ　Lv.'+p.levels[i]+'　'+topics[i][p.levels[i]-1]+'</p>'+(q.wrong.length?'<p>'+B('まちがえた '+q.wrong.length+'もんを おさらい','review()','on')+'</p>':'')+B('やること','journal()')+' '+B('かぐや','shop(0)')+' '+B('まなぶ','study()'))
+ modal('できたね！','<h1>'+coinIcon100()+' ＋'+gain+'</h1>いっぱつ せいかい　'+q.ok+' / 5'+(q.auto?'　⭐ ＋25円 ふくむ':'')+'<p>つぎの おすすめ　Lv.'+p.levels[i]+'　'+topics[i][p.levels[i]-1]+'</p>'+(q.wrong.length?'<p>'+B('まちがえた '+q.wrong.length+'もんを おさらい','review()','on')+'</p>':'')+B('やること','journal()')+' '+B('かぐや','shop(0)')+' '+B('まなぶ','study()'))
 }
 let tour=null,opening=false
 const chapters=['あるく','まなぶ','かぐを おく','おかいもの']
@@ -7012,11 +7065,11 @@ const Shops36=(()=>{
  if(i!==job.order[job.step]){bell(-3);return task('もういちど みてみよう！')}
  bell(5+job.step);job.step++;if(job.step===3){
  if(id===7){job.wrap=true;return show(box('リボンを かけよう！','<div class="parcel36"></div>'+b('プレゼントを わたす','wrap()','finish36')),data[3],back())}
- return done(8)
+ return done(25)
  }
  shuffle(job.picks);task('ぴったり！ つぎは どれかな？')
  }
- function wrap(){if(job?.wrap)done(8)} function done(n){
+ function wrap(){if(job?.wrap)done(30)} function done(n){
  if(!job)return;job=null;p.coins+=n;save();hud();bell(12)
  show(box('ありがとう！','<p>おきゅうりょう　'+coinIcon100()+' ＋'+n+'円</p>'+back()+b('もういちど','work()','on')),data[0])
  }
@@ -7033,7 +7086,7 @@ const Shops36=(()=>{
  if(j.face.length<2)return
  delay=setTimeout(()=>{if(!stage.isConnected||j!==job)return
  if(j.deck[j.face[0]]===j.deck[i]){j.matched.push(...j.face);bell(10)}
- j.face=[];if(j.matched.length===8)done(12);else drawCards()},750)
+ j.face=[];if(j.matched.length===8)done(35);else drawCards()},750)
  }
  function cake(){
  job={base:0,topping:3,parts:[],order:[rnd(3),3+rnd(6),2+rnd(3)]};decorate()
@@ -7060,7 +7113,7 @@ const Shops36=(()=>{
  if(o&&(j.base!==o[0]||j.parts.length!==o[2]||j.parts.some(a=>a[0]!==o[1])))return decorate('もういちど！ '+ic[o[0]]+'の ケーキに '+ic[o[1]]+'を '+o[2]+'こ')
  bell(10);show(box('できあがり！',pictured(false)),data[0],b('なおす','decorate()')+b('おわたし','deliver()','on'))
  }
- function deliver(){if(job?.order)done(15)}
+ function deliver(){if(job?.order)done(45)}
  return {open,lobby,exit,map,talk,browse,wrap,work,select,flip,choose,place,undo,finish,decorate,deliver}
 })()
 
@@ -7236,7 +7289,7 @@ function lobby(){
  'こむぎのパンや',B('かいものメモ','Kitchen52.memo()')+btn('かご '+basket.length,'pay()','on'))
 }
 
-function talk(){let el=stage.querySelector('.greet35');el.textContent=chat54(2,[...lines54[2],'くまパンの みみは ふわふわ！','きょうは なにを やこうかな？','パンを やくと 15円 もらえるよ！','あまい かおりが するね！']);bell(5)}
+function talk(){let el=stage.querySelector('.greet35');el.textContent=chat54(2,[...lines54[2],'くまパンの みみは ふわふわ！','きょうは なにを やこうかな？','パンを やくと 45円 もらえるよ！','あまい かおりが するね！']);bell(5)}
 function panel(h,b,k=''){return '<div class="paper35 '+k+'"><h2>'+h+'</h2>'+b+'</div>'}
 const codes=[7,-1,-1,6,-1,-1,8,19,20,22]
 const product=i=>i<6?pic(i):foodPic(foodIndex52(codes[i]))
@@ -7290,7 +7343,7 @@ function buy(){
 
 function order(){
  job={id:rnd(6),step:0}
- view(panel('パンやさんの おしごと',pic(job.id)+'<p>「'+names[job.id]+'を ひとつ ください！」</p>'+btn('つくってみる','knead()','on'),'bill35'),'おきゅうりょう 15円',btn('もどる','lobby()'))
+ view(panel('パンやさんの おしごと',pic(job.id)+'<p>「'+names[job.id]+'を ひとつ ください！」</p>'+btn('つくってみる','knead()','on'),'bill35'),'おきゅうりょう 45円',btn('もどる','lobby()'))
 }
 function knead(){
  let n=job.step
@@ -7313,7 +7366,7 @@ function answer(v){
  if(!job)return
  let ans=20-cost[job.id]
  if(v!==ans){bell(-3);$('hint35').innerHTML='<small>のこりの おかねを かぞえよう</small><div class="tender104"><div class="tenderCoins104">'+cashCoins103(splitCash(ans))+'</div></div>';return}
- let reward=job.only?5:15,i=job.id;job=null;p.coins+=reward;save();hud();bell(12)
+ let reward=job.only?15:45,i=job.id;job=null;p.coins+=reward;save();hud();bell(12)
  view(panel('ありがとう！',pic(i)+'<p>おつり '+ans+'円　せいかい！<br>おきゅうりょう '+coinIcon100()+' ＋'+reward+'円</p>'+btn('もういちど','order()')+btn('おみせへ','lobby()','on'),'bill35'),'おしごと かんりょう')
 }
 return {open,exit,lobby,talk,shelf,pick,undo,pay,buy,order,knead,pound,shape,checkout,answer,cashJob}
