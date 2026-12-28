@@ -4,7 +4,31 @@
 #trip38 .dock38{flex-wrap:wrap}
 #trip38 .dock38 button[onclick^="Trip38.chooseFrame64"]{min-height:42px}
 </style>
-<title>どんぐりの家 Ver.114</title><style id="version104">
+<title>どんぐりの家 Ver.119</title><style id="mission116">
+#panel article:has(.missions116){width:min(94vw,650px);overflow-x:hidden}
+#panel .missions116{margin:0 auto 1em;padding:clamp(8px,2vmin,15px);background:#fff9e8;border:2px solid #c9995a;border-radius:14px;color:#624222;max-width:560px;text-align:center}
+#panel .missions116 h2{font-size:clamp(17px,3.8vmin,25px);margin:0 0 .3em}
+#panel .missions116 .missionList116{display:grid;gap:6px;margin:8px 0}
+#panel .missionRow116{display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;text-align:left;gap:8px;background:#f4e5c6;border:1px solid #dfc390;border-radius:10px;padding:7px;box-sizing:border-box}
+#panel .missionRow116[data-done=true]{background:#e5efd4;border-color:#b0c99b}
+#panel .missionRow116 svg{width:32px;height:32px;display:block}
+#panel .missionRow116 strong{font-size:clamp(13px,3.3vmin,19px);line-height:1.3;display:block;overflow-wrap:anywhere}
+#panel .missionRow116 small{display:block;white-space:normal;font-size:clamp(11px,2.6vmin,15px);color:#634f32}
+#panel .missionRow116 button{font-size:clamp(12px,3vmin,17px);padding:.35em .65em;min-height:42px;margin:0;white-space:nowrap}
+#panel .missionRow116 .done116{font-weight:bold;color:#3c6940;font-size:.85em;white-space:nowrap}
+#panel .missionBonus116{font-size:clamp(13px,3.2vmin,19px);font-weight:bold;margin:.45em 0}
+#panel .missionBonus116 button{min-height:44px}
+#panel .missionNote116{font-size:clamp(11px,2.6vmin,15px);margin:.35em 0;color:#6c5c45}
+#panel .missionStatus116{font-weight:bold;color:#934632;margin:.35em 0}
+#panel .missionStatus116:empty{display:none}
+#panel .goal63old116{max-width:560px;margin:0 auto .5em}
+#panel .goal63old116 summary{cursor:pointer;padding:6px;font-weight:bold}
+@media(orientation:landscape) and (max-height:440px){#panel .missions116{padding:5px;margin-bottom:6px}#panel .missions116 .missionList116{gap:4px;margin:4px 0}#panel .missionRow116{padding:3px 5px;grid-template-columns:26px minmax(0,1fr) auto;gap:5px}#panel .missionRow116 svg{width:25px;height:25px}#panel .missionRow116 button{min-height:40px}#panel .missionBonus116{margin:3px 0}#panel .missionBonus116 button{min-height:36px}}
+</style><style id="polish115">
+#panel .levels .amount33{display:block;width:max-content;max-width:100%;margin:3px auto 0;white-space:normal}
+#panel #importStatus115:empty,#panel #frameStatus115:empty{display:none}
+#panel #importStatus115,#panel #frameStatus115{color:#934632;font-weight:bold;margin:.45em auto}
+</style><style id="version104">
  #welcome .version104{position:absolute;z-index:4;top:3%;left:2%;display:inline-flex;align-items:center;max-width:50%;padding:4px 9px;color:#fff7e1;background:#35543ce8;border:1px solid #fff4d0;border-radius:16px;box-shadow:0 2px 5px #25160755;font:bold clamp(12px,2.5vmin,17px)/1.25 system-ui;letter-spacing:.02em;pointer-events:none}
  #panel .settingsVersion104{display:block;margin:0 auto 9px;padding:5px 9px;width:max-content;max-width:100%;border-radius:10px;background:#e6efd4;color:#37533a;font:bold clamp(13px,2.7vmin,18px)/1.3 system-ui}
  </style><style id="tender104">
@@ -1311,6 +1335,78 @@ main.rails110 #topbar{width:min(calc(100% - 2 * var(--rail-space110) - 4px),max(
 @media(orientation:landscape){
  #panel article:has(.levels){width:min(94vw,620px);max-width:100%}
 }
+</style><style id="collection118">/* Collection presentation V118: novelty is independent of rank. No full-screen flashes or forced waits. */
+#panel .cards19 .opening118{padding:clamp(9px,2vmin,18px) 1.5vmin;margin:1vmin auto;background:radial-gradient(ellipse at 50% 30%,#6d6555,#35493d 72%,#29372f);border:1px solid #a89567;color:#fff9e4}
+#panel .cards19 .opening118[data-rank="2"]{background:radial-gradient(ellipse at 50% 30%,#877357,#4e4436 74%,#3b372f)}
+#panel .cards19 .opening118[data-rank="3"]{background:radial-gradient(ellipse at 50% 30%,#9b7747,#57432c 75%,#453721)}
+#panel .cards19 .opening118[data-rank="4"]{background:radial-gradient(ellipse at 50% 30%,#84758e,#4a5368 72%,#363a4e)}
+#panel .cards19 .opening118 .scene19{margin:5px auto 1.6vmin;padding:4px;overflow:visible}
+#panel .cards19 .revealCard118,#panel .cards19 .resultCard118{position:relative;isolation:isolate;outline-offset:4px}
+#panel .cards19 .revealCard118::before,#panel .cards19 .resultCard118::before{content:"";position:absolute;inset:-3px;border-radius:7%;z-index:-1;pointer-events:none;opacity:0}
+#panel .cards19 .rankReveal118-3::before{background:linear-gradient(115deg,#ad742c 8%,#f8e7a1 24%,#c9933c 47%,#fff4bc 66%,#a9712f 87%);background-size:240% 100%;opacity:1;box-shadow:0 0 10px #ffe5a26b}
+#panel .cards19 .rankReveal118-4::before{background:linear-gradient(115deg,#b7b3fa 8%,#f7daee 25%,#fff1b1 48%,#9fded9 68%,#c4b5f6 89%);background-size:250% 100%;opacity:1;box-shadow:0 0 12px #e6d6f37d}
+#panel .cards19 .revealCard118.rankReveal118-3::before,#panel .cards19 .revealCard118.rankReveal118-4::before{animation:rim118 3.2s ease-in-out infinite alternate}
+@keyframes rim118{0%{background-position:4% 50%}100%{background-position:96% 50%}}
+#panel .cards19 .revealCard118.rankReveal118-4 .deal19{animation:ssrReveal118 .58s cubic-bezier(.25,.65,.3,1) both}
+@keyframes ssrReveal118{0%{transform:perspective(800px) rotateY(86deg) scale(.9);opacity:.65}76%{transform:perspective(800px) rotateY(-3deg) scale(1.025);opacity:1}100%{transform:perspective(800px) rotateY(0) scale(1);opacity:1}}
+#panel .cards19 .first118{display:inline-flex;align-items:center;justify-content:center;position:absolute;z-index:4;pointer-events:none;top:-.45em;right:-.6em;min-height:0;padding:.27em .55em;background:#f7e6af;color:#65461f;border:1px solid #fff2cd;border-radius:1em;box-shadow:0 2px 4px #32230957;font:bold clamp(10px,2.7vmin,15px)/1.2 system-ui;white-space:nowrap}
+#panel .cards19 .revealCard118 .first118{animation:first118 .28s .05s ease-out both}
+@keyframes first118{from{transform:translateY(-5px) scale(.92);opacity:0}to{transform:none;opacity:1}}
+#panel .cards19 .revealName118{display:flex;justify-content:center;align-items:center;gap:.5em;flex-wrap:wrap;margin:.2em auto 0;font-weight:800;color:#fff9e6;text-shadow:0 1px 2px #31271f;line-height:1.25}
+#panel .cards19 .rankTag118{display:inline-flex;align-items:center;min-height:0;border:1px solid #f5e8bf;border-radius:1em;padding:.15em .55em;background:#f0e2ba;color:#554321;font:bold clamp(11px,2.6vmin,16px)/1.15 system-ui;text-shadow:none;white-space:nowrap}
+#panel .cards19 .rankTag118[data-rank="3"]{background:#f2d58a;color:#65471a}
+#panel .cards19 .rankTag118[data-rank="4"]{background:linear-gradient(120deg,#f4ddf5,#d8eddf,#fae7ba);color:#4d435a}
+#panel .cards19 .resultCards118{gap:1.8vmin;margin:2.5vmin auto 1.5vmin;align-items:start}
+#panel .cards19 .resultCard118{display:inline-flex;flex-direction:column;align-items:center;gap:4px;margin:2px}
+#panel .cards19 .resultCard118::before{bottom:calc(clamp(11px,2.6vmin,16px)*1.55 + 6px);border-radius:7%}
+#panel .cards19 .resultCard118 .first118{font-size:clamp(9px,2.3vmin,12px);right:-.45em}
+#panel .cards19 .resultCard118 .rankTag118{font-size:clamp(10px,2.25vmin,13px);padding:.1em .45em}
+#panel .cards19 .resultSummary118{margin:.5em auto;display:flex;justify-content:center;gap:.7em;align-items:center;flex-wrap:wrap}
+#panel #g44 .skip118{color:#654321;background:#fff6dd;box-shadow:0 2px #b78152;min-height:40px}
+#panel #g44 .opening44 .skip118{margin:.3em auto}
+#panel #g44 .win118{position:relative;padding:clamp(7px,1.8vmin,14px);max-width:720px;margin:auto;background:radial-gradient(ellipse at 50% 32%,#fff4c4,#f9edcf 68%,#f5dfb5);border:1px solid #dab77e;border-radius:14px;gap:.45em}
+#panel #g44 .win118.isNew118 .big44{width:min(86%,420px);height:min(45vmin,240px);animation:prize118 .42s ease-out both}
+#panel #g44 .win118 .big44{width:min(76%,380px);height:min(37vmin,200px)}
+@keyframes prize118{from{transform:scale(.78) translateY(4px);opacity:.5}to{transform:scale(1) translateY(0);opacity:1}}
+#panel #g44 .freshBadge118{display:inline-block;border:1px solid #b88c4b;background:#f8e4ab;color:#674519;border-radius:1em;font-weight:800;padding:.25em .8em}
+#panel #g44 .completion118{display:grid;grid-template-columns:minmax(0,1fr) minmax(90px,.4fr);align-items:center;max-width:745px;margin:0 auto .7em;gap:1em;background:linear-gradient(145deg,#fff9e8,#f6dfa9);border:2px solid #c9a050;border-radius:15px;padding:clamp(7px,1.8vmin,16px)}
+#panel #g44 .completeTitle118{grid-column:1/-1;margin:0;font-size:clamp(16px,3.7vmin,25px);color:#6b481c}
+#panel #g44 .completePrizes118{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;align-items:center}
+#panel #g44 .completeTile118{min-width:0;background:#fff8e9;border:1px solid #dfc28e;border-radius:8px;padding:3px;overflow:hidden}
+#panel #g44 .completeTile118.current118{border:2px solid #86a46f;background:#f3f7e4}
+#panel #g44 .completeTile118 img{height:clamp(45px,16vmin,106px);width:100%}
+#panel #g44 .completeTile118 small{display:block;font-size:clamp(10px,2.2vmin,13px);word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
+#panel #g44 .completeMedal118{display:grid;justify-items:center;align-content:center;gap:.4em;background:radial-gradient(ellipse,#fff4b9,transparent 70%);min-width:0}
+#panel #g44 .completeMedal118 img{width:100%;height:clamp(80px,28vmin,180px);animation:medal118 .56s ease-out both}
+#panel #g44 .completeMedal118 strong{font-size:clamp(13px,2.9vmin,19px);line-height:1.25;color:#7c531e}
+@keyframes medal118{from{transform:translateY(8px) scale(.78);opacity:.45}to{transform:translateY(0) scale(1);opacity:1}}
+#panel #g44 .completionControls118{gap:.45em;flex-wrap:wrap}
+@media(orientation:portrait){
+ #panel .cards19 .resultCards118{--cw:min(24vw,126px);gap:10px 9px}
+ #panel #g44 .completion118{grid-template-columns:minmax(0,1fr);gap:.35em}
+ #panel #g44 .completeMedal118{grid-template-columns:auto minmax(0,1fr);padding:0 5px;align-items:center}
+ #panel #g44 .completeMedal118 img{height:90px;width:105px}
+ #panel #g44 .completeMedal118 strong{text-align:left}
+}
+@media(orientation:landscape) and (max-height:440px){
+ #panel .cards19 .opening118{padding:5px 1.5vmin}
+ #panel .cards19 .opening118 .scene19{margin:3px auto 5px}
+ #panel .cards19 .resultCards118{margin:1.2vmin auto .8vmin}
+ #panel #g44 .completion118{padding:6px;gap:5px}
+ #panel #g44 .completeTile118 img{height:clamp(40px,13vmin,65px)}
+ #panel #g44 .completeTile118 small{font-size:10px}
+ #panel #g44 .completeMedal118 img{height:min(25vmin,105px)}
+}
+@media(prefers-reduced-motion:reduce){
+ #panel .cards19 .revealCard118::before,#panel .cards19 .revealCard118 .first118,#panel .cards19 .revealCard118 .deal19,
+ #panel #g44 .win118 .big44,#panel #g44 .completeMedal118 img,#panel #g44 #egg44,#panel #g44 #fall44,#panel #g44 #knob44{animation:none!important;transition:none!important}
+}
+</style><style id="transition119">
+#bar.lane35 .route88{max-width:min(96%,440px);gap:5px 7px;flex-wrap:wrap;justify-content:center;text-align:center}
+#bar.lane35 .route88 span{min-width:0;overflow-wrap:anywhere}
+#bar.lane35 .route88 .skipRoute119{background:#e0edb7;color:#324b29;border-color:#9ebd82;box-shadow:0 2px #719851;min-height:34px}
+#bar.lane35 .route88 button[hidden]{display:none!important}
+@media(max-width:375px){#bar.lane35 .route88{font-size:12px;padding:3px 5px;gap:4px}#bar.lane35 .route88 button{padding:4px 6px}}
 </style><script>
 const $=s=>document.getElementById(s),ctx=$('c').getContext('2d'),pi=Math.PI,
 themes=['森のコテージ','いちごミルク','星あかり'],colors=[['#9eb572','#597540','#fff2cc'],['#ffa4ac','#be5267','#fff0de'],['#8689ce','#474881','#ffdf82']],
@@ -1333,7 +1429,7 @@ function migrateFurniture89(v){
 let db={n:0,kids:[]},p,r,edit=false,sel,drag,tab=0,timer,dirty=true,quiz,animals,room=0;
 try{db=JSON.parse(localStorage.getItem(key))||db}catch{}
 for(const child of db.kids){delete child.lessons;if(child.adult)delete child.adult.session}
-function save(){let ok=false;try{localStorage.setItem(key,JSON.stringify(db));ok=true}catch{$('warn').textContent='このブラウザでは保存できません'}dirty=true;return ok}
+function save(){let ok=false;try{localStorage.setItem(key,JSON.stringify(db));ok=true;if($('warn').textContent==='このブラウザでは保存できません')$('warn').textContent=''}catch{$('warn').textContent='このブラウザでは保存できません'}dirty=true;return ok}
 function caption108(s){return typeof s==='string'?s.replace(/^[☕✂✨⭐🌍🌙🌟🌱🌳🍓🍲🍳🎀🎁🎟🎨🎵🏅🏆🏠🐟🐿👀👗💕💡💧📖📚📦📰📷🔄🔇🔊🔖🔥🖋🖼🛁🛋🛍🤝🥄🥕🦆🧸🧺🪑🫧]\uFE0F?[ \t　]+(?=\S)/u,''):s}
 function note(s){if(tour)return;coinText100($('toast'),caption108(s));clearTimeout(timer);timer=setTimeout(()=>$('toast').textContent='',2300)}
 function journey(){
@@ -1364,11 +1460,84 @@ function goGoal63(){
  const n=p.rooms.findIndex(v=>v.kind===5);if(n>=0&&room!==n)enter(n)
  return Trip38.setup()
 }
+// Per-home daily missions. Same local-Japan day, stable rotation, no streak or missed-day penalty.
+const missionBonus116=50
+function missionTasks116(day){
+ const d=Math.floor(Date.parse(day+'T00:00:00Z')/86400000)
+ const mod=(n,m)=>(n%m+m)%m
+ const sub=mod(d,6),bread=mod(d,3)===0,life=mod(d,4)
+ return [
+  {key:'quiz'+sub,icon:'book',label:subs[sub]+'の クイズを クリア',hint:'5もん・すきな レベル',need:1,go:'studySubjects77();level('+sub+')'},
+  {key:bread?'bread':'help',icon:'shop',label:bread?'パンやさんの おてつだい':'おみせの おてつだい',hint:'おしごとを さいごまで',need:1,go:bread?'BreadLesson71.start()':'studyShops77()'},
+  life===3?{key:'decor',icon:'chair',label:'おへやを もようがえ',hint:'かぐを うごかして「できた」',need:1,go:'home();decorate()'}:
+  {key:'grocery',icon:'basket',label:'しょくざいを '+(life===1?'2こ':'1こ')+' かう',hint:'おみせで おかいけい',need:life===1?2:1,go:'missionShop116()'}
+ ]
+}
+function validMission116(v){
+ if(!v||typeof v.day!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(v.day)||!Number.isFinite(Date.parse(v.day+'T00:00:00Z')))return false
+ const tasks=missionTasks116(v.day)
+ return Array.isArray(v.done)&&v.done.length===3&&v.done.every((n,i)=>Number.isInteger(n)&&n>=0&&n<=tasks[i].need)&&typeof v.claimed==='boolean'&&(!v.claimed||v.done.every((n,i)=>n===tasks[i].need))
+}
+function copyMission116(v){return {day:v.day,done:v.done.slice(),claimed:v.claimed}}
+function missionState116(){
+ const day=goalDay63(),v=p?.daily116
+ return validMission116(v)&&v.day===day?copyMission116(v):{day,done:[0,0,0],claimed:false}
+}
+function missionCount116(){
+ const v=missionState116(),tasks=missionTasks116(v.day)
+ return v.done.filter((n,i)=>n===tasks[i].need).length
+}
+function missionSave116(events){
+ if(tour||!p)return save()
+ const v=missionState116(),old=p.daily116,tasks=missionTasks116(v.day)
+ let changed=false
+ tasks.forEach((task,i)=>{
+  const n=Number(events[task.key]||0)
+  if(Number.isSafeInteger(n)&&n>0&&v.done[i]<task.need){v.done[i]=Math.min(task.need,v.done[i]+n);changed=true}
+ })
+ if(!changed)return save()
+ p.daily116=v
+ if(save())return true
+ if(old===undefined)delete p.daily116;else p.daily116=old
+ return false
+}
+function missionShop116(){
+ if(edit||meal||drag||!ready){note('おへやから もういちど ためしてね');return}
+ if(!street)toTown()
+ if(street)goShop(1)
+}
+function missionGo116(i){
+ if(tour||!Number.isInteger(i)||i<0||i>2)return
+ const v=missionState116(),t=missionTasks116(v.day)[i]
+ if(v.done[i]>=t.need)return journal()
+ if(t.key.startsWith('quiz')){studySubjects77();level(Number(t.key.slice(4)));return}
+ if(t.key==='bread')return BreadLesson71.start()
+ if(t.key==='help')return studyShops77()
+ if(t.key==='grocery')return missionShop116()
+ if(t.key==='decor'){home();decorate()}
+}
+function missionClaim116(){
+ if(tour||!p)return
+ const v=missionState116(),tasks=missionTasks116(v.day)
+ if(v.claimed||!v.done.every((n,i)=>n===tasks[i].need)||!Number.isSafeInteger(p.coins+missionBonus116))return journal()
+ const old=p.daily116,coins=p.coins
+ v.claimed=true;p.daily116=v;p.coins+=missionBonus116
+ if(!save()){
+  p.coins=coins;if(old===undefined)delete p.daily116;else p.daily116=old
+  const msg=$('missionStatus116');if(msg)msg.textContent='ほぞんできなかったよ。もういちど ためしてね。'
+  return
+ }
+ hud();bell(12);journal();note('きょうの ボーナス ＋50円！')
+}
+function missionPanel116(){
+ const v=missionState116(),tasks=missionTasks116(v.day),done=tasks.every((t,i)=>v.done[i]===t.need)
+ return '<div class="missions116" role="region" aria-label="きょうの ミッション"><h2>きょうの ミッション　'+missionCount116()+' / 3</h2><div class="missionNote116">'+v.day.replace(/-/g,' / ')+'　・　まいにち ちがう おだい</div><div class="missionList116">'+tasks.map((t,i)=>'<div class="missionRow116" data-done="'+(v.done[i]===t.need)+'">'+icon(t.icon)+'<div><strong>'+t.label+'</strong><small>'+t.hint+'　'+v.done[i]+' / '+t.need+'</small></div>'+(v.done[i]===t.need?'<span class="done116">できた！</span>':B('すすむ','missionGo116('+i+')','on'))+'</div>').join('')+'</div><div class="missionBonus116">'+(v.claimed?'きょうの ボーナスを もらったよ！':done?B(coinIcon100()+' ＋50円を もらう','missionClaim116()','on'):'3つ できたら '+coinIcon100()+' ＋50円')+'</div><div id="missionStatus116" class="missionStatus116" role="status"></div><p class="missionNote116">やりたい ときだけ。おやすみしても だいじょうぶ。</p></div>'
+}
 function journal(picking63=false){
  let done=journey(),n=done.filter(Boolean).length,next=done.indexOf(false)
  let labels=['まなんで コインを あつめよう','おみせで しょくざいを かおう','おうちで つくって たべよう','おへやを もようがえしよう']
  let hints=['すきな もんだいを ５もん','やおやさんで レジに ちょうせん',purchases().length?'かごの りょうりを えらんでね':'レシピずかんで りょうりを えらぼう','かぐを うごかして「できた」']
- modal('どんぐりの おてつだい　'+n+' / 4',todayGoal63(picking63)+B('あそびかた','lessonsMenu()')+'<details class="goal63trail"><summary>4つの おてつだい（やりたい ときだけ）</summary><div class="trail">'+labels.map((s,i)=>B('<span>'+s+'<small>'+hints[i]+'</small></span><strong>'+(done[i]?'⭐':i===next?'▶':'○')+'</strong>','follow('+i+')',i===next?'on':'')).join('')+'</div>'+(n===4?'<p>🏅 ぜんぶ できたね！</p>':'<p>すきな ところから はじめてね</p>')+B('かぐを かう','shop(0)')+' '+B('おへやへ','home()')+'</details>')
+ modal(tour?'どんぐりの おてつだい　'+n+' / 4':'やること', (tour?'':missionPanel116())+(tour?todayGoal63(picking63):'<details class="goal63old116"'+(picking63?' open':'')+'><summary>じぶんで あそびを えらぶ</summary>'+todayGoal63(picking63)+'</details>')+B('あそびかた','lessonsMenu()')+'<details class="goal63trail"><summary>4つの おてつだい（やりたい ときだけ）</summary><div class="trail">'+labels.map((s,i)=>B('<span>'+s+'<small>'+hints[i]+'</small></span><strong>'+(done[i]?'⭐':i===next?'▶':'○')+'</strong>','follow('+i+')',i===next?'on':'')).join('')+'</div>'+(n===4?'<p>🏅 ぜんぶ できたね！</p>':'<p>すきな ところから はじめてね</p>')+B('かぐを かう','shop(0)')+' '+B('おへやへ','home()')+'</details>')
 }
 function follow(i){
  if(i===0)return study()
@@ -1411,6 +1580,7 @@ function readBackup(data){
  let v=data.player;check(data.donguri===1&&typeof v.name==='string')
  let z={time51:num(v.time51??0,0,4),introAt:num(v.introAt??0,0,3),introSeen:v.introSeen!==false,talk:v.talk!==false,name:safe(v.name).slice(0,8)||'こども',spa25:v.spa24===true&&v.spa25===true,spa24:v.spa24===true,coins:num(v.coins,0,Number.MAX_SAFE_INTEGER),chime:!!v.chime,gifts:true,dinner:true,gotFood:!!v.gotFood,arranged:!!v.arranged}
  if(validGoal63(v.goal63))z.goal63={day:v.goal63.day,id:v.goal63.id}
+ if(validMission116(v.daily116))z.daily116=copyMission116(v.daily116)
  z.levels=arr(v.levels,n=>num(n,1,5),6);z.stats=arr(v.stats,s=>arr(s,n=>num(n),2),6)
  for(let [key,max] of [['paper47',17],['deck47',9]])z[key]=[...new Set(arr(v[key]??[],n=>num(n,0,max)))]
  z.rooms=arr(v.rooms,a=>{
@@ -1483,10 +1653,20 @@ let incoming=null
 async function restoreFile(f){
  if(!f)return
  try{if(f.size>2000000)throw Error();incoming=readBackup(JSON.parse(await f.text()))
- modal('記録の読み込み','<p>'+incoming.name+'　'+coinIcon100()+' '+incoming.coins+'</p><p>今のおうちを残し、別のおうちとして追加します。</p>'+B('追加する','addBackup()','on')+' '+B('やめる','settings()'))
+ modal('記録の読み込み','<p>'+incoming.name+'　'+coinIcon100()+' '+incoming.coins+'</p><p>今のおうちを残し、別のおうちとして追加します。</p><p id="importStatus115" role="status"></p>'+B('追加する','addBackup()','on')+' '+B('やめる','settings()'))
  }catch{incoming=null;note('この記録は読み込めません。保存した JSON を選んでください。')}
 }
-function addBackup(){if(!incoming)return;db.kids.push(incoming);incoming=null;loadKid(db.kids.length-1);note('おうちを ついかしたよ！')}
+function addBackup(){
+ if(!incoming)return
+ const was=db.n,idx=db.kids.length
+ db.kids.push(incoming);db.n=idx
+ if(!save()){
+  db.kids.pop();db.n=was
+  const msg=$('importStatus115');if(msg)msg.textContent='ほぞんできませんでした。もういちど おためしください。'
+  return
+ }
+ incoming=null;loadKid(idx);note('おうちを ついかしたよ！')
+}
 const types22=['リビング','しんしつ','おふろば','おにわ','おへや','おにわ'],marks22=['🛋️','🛏️','🛁','🌳','🏠','🌳']
 const starter22=[2,6,1,3,21,22,23,24,25]
 function fresh(kind=4){return {kind,wall:0,rug:-1,things:[]}}
@@ -1589,8 +1769,13 @@ function apply28(){
  if(q.first)home();else rooms()
 }
 function roomName(i){let v=p.rooms[i];return (v.kind===4&&name28(v.title))||default28(i)}
+function chooseRoom119(i){
+ if(!Number.isInteger(i)||!p.rooms[i])return
+ if(i===room&&!street&&!edit&&!meal&&!tour){home();return}
+ enter(i)
+}
 function rooms(){
- let tiles=p.rooms.map((v,i)=>'<div class="roomCard28">'+B('<canvas width="360" height="246" data-room22="'+i+'"></canvas>'+roomName(i)+'<small>'+(room===i?'いま ここ　':'')+'かぐ '+v.things.length+'こ</small>','enter('+i+')',room===i?'on':'')+(tour?'':B(v.kind===4?'✎ なまえと マーク':'✎ マーク','personalize28('+i+')','edit28'))+'</div>').join('')
+ let tiles=p.rooms.map((v,i)=>'<div class="roomCard28">'+B('<canvas width="360" height="246" data-room22="'+i+'"></canvas>'+roomName(i)+'<small>'+(room===i?'いま ここ　':'')+'かぐ '+v.things.length+'こ</small>','chooseRoom119('+i+')',room===i?'on':'')+(tour?'':B(v.kind===4?'✎ なまえと マーク':'✎ マーク','personalize28('+i+')','edit28'))+'</div>').join('')
  modal('どのおへやに いく？　'+p.rooms.length+' / 8','<div class="rooms22">'+tiles+'</div>'+(p.rooms.length<roomLimit27?B('＋ おへやを ふやす　'+coinIcon100()+' 500','expandRoom()'):'<small>おへやは 8つまでだよ</small>'))
  if(ready)document.querySelectorAll('[data-room22]').forEach(el=>{let c=el.getContext('2d'),a=p.rooms[+el.dataset.room22];c.save();c.scale(.3,.3);paintRoom47(c,a);c.restore()})
 }
@@ -1620,7 +1805,7 @@ function flush22(o,w,h){
 
 function kid(){db.kids.push({introSeen:false,name:'こども'+(db.kids.length+1),coins:40,levels:Array(6).fill(1),stats:subs.map(()=>[0,0]),...newHouse()});loadKid(db.kids.length-1);settings()}
 function loadKid(n){db.kids.forEach(migrateFurniture89);db.n=n;p=db.kids[n];migrateCards83(p);p.cast32??=[0,1];p.little32??=[0,0];p.look=p.look||[[0,0],[0,0]];p.closet=p.closet||[[0],[0]];if(!p.gifts){p.bag.push(21,22);p.gifts=true}if(!p.dinner){p.bag.push(23,24);p.dinner=true}updateHome(p);Exchange56.sync();enter(p.floor||0)}
-function enter(n){drop27();moves=[];street=null;meal=null;room=n;p.floor=n;r=p.rooms[n];priorLayout=layout();animals=team32();active=animals[0];guide=null;animals.forEach(seat);if(animals[1]&&!isTub(animals[1].sit?.id))animals[1].wait=performance.now()+14000;edit=false;sel=null;home()}
+function enter(n){const changed=!!street||room!==n||r!==p.rooms[n];drop27();moves=[];street=null;meal=null;room=n;p.floor=n;r=p.rooms[n];priorLayout=layout();animals=team32();active=animals[0];guide=null;animals.forEach(seat);if(animals[1]&&!isTub(animals[1].sit?.id))animals[1].wait=performance.now()+14000;edit=false;sel=null;home();if(changed)Transition119.scene()}
 function home(){if(edit||meal||street)drop27();recipeGame=null;if(edit&&meal)endMeal();if(edit)animals.forEach(stop);quiz=null;if(p.adult?.session)p.adult.session=null;$('panel').innerHTML='';save();hud()}
 const motifs={
  book:'<path fill="#83b8a0" d="M3 9Q12 5 22 10Q32 5 41 9V36Q30 33 22 38Q11 33 3 36Z"/><path fill="#fff7d9" d="M6 5Q16 4 22 9Q29 4 38 5V31Q28 30 22 35Q15 30 6 31Z"/><path d="M22 9V35M10 13l7 2m-7 5 7 2m11-9 6-1m-6 8 6-1"/><path fill="#ec7958" d="M28 6v12l3-3 3 2V5Z"/>',
@@ -1647,12 +1832,50 @@ function hud(){
  $('bar').className=street?'town':edit?'editing':meal?'eating':'room'
  if(street)return townUI()
  $('topbar').innerHTML=edit?'<b>もようがえ</b><span class="tip">'+(sel?'おく ばしょを タッチ':'かぐを えらんでね')+'</span>'+B('↶ もどす','undoMove()','undo'+(moves.length?'':' muted')):meal?'<b>おりょうり</b>'+wallet():
- nav('room',safe(p.name)+' ▾','families()','who')+B(roomName(room)+' ▾','rooms()','room22')+nav('star','やること '+journey().filter(Boolean).length+'/4','journal()','book')+nav('bow','なかま','friends32()')+(tour?'':albumButton108())+(tour?wallet():'<button class="asset56" aria-label="コインと もっている かぶ" onclick="Exchange56.port()">'+wallet()+'</button>')+(!tour&&r.kind!==5?Day51.button():'')+'<button class="gear" aria-label="おうちの人へ" onclick="settings()">'+icon('gear')+'</button>'
+ nav('room',safe(p.name)+' ▾','families()','who')+B(roomName(room)+' ▾','rooms()','room22')+nav('star','やること '+(tour?journey().filter(Boolean).length+'/4':missionCount116()+'/3'),'journal()','book')+nav('bow','なかま','friends32()')+(tour?'':albumButton108())+(tour?wallet():'<button class="asset56" aria-label="コインと もっている かぶ" onclick="Exchange56.port()">'+wallet()+'</button>')+(!tour&&r.kind!==5?Day51.button():'')+'<button class="gear" aria-label="おうちの人へ" onclick="settings()">'+icon('gear')+'</button>'
  if(meal)return mealBar()
  $('bar').innerHTML=edit?B('もちもの','bag()')+(!sel&&!tour&&r.kind!==5?B('かべ・ゆか','Decor47.open()'):'')+(sel?(new48(sel.id)||isMini44(sel.id)&&sel.id>=253?'':B(isFrame23(sel.id)?'🎨 がくのいろ':sel.id===228?(sel.a%2?'よこ 4マス':'たて 4マス'):'↻ まわす','rotate()'))+(bed43(sel)?B(sel.teddy?'🧸 おろす':'🧸 のせる','teddy43(sel)'):'')+B('しまう','putAway()'):'')+B('✓ できた','finishEdit()','on'):nav('book','まなぶ','study()')+(purchases().length?nav('basket','かご '+purchases().length,'kitchenHelp()','on'):'')+nav('shop','しょうてんがい','toTown()')+(r.kind===5?nav('chair','かぐや','Garden.shop()'):r.kind===2?nav('chair','かぐや','Spa.shop()')+nav('basket','バスボール','Bath.menu()'):nav('chair','かぐや',tour?'shop(0)':'shop(3)'))+nav('room','もようがえ','decorate()')
 }
 function safe(s){return s.replace(/[&<>"']/g,'')}
 function heading(s){return '<header>'+wallet()+'<strong>'+caption108(s)+'</strong><button aria-label="とじる" class="close" onclick="home()">×</button></header>'}
+// V119: brief visual feedback only. No input lock, delayed navigation, or coordinate transforms.
+const Transition119=(()=>{
+ const reduced=typeof matchMedia==='function'?matchMedia('(prefers-reduced-motion: reduce)'):null
+ let last='',canvasAnimation=null,pendingScene=false,observer=null
+ function animate(el,from,duration){
+  if(!el||typeof el.animate!=='function'||reduced?.matches||tour||opening)return null
+  try{return el.animate([{opacity:from},{opacity:1}],{duration,easing:'ease-out',fill:'none'})}catch{return null}
+ }
+ function key(root){
+  if(!root)return ''
+  if(root.id)return '#'+root.id
+  if(root.classList.contains('cards19'))return 'cards'
+  if(root.classList.contains('market'))return 'market'
+  // Do not reanimate between answers, redraws or repeated actions inside the same feature.
+  const groups=['.studyHub77','.studyJobs77','.studySub77','.levels','.lesson','.memo33','#breadLesson71','#englishListen72','.rooms22','.missions116','.map35','.cats47','#k52','.kitchenGrid','.look59','.records','.a21']
+  for(const q of groups)if(root.querySelector(q))return q==='.memo33'?'.lesson':q
+  return root.tagName.toLowerCase()
+ }
+ function onPanel(){
+  const el=$('panel').firstElementChild,next=key(el)
+  if(next!==last){last=next;if(el)animate(el,.88,115)}
+ }
+ function install(){
+  if(observer)return
+  last=key($('panel').firstElementChild)
+  observer=new MutationObserver(onPanel)
+  observer.observe($('panel'),{childList:true})
+ }
+ function scene(){if(!tour&&!opening&&!reduced?.matches)pendingScene=true}
+ function flush(){
+  if(!pendingScene)return
+  pendingScene=false
+  if(canvasAnimation)canvasAnimation.cancel()
+  canvasAnimation=animate($('c'),.93,120)
+ }
+ return {install,scene,flush,key}
+})()
+
 function modal(s,h){requestAnimationFrame(previews);$('panel').innerHTML='<article role="dialog" aria-modal="true">'+heading(s)+h+'</article>'}
 
 function families(){modal('だれのおうち？','<div>♪ BGM の おんりょう<div id="inside53">'+Bgm53.buttons()+'</div></div>'+B('タイトルへ','showWelcome()')+' '+B('あそびかた','lessonsMenu()')+B('もっている かぶ','Exchange56.port()')+grid(db.kids.map((k,i)=>B('🏠 '+safe(k.name), 'loadKid('+i+')',p===k?'on':'')).join('')+B('＋ つくる','kid()')))}
@@ -1889,8 +2112,8 @@ function read26(o,t){
 function chair26(o,t){
  let [x,y,w,h,img]=pose(o,t),v=o.sit
  g.save();g.translate(x,y);if(v.a===3)g.scale(-1,1)
- g.rotate(.016*Math.sin((t-o.since)/580))
- dressed(g,img,0,0,w,h,o.bunny?0:1)
+ if(v.a===0&&img===plush[o.bunny?2:3])Idle117.draw(g,img,0,0,w,h,o.bunny?0:1,o,t)
+ else{g.rotate(.016*Math.sin((t-o.since)/580));dressed(g,img,0,0,w,h,o.bunny?0:1)}
  if(v.a%2===0&&v.id%7===1)book26(w,h,t-o.since)
  g.restore()
  if(v.a===2){let [u,b,W,H]=furnishing(v);stamp(g,face(v.id,2),u,b,W,H)}
@@ -2834,7 +3057,7 @@ function resume(){
  let q=p.unsealing;if(!q)return shop()
  let k=Math.floor(q.ids[0]/50)
  if(q.step>0)return reveal()
- panel(series[k],'<div class="stage19"><div class="scene19">'+pack(k,true)+'</div>ゆびで よこに なぞってね　↔</div>'+row(btn('パックを あける','tear()','on')))
+ panel(series[k],'<div class="stage19"><div class="scene19">'+pack(k,true)+'</div>ゆびで よこに なぞってね　↔</div>'+row(btn('パックを あける','tear()','on')+btn('まとめて みる','result()')))
  swipe(document.querySelectorAll('.cards19 .foil19')[0],tear,34)
 }
 function tear(){
@@ -2842,12 +3065,15 @@ function tear(){
  q.step=1;save();bell(5)
  let el=document.querySelectorAll('.cards19 .foil19')[0]
  if(!el)return reveal()
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return reveal()
  el.classList.add('torn19');setTimeout(()=>{if(p.unsealing===q&&el.isConnected)reveal()},360)
 }
-function reveal(){
- let q=p.unsealing,i=q.step-1,id=q.ids[i],lv=rank(id)
- let badge=q.fresh[i]?'<b class="note19">NEW!</b>':''
- panel('カードを めくろう　'+(i+1)+' / 5','<div class="stage19 '+(lv===4?'magic19':lv>=2?'glory19':'')+'"><div class="scene19">'+btn(card(id,'deal19')+badge,'next('+i+')','bare19')+'</div><b>'+ranks[lv]+'　'+titles[id]+'</b></div>'+row(btn(i===4?'5まいを みる':'つぎの カード ▶','next('+i+')','on')+btn('まとめて みる','result()')))
+const freshBadge118=fresh=>fresh?'<span class="first118">はじめて！</span>':''
+ const rankTag118=lv=>'<span class="rankTag118" data-rank="'+lv+'">'+ranks[lv]+'</span>'
+ function reveal(){
+ let q=p.unsealing;if(!q||q.step<1||q.step>5)return
+ let i=q.step-1,id=q.ids[i],lv=rank(id)
+ panel('カードを めくろう　'+(i+1)+' / 5','<div class="stage19 opening118" data-rank="'+lv+'"><div class="scene19">'+btn(card(id,'deal19')+freshBadge118(q.fresh[i]),'next('+i+')','bare19 revealCard118 rankReveal118-'+lv)+'</div><div class="revealName118">'+rankTag118(lv)+'<span>'+titles[id]+'</span></div></div>'+row(btn(i===4?'5まいを みる':'つぎの カード ▶','next('+i+')','on')+btn('まとめて みる','result()')))
  bell([1,4,7,9,12][lv]);if(lv>=2)[7,12,16].slice(0,lv-1).forEach((n,j)=>setTimeout(()=>{if(p.unsealing===q&&q.step===i+1)bell(n)},(j+1)*145))
 }
 function next(i){let q=p.unsealing;if(!q||q.step!==i+1)return;if(i===4)return result();q.step++;save();reveal()}
@@ -2856,7 +3082,7 @@ function result(){
  if(p.unsealing){last={owner:p,...p.unsealing};delete p.unsealing;save()}
  if(!last||last.owner!==p)return album()
  let k=Math.floor(last.ids[0]/50)
- panel('アルバムに いれたよ！','<div class="results19">'+last.ids.map((id,i)=>btn(card(id)+(last.fresh[i]?'<b class="note19">NEW!</b>':''),'detail('+id+',true)','bare19')).join('')+'</div><b>あたらしい カード　'+last.fresh.filter(Boolean).length+'まい</b><p>'+series[k]+'　'+count(k)+' / 50</p>'+row((street?.shop===8&&available84(k*50)?(p.coins>=100?btn('おなじパックを かう　'+coinIcon100()+' 100','buy('+k+')','on'):'<small>あと '+(100-p.coins)+' まいで もう１パック</small>'):'')+btn('アルバム','album('+k+','+Math.floor(last.ids[0]%50/9)+')')+(street?btn('おみせへ','shop()'):'')+B('とじる','home()')))
+ panel('アルバムに いれたよ！','<div class="results19 resultCards118">'+last.ids.map((id,i)=>{const lv=rank(id);return btn(card(id)+freshBadge118(last.fresh[i])+rankTag118(lv),'detail('+id+',true)','bare19 resultCard118 rankReveal118-'+lv)}).join('')+'</div><div class="resultSummary118"><b>あたらしい カード　'+last.fresh.filter(Boolean).length+'まい</b></div><p>'+series[k]+'　'+count(k)+' / 50</p>'+row((street?.shop===8&&available84(k*50)?(p.coins>=100?btn('おなじパックを かう　'+coinIcon100()+' 100','buy('+k+')','on'):'<small>あと '+(100-p.coins)+'円で もう１パック</small>'):'')+btn('アルバム','album('+k+','+Math.floor(last.ids[0]%50/9)+')')+(street?btn('おみせへ','shop()'):'')+B('とじる','home()')))
 }
 let current=0,page=0
 function album(k=0,j=0){
@@ -3135,7 +3361,7 @@ function purchases(){return p.pantry||(p.pantry=[])}
 function toTown(){
  if(edit||meal||drag||!ready)return
  street={x:tour?doorX99(0):1000,cam:0,dest:null,shop:0,dist:0,sign:1}
- home();note('おみせを タッチして あるこう！')
+ home();Transition119.scene();note('おみせを タッチして あるこう！')
 }
 function townUI(){if(!tour)return Lane.ui();
  $('topbar').innerHTML='<b>どんぐり商店街</b>'+wallet()+(tour?'':albumButton108())+nav('basket','かご '+purchases().length,'shoppingBag()')
@@ -3145,20 +3371,23 @@ function arriveHome87(a){
  if(!a||street!==a)return
  const next=a.recipe65
  a.x=a.goal;a.dest=null;a.rate=0;street=null
- home();if(tour)guideStep('cook');else if(Number.isInteger(next))Kitchen52.arrive65(next)
+ home();Transition119.scene();if(tour)guideStep('cook');else if(Number.isInteger(next))Kitchen52.arrive65(next)
 }
 function actualShop90(i){return !!street&&street.shop===i&&street.dest===null&&Math.abs(street.x-doorX99(i))<2}
-function arriveShop88(a,i){
- if(!a||street!==a||i<=0)return
- a.x=doorX99(i);a.dest=null;a.rate=0;a.cam=clamp(a.x-600,0,tour?3280:3728);a.shop=i
- $('panel').innerHTML='';townUI();bell(8);shopDoor();if(tour)guideStep('soup')
+function arriveShop88(a,i,instant=false){
+ if(!a||street!==a||!Number.isInteger(i)||i<=0||i>=stores.length)return
+ a.x=doorX99(i);a.goal=a.x;a.dest=null;a.rate=0;a.cam=clamp(a.x-600,0,tour?3280:3728);a.shop=i
+ $('panel').innerHTML='';townUI()
+ // For a shortcut, paint the actual destination before opening its menu, not the old street position.
+ if(instant&&!tour){streetFrame(performance.now(),0);Transition119.flush()}
+ bell(8);shopDoor();if(tour)guideStep('soup')
 }
 function goShop(i,recipe=null){
- if(!street)return
+ if(!street||!Number.isInteger(i)||i<0||i>=stores.length)return
  const a=street
  if(!tour)Lane.cancelHeld88()
- // A second tap on the same shop skips only that route; ordinary arrival opens the very same shop UI.
- if(!tour&&i>0&&a.dest===i){arriveShop88(a,i);return}
+ // A second tap or an already-reached door enters immediately. No timer is added.
+ if(!tour&&i>0&&(a.dest===i||a.dest===null&&Math.abs(a.x-doorX99(i))<2)){recipeGame=null;delete a.recipe65;arriveShop88(a,i,true);return}
  // Tapping home a second time while the homeward walk is active finishes this very same return.
  if(i===0&&a.dest===0){
   if(Number.isInteger(recipe))a.recipe65=recipe
@@ -3183,9 +3412,9 @@ function streetFrame(t,dt){
  a.stride=(a.stride||0)+Math.min(Math.min(Math.abs(d),v)/82,dt/325)
  a.dist+=Math.min(Math.abs(d),v)
  if(Math.abs(d)<=v){
- a.x=a.goal;let i=a.dest;a.dest=null;a.rate=0;walking=false;townUI()
+ a.x=a.goal;let i=a.dest;a.dest=null;a.rate=0;walking=false
  if(i===0){arriveHome87(a);return}
- if(i>0)arriveShop88(a,i)
+ if(i>0)arriveShop88(a,i);else townUI()
  }else a.x+=v*a.sign
  }
  a.cam=clamp(a.x-600,0,tour?3280:3728);if(!tour)Lane.draw(t,a);else{
@@ -3667,7 +3896,7 @@ function specialtyRoom90(id){let kind=isYard23(id)?5:isTub(id)||isSpa24(id)?2:nu
 function placeOwned90(id){if(!p.bag.includes(id))return;let i=specialtyRoom90(id);if(i<0)return note('おく おへやを つくってね');if(street||i!==room)enter(i);place(id)}
 function buy(id){if(retiredFurniture89.has(id)||isCar42(id)||id>=275&&id<=278)return;if(extras[id]){let cost=extras[id].cost;if(p.coins<cost)return;let i=specialtyRoom90(id);if(i>=0&&(street||i!==room))enter(i);p.coins-=cost;p.bag.push(id);if(i<0){home();note('もちものに しまったよ。おく おへやを つくってね');return}place(id);return}let k=id%7,t=Math.floor(id/7);if(!owned(id)){if(p.coins<prices[k])return;p.coins-=prices[k];if(k===4)p.walls.push(t);else if(k===5)p.rugs.push(t);else p.bag.push(id)}place(id)}
 function decorate(){moves=[];priorLayout=layout();edit=true;sel=null;home();note('かぐを えらんで、みどりの しるしを タッチ！')}
-function finishEdit(){if(drag)return;Home48.step([],0,0);let first=!p.arranged&&priorLayout!==layout();if(first)p.arranged=true;animals.forEach(seat);edit=false;sel=null;home();if(first){bell(10);if(journey().every(Boolean))journal();else note('もようがえ できたね！')}}
+function finishEdit(){if(drag)return;Home48.step([],0,0);let changed=priorLayout!==layout(),first=!p.arranged&&changed;if(first)p.arranged=true;animals.forEach(seat);edit=false;sel=null;if(changed)missionSave116({decor:1});home();if(first){bell(10);if(journey().every(Boolean))journal();else note('もようがえ できたね！')}}
 
 function place(id){if(retiredFurniture89.has(id)||isGachaToy102(id))return;if(isYard23(id)&&r.kind!==5)return note('おにわに おいてね');if((isTub(id)||isSpa24(id))&&r.kind!==2)return note('おふろばに おいてね');moves=[];if(!edit)priorLayout=layout();let k=id%7;sel=null;edit=true;if(!extras[id]&&(k===4||k===5)){r[k===4?'wall':'rug']=Math.floor(id/7);if(k===4)r.paper47=-1}else{let i=p.bag.indexOf(id);if(i<0)return;let o={id,a:0};for(let n=0;n<60;n++){let j=(n+(isMini44(id)?(id>=253?13:43):id===228?13:isCar42(id)?13:isTub(id)?12:toyIds.includes(id)?52:id>=31?0:25))%60;o.x=j%10;o.z=Math.floor(j/10);if(fits(o)){p.bag.splice(i,1);r.things.push(o);sel=o;break}}if(!sel)note('あきが ないので もちものに しまったよ');else if(id>=31)note('おく ばしょを えらんで「できた」')}home()}
 function putAway(){
@@ -3749,7 +3978,7 @@ const G44=(()=>{
  const b=(t,f,c='')=>B(t,'G44.'+f,c)
  const bar=(...x)=>'<div class="line44">'+x.join('')+'</div>'
  const inShop=()=>street?.shop===7&&street.dest===null
- let phase='',owner,which=0,coins=0,angle=0,lobbyGroup=0
+ let phase='',owner,which=0,coins=0,angle=0,lobbyGroup=0,pending118=null
  function show(title,body,state,back=''){
   phase=state;owner=p;clearTimeout(timer);$('toast').textContent=''
   $('panel').innerHTML='<div id="g44" role="dialog" aria-label="'+title+'" style="--t:'+hue[which]+'"><div class="head44">'+(back?b('‹ もどる',back):wallet())+'<strong>'+title+'</strong>'+(back?wallet():B('とじる','home()'))+'</div><div class="body44">'+body+'</div></div>'
@@ -3766,7 +3995,7 @@ const G44=(()=>{
  }
  function machine(k){
   if(!inShop()||!safeSeries(k))return
-  which=k;lobbyGroup=Math.floor(k/4);coins=0;angle=0
+  which=k;lobbyGroup=Math.floor(k/4);coins=0;angle=0;pending118=null
   let enough=p.coins>=200
   show(names[k],'<div class="split44"><div class="vendor44">'+machineImg(k)+'<button id="knob44" aria-label="ハンドル"></button><i id="fall44"></i></div><div class="info44"><strong>１かい　'+coinIcon100()+' 200</strong><div class="samples44">'+range(6).map(j=>{let i=gachaPrizeSlot102(k,j);return img(i,qty(i)?'':'hidden44')}).join('')+'</div><div id="step44" aria-live="polite">'+(enough?'100えんを ２まい いれてね':'あと '+(200-p.coins)+'えん たりないよ')+'</div><div id="pay44">'+(enough?b('100','pay(0)','coin44')+b('100','pay(1)','coin44'):'')+'</div>'+b('コレクション　'+count(k)+' / 6','book('+k+')')+'</div></div>','coins','lobby()')
   let el=$('knob44'),last=null
@@ -3813,19 +4042,28 @@ const G44=(()=>{
   if(!save()){p.coins=oldCoins;p.bag.splice(oldBag);hud();machine(which);note('ほぞんできなかったよ。おかねも おもちゃも そのまま！');return}
   hud();bell(-3)
   $('knob44').classList.remove('ready44');$('knob44').style.transition='transform .63s ease-out';$('knob44').style.transform='rotate(360deg)'
-  $('step44').textContent='ガチャ ガチャ …';$('pay44').innerHTML=''
+  $('step44').textContent='ガチャ ガチャ …';$('pay44').innerHTML=b('すぐに みる','skip118()','skip118')
   root.querySelector('.head44').innerHTML=wallet()+'<strong>'+names[which]+'</strong><span></span>'
   $('fall44').className='rolling44'
-  const later=(ms,f)=>setTimeout(()=>{if(owner===p&&root===$('g44'))f()},ms)
+  // The purchase is already saved. Skipping only changes presentation; both routes share one result.
+  const q=pending118={owner:p,k:which,i,fresh,prize,root,done:false}
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return finish118(q)
+  const later=(ms,f)=>setTimeout(()=>{if(pending118===q&&!q.done&&q.owner===p&&q.root===$('g44'))f()},ms)
   later(235,()=>bell(0));later(630,()=>bell(5))
   later(1130,()=>{
-   show('なにが でるかな？','<div class="opening44"><button id="egg44" aria-label="カプセルを あける"><i></i><i></i></button><strong>カプセルを タッチ！</strong></div>','egg')
-   $('g44').querySelector('.head44 button').remove()
+   show('なにが でるかな？','<div class="opening44"><button id="egg44" aria-label="カプセルを あける"><i></i><i></i></button><strong>カプセルを タッチ！</strong>'+b('すぐに みる','skip118()','skip118')+'</div>','egg')
+   q.root=$('g44')
+   q.root.querySelector('.head44 button').remove()
    let egg=$('egg44')
-   egg.onclick=()=>{if(phase!=='egg')return;phase='reveal';egg.classList.add('pop44');bell(9)
-    setTimeout(()=>{if(egg.isConnected&&owner===p){detail(i,true,fresh,prize);bell(prize?16:12)}},400)}
+   egg.onclick=()=>{if(phase!=='egg'||pending118!==q)return;phase='reveal';egg.classList.add('pop44');bell(9)
+    setTimeout(()=>finish118(q),400)}
   })
  }
+ function finish118(q){
+  if(!q||q!==pending118||q.done||q.owner!==p||q.root!==$('g44')||!['spin','egg','reveal'].includes(phase))return
+  q.done=true;pending118=null;which=q.k;detail(q.i,true,q.fresh,q.prize);bell(q.prize?16:12)
+ }
+ function skip118(){finish118(pending118)}
  function book(k=0){
   if(!safeSeries(k))return
   which=k;lobbyGroup=Math.floor(k/4)
@@ -3841,9 +4079,13 @@ const G44=(()=>{
   if(gachaId102(i)<0||!qty(i))return
   which=series(i)
   let controls=bar('<small>ショーケースに かざれるよ</small>',b('コレクション','book('+which+')'))
-  show(won?(fresh?'はじめて ゲット！':'もう１こ ゲット！'):names[which],'<div class="display44">'+img(i,'big44')+'<strong>'+toys[i]+'</strong><span>もっている かず　'+qty(i)+'こ</span>'+
-   (prize?b('★ ６しゅ かんせい！ メダルを みる','shelf('+which+')','gold44'):'')+controls+
-   (won&&inShop()?(p.coins>=200?b('もういっかい　'+coinIcon100()+' 200','machine('+which+')','go44'):'<small>あと '+(200-p.coins)+'えんで もういっかい</small>'):'')+'</div>','detail',won?'lobby()':'book('+which+')')
+  const again=won&&inShop()?(p.coins>=200?b('もういっかい　'+coinIcon100()+' 200','machine('+which+')','go44'):'<small>あと '+(200-p.coins)+'えんで もういっかい</small>'):''
+  if(won&&prize){
+   const medal=gachaMedalSlot102(which),tiles=range(6).map(j=>{const slot=gachaPrizeSlot102(which,j);return '<div class="completeTile118'+(slot===i?' current118':'')+'">'+img(slot)+'<small>'+toys[slot]+'</small></div>'}).join('')
+   show('ぜんぶ そろったよ！','<div class="completion118"><h2 class="completeTitle118">'+names[which]+'　6 / 6</h2><div class="completePrizes118">'+tiles+'</div><div class="completeMedal118">'+img(medal)+'<strong>きねんの メダル<br>ゲット！</strong></div></div><div class="line44 completionControls118">'+b('メダルを みる','shelf('+which+')','gold44')+b('コレクション','book('+which+')')+again+'</div>','detail','lobby()')
+   return
+  }
+  show(won?(fresh?'はじめて ゲット！':'もう１こ ゲット！'):names[which],'<div class="display44'+(won?' win118'+(fresh?' isNew118':''):'')+'">'+(won&&fresh?'<span class="freshBadge118">はじめて！</span>':'')+img(i,'big44')+'<strong>'+toys[i]+'</strong><span>もっている かず　'+qty(i)+'こ</span>'+controls+again+'</div>','detail',won?'lobby()':'book('+which+')')
  }
  function shelf(k){if(safeSeries(k)&&qty(gachaMedalSlot102(k)))detail(gachaMedalSlot102(k))}
  let current
@@ -3876,7 +4118,7 @@ const G44=(()=>{
  if(phase!=='editor'||!r.things.includes(current)||!Number.isInteger(n)||n<0||n>6||i!==-1&&(gachaId102(i)<0||gachaMedal102(i)!==(n===6)||available(i)<1))return
  current.slots45[n]=i;save();bell(7);editor()
  }
- return {lobby,shop,book,visit,album,machine,pay,spin,detail,shelf,openCase,editor,slot,setSlot,toys}
+ return {lobby,shop,book,visit,album,machine,pay,spin,detail,shelf,openCase,editor,slot,setSlot,toys,skip118}
 })()
 function migrate45(v){
  for(let a of v.rooms)a.things=a.things.filter(o=>{
@@ -4668,7 +4910,7 @@ function pay(){if(street?.shop!==store||basket.some(i=>shop(i)!==store))return
  recipeGame={loose:true,free52:true,lv:p.levels[0],needs:[...new Set(basket)].map(id=>({id,goal:basket.filter(n=>n===id).length})),picks:basket.slice()};checkout()
 }
 function paid(q){
- if(!q.stored){for(let i of q.picks)stock()[i]++;q.stored=true;p.gotFood=true;save();hud()}
+ if(!q.stored){for(let i of q.picks)stock()[i]++;q.stored=true;p.gotFood=true;missionSave116({grocery:q.picks.length});hud()}
  let result=afterPay65()
  show('おかいもの できたね！','<p>' +chat54('paid', ['ありがとう！','また きてね！','じょうずに はらえたね！','おかいもの だいせいこう！'])+'　れいぞうこに いれたよ</p><div class="need52">'+q.picks.map(i=>'<div>'+img(i)+produce[i]+'</div>').join('')+'</div><div class="row52">'+b('かいものを つづける','shopList('+ store+')')+result+'</div>')
 }
@@ -4864,8 +5106,8 @@ function sit50(o,t){
  }
  shadow(x,y-6,w*.5,12)
  }
- g.translate(x,y);g.rotate(Math.sin((t-o.since)*.004)*(v.id===272?.039:.012))
- dressed(g,img,0,0,w,h,o.bunny?0:1);if(v.id===276||v.id===278)snack57(o,t,w,h);g.restore()
+ g.translate(x,y);if(v.id===270||v.id===275)Idle117.draw(g,img,0,0,w,h,o.bunny?0:1,o,t)
+  else{g.rotate(Math.sin((t-o.since)*.004)*(v.id===272?.039:.012));dressed(g,img,0,0,w,h,o.bunny?0:1)}if(v.id===276||v.id===278)snack57(o,t,w,h);g.restore()
 }
 
 
@@ -5091,7 +5333,7 @@ function rest(o,t){
  let v=o.sit,[x,y,w,h]=bounds(v)
  if(v.id>=270)return sit50(o,t);if(v.id===266)return ride49(o,t)
  if(v.id===268){let [a,b,W,H,img]=poseRest(o,t);g.save();g.translate(a,b);dressed(g,img,0,0,W,H,o.bunny?0:1);book26(W,H,t-o.since);g.restore();return}
- if(v.id!==261){let [a,b,W,H,img]=poseRest(o,t);g.save();if(v.id===259){g.beginPath();g.rect(a-W/2,y-h-H,W,1+H);g.clip()}dressed(g,img,a,b,W,H,o.bunny?0:1);g.restore();return}
+ if(v.id!==261){let [a,b,W,H,img]=poseRest(o,t);g.save();if(v.id===259){g.beginPath();g.rect(a-W/2,y-h-H,W,1+H);g.clip()}if(v.id===259||v.id===262)Idle117.draw(g,img,a,b,W,H,o.bunny?0:1,o,t);else dressed(g,img,a,b,W,H,o.bunny?0:1);g.restore();return}
  let k=o.bunny?0:1,s=Math.sqrt(size32(o)),breath=Math.sin(t*.0023)
  g.save();g.translate(x,y-h);g.scale(w/193,h/192)
  g.save();g.translate(0,10+breath*1.5);g.rotate(.06)
@@ -5462,6 +5704,176 @@ else if(o.route?.length){sheet=plush[a?0:1]}
 else if(o.love>t){sheet=set[2];let u=1-(o.love-t)/1500;y-=Math.max(0,1-Math.pow((u-.18)/.18,2))*27}
 }else if(drag?.o===o)y-=22
 return [x,y,h*sheet[3]/sheet[4],h,sheet]}
+// V117: Calm idle gestures for the existing front-facing standing/seated portraits.
+// All processing is visual only. The original actor position, action, collision and save are unchanged.
+const Idle117=(()=>{
+ const H=384,cache=new Map(),MAX_CACHE=8
+ const centers=[[[180,359],[343,357]],[[188,222],[358,222]],[[153,372],[322,370]],[[241,237],[420,237]]]
+ const neck=[.50,.43,.525,.49]
+ const reduced=typeof matchMedia==='function'?matchMedia('(prefers-reduced-motion: reduce)'):null
+ const canvas=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h})
+ const soft=v=>{v=clamp(v,0,1);return v*v*(3-2*v)}
+ function dependencies(img,who,look){
+  const [out,hair]=look,ids=[img[0]]
+  if(out)ids.push(out<4?15:20)
+  if(hair)ids.push(hair<4?15:20)
+  if(hair===8)ids.push(walkHat61+who*3,walkHat61+6+who)
+  if(hair>=10){const n=partyHats61+(hair-10)*12;ids.push(n+who*3,n+6+who*3)}
+  return [...new Set(ids)].filter(id=>typeof sources[id]==='string')
+ }
+ function sprite(img,who,look){
+  const i=plush.indexOf(img)
+  if(i<0)return null
+  const ids=dependencies(img,who,look)
+  // A lazy image can still be arriving. Never cache a placeholder or a fallback hairstyle.
+  if(ids.some(id=>art[id].pending58))return null
+  const key=[i,...look].join(':')
+  let s=cache.get(key)
+  if(s){cache.delete(key);cache.set(key,s);return s}
+  const w=H*img[3]/img[4],pad=Math.ceil(H*.30),cw=Math.ceil(w+pad*2),top=Math.ceil(H*.25),bottom=top+H
+  const base=canvas(cw,bottom+6),ctx=base.getContext('2d',{willReadFrequently:true}),cx=cw/2
+  dressed(ctx,img,cx,bottom,w,H,who,look)
+  // Match the approved preview: remove the faint low-alpha rectangular matte on the old standing crops.
+  // The character's opaque fabric, outfit and headwear remain untouched.
+  if(i<2){
+   const pixels=ctx.getImageData(0,0,cw,base.height),a=pixels.data
+   for(let k=3;k<a.length;k+=4)a[k]=Math.round(clamp((a[k]-95)/145,0,1)*255)
+   ctx.putImageData(pixels,0,0)
+  }
+  s={base,cx,top,bottom,w,i,hair:look[1],eyes:null,closed:null,half:null}
+  if(cache.size>=MAX_CACHE)cache.delete(cache.keys().next().value)
+  cache.set(key,s)
+  return s
+ }
+ function texel(a,w,x,y){return (Math.floor(y)*w+Math.floor(x))*4}
+ function eyeBounds(a,w,h,x,y){
+  const r=Math.round(H*.032);let sx=0,sy=0,n=0,x0=w,y0=h,x1=0,y1=0
+  for(let yy=Math.max(0,Math.round(y-r));yy<=Math.min(h-1,Math.round(y+r));yy++)
+   for(let xx=Math.max(0,Math.round(x-r));xx<=Math.min(w-1,Math.round(x+r));xx++){
+    const p=texel(a,w,xx,yy)
+    if(a[p+3]>190&&Math.max(a[p],a[p+1],a[p+2])<103){
+     sx+=xx;sy+=yy;n++;x0=Math.min(x0,xx);x1=Math.max(x1,xx);y0=Math.min(y0,yy);y1=Math.max(y1,yy)
+    }
+   }
+  if(n<12||x1-x0>H*.065||y1-y0>H*.067)return null
+  const rx=Math.max(8,(x1-x0+1)*.5+3),ry=Math.max(8,(y1-y0+1)*.5+3)
+  return {x:Math.round(sx/n),y:Math.round(sy/n),rx,ry}
+ }
+ function buildEyes(s){
+  if(s.eyes!==null)return s.eyes
+  const {base,cx,top,i,w}=s,ctx=base.getContext('2d'),data=ctx.getImageData(0,0,base.width,base.height),a=data.data
+  const sw=base.width,sh=base.height,im=plush[i]
+  s.eyes=centers[i].map(([x,y])=>eyeBounds(a,sw,sh,cx-w/2+x*H/im[4],top+y*H/im[4]))
+  return s.eyes
+ }
+ function blinkSprite(s,closed){
+  const prop=closed?'closed':'half'
+  if(s[prop])return s[prop]
+  const base=s.base,eyes=buildEyes(s),sw=base.width,sh=base.height
+  // Unusual hats or partly occluded eyes: leave the face unchanged rather than covering another feature.
+  if(eyes.some(e=>!e))return s[prop]=base
+  const out=canvas(sw,sh),ctx=out.getContext('2d',{willReadFrequently:true})
+  ctx.drawImage(base,0,0)
+  const original=base.getContext('2d').getImageData(0,0,sw,sh).data
+  for(const [ei,e] of eyes.entries()){
+   const {x,y,rx,ry}=e,r=Math.ceil(Math.max(rx,ry)+3),n=2*r+1
+   const box=ctx.getImageData(x-r,y-r,n,n),a=box.data,ep=canvas(n,n),ec=ep.getContext('2d'),em=ec.createImageData(n,n)
+   // Find a patch of existing fur, not a hat brim or transparent edge. Match the nearby colour.
+   const side=ei?1:-1,ring=[0,0,0],ringCount={n:0}
+   for(let v=-r;v<=r;v++)for(let u=-r;u<=r;u++){
+    let d=Math.hypot(u/rx,v/ry),p=texel(original,sw,x+u,y+v)
+    if(d>.84&&d<1.15&&original[p+3]>200&&Math.max(original[p],original[p+1],original[p+2])>142){for(let k=0;k<3;k++)ring[k]+=original[p+k];ringCount.n++}
+   }
+   if(!ringCount.n)return s[prop]=base
+   for(let k=0;k<3;k++)ring[k]/=ringCount.n
+   const a0=Math.round(H*.062),a1=Math.round(H*.034)
+   const candidates=[[0,-a0],[side*a0,-a1],[-side*a0,-a1],[side*a0,0],[0,a0]].map(([dx,dy])=>{
+    let sum=[0,0,0],bad=0,total=0
+    for(let v=-r;v<=r;v+=2)for(let u=-r;u<=r;u+=2){
+     if(Math.hypot(u/rx,v/ry)>1)continue
+     const px=x+u+dx,py=y+v+dy
+     if(px<0||px>=sw||py<0||py>=sh){bad++;total++;continue}
+     let p=texel(original,sw,px,py)
+     if(original[p+3]<220||Math.max(original[p],original[p+1],original[p+2])<135)bad++
+     for(let k=0;k<3;k++)sum[k]+=original[p+k]
+     total++
+    }
+    const mean=sum.map(v=>v/Math.max(1,total))
+    const score=500*bad/Math.max(1,total)+Math.hypot(...ring.map((v,k)=>v-mean[k]))
+    return {dx,dy,mean,bad:bad/Math.max(1,total),score}
+   }).sort((a,b)=>a.score-b.score)
+   const best=candidates[0]
+   if(!best||best.bad>.12)return s[prop]=base
+   for(let v=-r;v<=r;v++)for(let u=-r;u<=r;u++){
+    const p=((v+r)*n+u+r)*4,src=texel(original,sw,x+u,y+v)
+    const d=Math.hypot(u/rx,v/ry),weight=clamp((1.06-d)*4.2,0,1)
+    const qx=clamp(x+u+best.dx,0,sw-1),qy=clamp(y+v+best.dy,0,sh-1),q=texel(original,sw,qx,qy)
+    for(let k=0;k<3;k++){
+     const fur=clamp(original[q+k]+ring[k]-best.mean[k],0,255)
+     a[p+k]=Math.round(original[src+k]*(1-weight)+fur*weight)
+     em.data[p+k]=original[src+k]
+    }
+    a[p+3]=original[src+3]
+    const dark=clamp((177-Math.max(original[src],original[src+1],original[src+2]))/65,0,1)
+    em.data[p+3]=Math.round(original[src+3]*dark*clamp((1.02-d)*6,0,1))
+   }
+   ctx.putImageData(box,x-r,y-r)
+   ec.putImageData(em,0,0)
+   const bh=Math.max(3,Math.round(n*(closed?.10:.49)))
+   ctx.drawImage(ep,x-r,y-bh/2,n,bh)
+  }
+  return s[prop]=out
+ }
+ function pulse(t,period,center,width,offset){
+  const a=((t+offset)%period+period)%period
+  return soft(1-Math.abs(a-center)/(width/2))
+ }
+ function motion(o,t,seated){
+  const id=Number.isInteger(o?.who32)?o.who32:(o?.bunny?0:1),offset=(id+1)*1373
+  const breathe=(seated?.007:.0048)*Math.sin((t+offset)/(seated?600:720))
+  const blink=pulse(t,4700+id*310,1850,230,offset)
+  const lean=(id%2?-1:1)*(seated?2.1:2.8)*pulse(t,9700+id*570,5200,2100,offset)
+  const ear=(!seated?.044:.026)*(pulse(t,8100,3400,480,offset)-.38*pulse(t,8100,3780,360,offset/1.01))
+  const nod=seated?.012*pulse(t,11300,6700,2100,offset):0
+  return {breathe,blink:blink>.71?2:blink>.11?1:0,lean,ear,nod}
+ }
+ function draw(c,img,x,y,w,h,who,o,t){
+  if(tour||edit||meal||drag?.o===o||o?.route?.length||o?.love>t||reduced?.matches)return dressed(c,img,x,y,w,h,who)
+  const look=costume32(who),s=sprite(img,who,look)
+  if(!s)return dressed(c,img,x,y,w,h,who)
+  const m=motion(o,t,s.i>=2),src=m.blink?blinkSprite(s,m.blink===2):s.base
+  c.save();c.translate(x,y);c.scale(h/H,h/H*(1+m.breathe))
+  const theta=m.lean*Math.PI/180,headEnd=s.top+H*(neck[s.i]+.11),pivot=s.top+H*neck[s.i]
+  const ear=(who===0&&[0,1].includes(s.hair))?m.ear:0,earEnd=s.top+H*.235
+  const xshift=py=>theta*(pivot-py)*soft((headEnd-py)/(H*.17))
+  const yshift=py=>H*m.nod*soft((headEnd-py)/(H*.50))
+  const eshift=py=>s.w*ear*clamp((earEnd-py)/(H*.25),0,1)**1.3
+  if(Math.abs(m.lean)+Math.abs(ear*100)+Math.abs(m.nod*100)<.01){
+   c.drawImage(src,-s.cx,-s.bottom)
+  }else{
+   // Canvas band deformation: anchor the body and the feet; accessories share the head transform.
+   // The same continuous transform is used for adjoining bands, so no cut-out seam is introduced.
+   const cuts=[0];for(let py=22;py<headEnd;py+=22)cuts.push(py)
+   cuts.push(Math.round(headEnd),src.height)
+   for(let j=0;j<cuts.length-1;j++){
+    const a=cuts[j],b=cuts[j+1],sh=b-a;if(sh<1)continue
+    const drawBand=(sx,sw,left)=>{
+     let ax=xshift(a)+(left?eshift(a):0),bx=xshift(b)+(left?eshift(b):0)
+     const ya=a+yshift(a),yb=b+yshift(b),dy=yb-ya
+     c.save();c.transform(1,0,(bx-ax)/sh,dy/sh,ax,-s.bottom+ya)
+     const sy=Math.max(0,a-3),ey=Math.min(src.height,b+3),ext=ey-sy
+     // Extend both source strips by 3 px so subpixel transforms never expose a transparent seam.
+     c.drawImage(src,sx,sy,sw,ext,sx-s.cx,sy-a,sw,ext);c.restore()
+    }
+    if(ear&&a<earEnd){const cut=Math.round(s.cx);drawBand(0,cut,true);drawBand(cut,src.width-cut,false)}
+    else drawBand(0,src.width,false)
+   }
+  }
+  c.restore()
+ }
+ return {draw,motion,cache,buildEyes,sprite}
+})()
+
 function pet(o,t){return show32(o,()=>paint32(o,t))}
 function paint32(o,t){let [x,y,w,h,img]=pose(o,t),held=drag?.o===o,sleep=bed43(o.sit)&&!edit&&!held
 if(!held&&!edit&&player27(o))return catcher27(o,t)
@@ -5477,6 +5889,7 @@ shadow(x,y+(held?20:0),w*.65,15)
 g.save();g.translate(x,y)
 let who=o.bunny?0:1
 if(moving)walkBody(o,who,h,(o.step||0)*2.12,o.strength||0)
+else if(!edit&&!held&&!meal&&!tour&&!o.sit&&!o.read&&!stationary&&plush[who]===img)Idle117.draw(g,img,0,0,w,h,who,o,t)
 else dressed(g,img,0,0,w,h,who)
 g.restore()
 if(edit)return
@@ -5484,7 +5897,7 @@ if(edit)return
 
 if(o.love>t||held){g.save();g.shadowColor='white';g.shadowBlur=6;label('♥',x+w*.45,y-h+12+Math.sin(t/140)*7,40,'#ed5465');g.restore()}}
 function frame(t){requestAnimationFrame(frame);if(opening)return;if(t-last<30||$('panel').innerHTML)return;let dt=Math.min(70,t-last);last=t;if(!ready){rect(0,0,1200,820,'#fff3d5');label('どんぐりの家　⋯',600,420,42,'#965426');return}
-if(street){streetFrame(t,dt);if(tour)guidePaint(t);return}
+if(street){streetFrame(t,dt);if(street)Transition119.flush();if(tour)guidePaint(t);return}
 backdrop()
 Day51.scene(t)
 if(guide&&t<guide.end&&!edit){let [x,y]=P(guide.x,guide.z);oval(x,y,25,10,'#fff8c7c0');oval(x,y,14,5,'#ec9147')}
@@ -5496,7 +5909,7 @@ for(let o of animals){if(diner(o))continue;if(!meal&&!edit&&drag?.o!==o&&(!tour|
 for(let v of r.things)if(isTub(v.id)&&v.floats?.length)list.push([v.z+1.09,()=>Bath.water(v,...furnishing(v),t)])
 for(let v of r.things)if(reading27(v))list.push([v.z+(size(v)[1]-1)/2+.09,()=>story27(v,t)])
 for(let v of r.things)if(v.teddy&&bed43(v))list.push([v.z+size(v)[1]-.34,()=>drawTeddy43(v)]);if(toss27&&toss27.start!==null)list.push([toss27.z+.1,()=>ball27(t)])
-list.sort((a,b)=>a[0]-b[0]).forEach(v=>v[1]());Day51.lighting(t)
+list.sort((a,b)=>a[0]-b[0]).forEach(v=>v[1]());Day51.lighting(t);Transition119.flush()
 if(tour){
  if(tour.step==='walking'&&!animals[0].route.length)nextPractice()
  else if(tour.step==='eating'&&!meal)nextPractice()
@@ -6290,7 +6703,7 @@ const EnglishListen72=(()=>{
      if(challenge76){if(!bonusEarned91){reward91=10;bonusEarned91=true}}
      else reward91=35
     }else reward91=25+5*(seq.length-missed74.size)
-    if(reward91){p.coins+=reward91;save();hud();bell(12)}
+    if(reward91){p.coins+=reward91;if(mode===2&&!challenge76)missionSave116({help:1});else save();hud();bell(12)}
    }
   }
   draw()
@@ -6384,7 +6797,7 @@ const BreadLesson71=(()=>{
    if(paid)return
    if(!Number.isSafeInteger(p.coins+reward106)){feedback='コインが いっぱいだよ。';refresh();return}
    p.coins+=reward106
-   if(!save()){p.coins-=reward106;feedback='ほぞん できなかったよ。もういちど おしてね。';refresh();return}
+   if(!missionSave116({help:1,bread:1})){p.coins-=reward106;feedback='ほぞん できなかったよ。もういちど おしてね。';refresh();return}
    paid=true;step=3;hud();bell(12);render();return
   }
   step++;reset();render()
@@ -6676,7 +7089,7 @@ function deck(i,l,seed){
  return questions
 }
 function level(i){
- modal(subs[i]+'　レベルを えらぼう','<div class="levels">'+topics[i].map((t,j)=>B('Lv.'+(j+1)+'　'+t+' <small class="amount33">'+amounts33[i][j]+'問</small>'+(p.levels[i]===j+1?'　⭐':' '),'selectLesson('+i+','+(j+1)+')',p.levels[i]===j+1?'on':'')).join('')+'</div><p>⭐ おすすめに ちょうせんすると ＋25円</p>'+B('← きょうか','studySubjects77()'))
+ modal(subs[i]+'　レベルを えらぼう','<div class="levels">'+topics[i].map((t,j)=>B('Lv.'+(j+1)+'　'+t+' <small class="amount33">'+'もんだいの しゅるい：'+amounts33[i][j]+'</small>'+(p.levels[i]===j+1?'　⭐':' '),'selectLesson('+i+','+(j+1)+')',p.levels[i]===j+1?'on':'')).join('')+'</div><p>1かい 5もん。おすすめを クリアすると ＋25円</p>'+B('← きょうか','studySubjects77()'))
 }
 function start(i,l){quiz={ids33:deal33(i,l),i,l,n:0,ok:0,auto:l===p.levels[i],seed:rnd(1e9),wrong:[]};question()}
 let recap=null
@@ -6734,7 +7147,7 @@ function answer(j,btn){
  p.coins+=gain;p.stats[i][0]+=q.ok;p.stats[i][1]+=5
  if(q.auto)p.levels[i]=clamp(q.l+(q.ok>=4?1:q.ok<=1?-1:0),1,5)
  recap={i,l:q.l,cards:q.wrong.map(n=>q.cards[n])}
- save();hud()
+ missionSave116({['quiz'+i]:1});hud()
  modal('できたね！','<h1>'+coinIcon100()+' ＋'+gain+'</h1>いっぱつ せいかい　'+q.ok+' / 5'+(q.auto?'　⭐ ＋25円 ふくむ':'')+'<p>つぎの おすすめ　Lv.'+p.levels[i]+'　'+topics[i][p.levels[i]-1]+'</p>'+(q.wrong.length?'<p>'+B('まちがえた '+q.wrong.length+'もんを おさらい','review()','on')+'</p>':'')+B('やること','journal()')+' '+B('かぐや','shop(0)')+' '+B('まなぶ','study()'))
 }
 let tour=null,opening=false
@@ -7070,7 +7483,7 @@ const Shops36=(()=>{
  shuffle(job.picks);task('ぴったり！ つぎは どれかな？')
  }
  function wrap(){if(job?.wrap)done(30)} function done(n){
- if(!job)return;job=null;p.coins+=n;save();hud();bell(12)
+ if(!job)return;job=null;p.coins+=n;missionSave116({help:1});hud();bell(12)
  show(box('ありがとう！','<p>おきゅうりょう　'+coinIcon100()+' ＋'+n+'円</p>'+back()+b('もういちど','work()','on')),data[0])
  }
  function cards(){
@@ -7172,6 +7585,7 @@ const Lane=(()=>{const paving=new Image();paving.src='v57/3bacfb704a05cd186bb2.w
   if(!route)return
   route.hidden=a.dest===null
   route.firstElementChild.textContent=a.dest===0?'おうちへ':a.dest>0?stores[a.dest]+'へ':a.hold88?'あるいて いるよ':'おさんぽ中'
+   const fast=route.querySelector('.skipRoute119');if(fast)fast.hidden=!(a.dest>0)
  }
  function stopWalk88(a){
   if(!a||street!==a)return
@@ -7219,7 +7633,7 @@ const Lane=(()=>{const paving=new Image();paving.src='v57/3bacfb704a05cd186bb2.w
  cancelHeld88();load()
  $('topbar').innerHTML='<b>どんぐり商店街</b>'+wallet()+Kitchen52.townMemo65()+B('アルバム','Cards.album()')+B('かご '+purchases().length,'shoppingBag()')
  let bar=$('bar');bar.className='lane35'
- bar.innerHTML='<button type="button" data-lane-dir88="-1" aria-label="ひだりへ（なが押しでつづける）">◀</button>'+B(street.dest===0?'おうち<br><small>すぐ もどる</small>':'おうち','goShop(0)',street.dest===0?'on':'')+B('ちず','Lane.map()','on')+'<button type="button" data-lane-dir88="1" aria-label="みぎへ（なが押しでつづける）">▶</button>'+'<div class="route88" id="laneRoute88" hidden><span aria-live="polite"></span>'+B('ここで とまる','Lane.stop88()')+'</div>'
+ bar.innerHTML='<button type="button" data-lane-dir88="-1" aria-label="ひだりへ（なが押しでつづける）">◀</button>'+B(street.dest===0?'おうち<br><small>すぐ もどる</small>':'おうち','goShop(0)',street.dest===0?'on':'')+B('ちず','Lane.map()','on')+'<button type="button" data-lane-dir88="1" aria-label="みぎへ（なが押しでつづける）">▶</button>'+'<div class="route88" id="laneRoute88" hidden><span aria-live="polite"></span>'+B('すぐ はいる','Lane.finish119()','skipRoute119 on')+B('ここで とまる','Lane.stop88()')+'</div>'
  for(let button of bar.querySelectorAll('[data-lane-dir88]'))attachArrow88(button,Number(button.dataset.laneDir88))
  refreshRoute88()
  }
@@ -7230,10 +7644,18 @@ const Lane=(()=>{const paving=new Image();paving.src='v57/3bacfb704a05cd186bb2.w
  if(y<570)return goShop(order[clamp(Math.floor(u/width),0,10)])
  delete street.recipe65;street.dest=-1;street.goal=clamp(u,94,4836);townUI()
  }
- function jump(i){if(!street)return;cancelHeld88();street.x=doors[i];street.cam=clamp(street.x-600,0,3728);goShop(i)}
+ function finish119(){const a=street;if(!a||tour||!Number.isInteger(a.dest)||a.dest<=0||a.dest>=stores.length)return;goShop(a.dest)}
+ function jump(i){
+  if(!street||tour||!Number.isInteger(i)||i<0||i>=stores.length)return
+  cancelHeld88();let a=street
+  delete a.recipe65;delete a.hold88;recipeGame=null
+  a.goal=doors[i];a.x=a.goal;a.dest=null;a.rate=0
+  if(i===0){arriveHome87(a);return}
+  arriveShop88(a,i,true)
+ }
  function map(){
  cancelHeld88();load()
- modal('どこへ いく？','<div class="map35">'+order.map((i,k)=>B('<canvas width="224" height="180"></canvas>'+stores[i],'Lane.jump('+i+')')).join('')+'</div>'+B('おうちへ','goShop(0)')+B('あるいて いく','home()'))
+ modal('どこへ いく？','<div class="map35">'+order.map((i,k)=>B('<canvas width="224" height="180"></canvas>'+stores[i],'Lane.jump('+i+')')).join('')+'</div>'+B('すぐ おうちへ','Lane.jump(0)')+B('あるいて いく','home()'))
  document.querySelectorAll('.map35 canvas').forEach((c,k)=>{let i=order[k],v=sourceOrder99.indexOf(i),im=pics[v<5?0:v<8?1:v-6]
  const draw=()=>{let f=facade99(i);if(f&&c.isConnected)c.getContext('2d').drawImage(f.im,f.sx,f.im.height*.16,f.sw,f.im.height*.62,0,0,224,180)}
  if(im.naturalWidth)draw();else im.addEventListener('load',draw,{once:true})})
@@ -7263,7 +7685,7 @@ const Lane=(()=>{const paving=new Image();paving.src='v57/3bacfb704a05cd186bb2.w
  g.fillStyle=j%2?'#fff4b997':'#ffc991aa';g.beginPath();g.ellipse(x,y,8,3,t/590+j,0,7);g.fill()}
  g.restore()
  }
- return {ui,map,jump,step,tap,draw,stop88,cancelHeld88}
+ return {ui,map,jump,step,tap,draw,stop88,cancelHeld88,finish119}
 })()
 
 const Bakery=(()=>{
@@ -7316,7 +7738,7 @@ function buy(){
  p.stock52??=Array(39).fill(0)
  for(let i of items)if(codes[i]>=0)p.stock52[codes[i]]++
  if(sweet.length)purchases().push({j:3,needs:[{id:8,goal:sweet.length}],picks:sweet.map(()=>8),total:sweet.reduce((v,i)=>v+cost[i],0),stage:'paid',bread35:sweet,stored:true})
- p.gotFood=true;save();hud();bell(10)
+ p.gotFood=true;missionSave116({grocery:items.length});hud();bell(10)
  let text=(items.length>sweet.length?'しょくざいは れいぞうこへ。':'')+(sweet.length?'おやつパンは かごに いれたよ！':'')
  view(panel('おかいあげ ありがとう！','<div class="tray35">'+items.map(product).join('')+'</div><p>'+text+'</p>'+btn('おみせへ','lobby()')+Kitchen52.afterPay65()),'おかいもの できたね！')
  paintFood()
@@ -7366,8 +7788,8 @@ function answer(v){
  if(!job)return
  let ans=20-cost[job.id]
  if(v!==ans){bell(-3);$('hint35').innerHTML='<small>のこりの おかねを かぞえよう</small><div class="tender104"><div class="tenderCoins104">'+cashCoins103(splitCash(ans))+'</div></div>';return}
- let reward=job.only?15:45,i=job.id;job=null;p.coins+=reward;save();hud();bell(12)
- view(panel('ありがとう！',pic(i)+'<p>おつり '+ans+'円　せいかい！<br>おきゅうりょう '+coinIcon100()+' ＋'+reward+'円</p>'+btn('もういちど','order()')+btn('おみせへ','lobby()','on'),'bill35'),'おしごと かんりょう')
+ let only=job.only,reward=only?15:45,i=job.id;job=null;p.coins+=reward;missionSave116({help:1,bread:1});hud();bell(12)
+ view(panel('ありがとう！',pic(i)+'<p>おつり '+ans+'円　せいかい！<br>おきゅうりょう '+coinIcon100()+' ＋'+reward+'円</p>'+btn('もういちど',only?'cashJob()':'order()')+btn('おみせへ','lobby()','on'),'bill35'),'おしごと かんりょう')
 }
 return {open,exit,lobby,talk,shelf,pick,undo,pay,buy,order,knead,pound,shape,checkout,answer,cashJob}
 })()
@@ -8240,22 +8662,31 @@ function chooseFrame64(i,j){
  if(j<0)return note('かざれる おへやが ないよ')
  draftFrame64={owner:p,shot,i,j}
  const rooms=p.rooms.map((a,k)=>photoRoom64(a)?B(mark28(a)+' '+roomName(k),'Trip38.chooseFrame64('+i+','+k+')',k===j?'on':''):'').join('')
- modal('どのおへやに かざる？','<p>しゃしんは アルバムにも のこるよ。'+(f?'いまの がくと いれかえるよ。':'')+'</p><div class="photo64rooms">'+rooms+'</div>'+B('アルバムへ もどる','Trip38.photo('+i+')')+' '+B(f?'いれかえる':'ここに かざる','Trip38.hangFrame64()','on'))
+ modal('どのおへやに かざる？','<p>しゃしんは アルバムにも のこるよ。'+(f?'いまの がくと いれかえるよ。':'')+'</p><p id="frameStatus115" role="status"></p><div class="photo64rooms">'+rooms+'</div>'+B('アルバムへ もどる','Trip38.photo('+i+')')+' '+B(f?'いれかえる':'ここに かざる','Trip38.hangFrame64()','on'))
 }
 function hangFrame64(){
- const d=draftFrame64;draftFrame64=null
+ const d=draftFrame64
  if(!d||d.owner!==p||p.trips38?.[d.i]!==d.shot||!photoRoom64(p.rooms[d.j])||tour||meal||drag)return
+ const old=p.photoFrame64
  p.photoFrame64={room:d.j,shot:JSON.parse(JSON.stringify(d.shot))}
- token++;enter(d.j);bell(9);note('かべに しゃしんを かざったよ！')
+ if(!save()){
+  if(old===undefined)delete p.photoFrame64;else p.photoFrame64=old
+  const msg=$('frameStatus115');if(msg)msg.textContent='ほぞんできなかったよ。もういちど ためしてね。'
+  return
+ }
+ draftFrame64=null;token++;enter(d.j);bell(9);note('かべに しゃしんを かざったよ！')
 }
 function frameMenu64(){
  if(!frameIn64(r)||tour||meal||drag)return
- modal('かべの しゃしん','<canvas id="previewPhoto64" width="300" height="200" aria-label="かざっている しゃしん"></canvas><p>アルバムから べつの しゃしんに かえられるよ。</p>'+B('べつの しゃしんを えらぶ','Trip38.album(true)','on')+' '+B('かべから はずす','Trip38.removeFrame64()'))
+ modal('かべの しゃしん','<canvas id="previewPhoto64" width="300" height="200" aria-label="かざっている しゃしん"></canvas><p>アルバムから べつの しゃしんに かえられるよ。</p><p id="frameStatus115" role="status"></p>'+B('べつの しゃしんを えらぶ','Trip38.album(true)','on')+' '+B('かべから はずす','Trip38.removeFrame64()'))
  $('previewPhoto64').getContext('2d').drawImage(framedRaster64(p.photoFrame64.shot),0,0)
 }
 function removeFrame64(){
  if(!frameIn64(r)||tour||meal||drag)return
- delete p.photoFrame64;wallShot64=null;home();note('がくを はずしたよ。アルバムは そのまま')
+ const old=p.photoFrame64
+ delete p.photoFrame64
+ if(!save()){p.photoFrame64=old;const msg=$('frameStatus115');if(msg)msg.textContent='ほぞんできなかったよ。もういちど ためしてね。';return}
+ wallShot64=null;home();note('がくを はずしたよ。アルバムは そのまま')
 }
 return {setup,select,close,board,map,drive,play,snap,cancelSnap67,saveSnap67,fullAlbum70,album,photo,selectDest68,toggleFavorite70,back,switch41,wallPhoto64,hitPhoto64,refreshPhoto64,chooseFrame64,hangFrame64,frameMenu64,removeFrame64}
 })()
@@ -8656,7 +9087,15 @@ return {zoom(el){let wide=el.parentNode.classList.toggle("wide57");el.setAttribu
 
 
 for(let k of db.kids)if(k.introSeen===undefined)k.introSeen=true
-if(!db.kids.length)db.kids.push({introSeen:false,name:'こども1',coins:40,levels:Array(6).fill(1),stats:subs.map(()=>[0,0]),...newHouse()});loadKid(db.n);showWelcome();requestAnimationFrame(frame)
+let lastMissionDay116=goalDay63()
+function refreshMissionDay116(){
+ if(goalDay63()===lastMissionDay116)return
+ lastMissionDay116=goalDay63()
+ if(!tour&&!opening&&!edit&&!meal&&!street){hud();if(document.querySelector('.missions116'))journal()}
+}
+setInterval(refreshMissionDay116,30000)
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshMissionDay116()})
+if(!db.kids.length)db.kids.push({introSeen:false,name:'こども1',coins:40,levels:Array(6).fill(1),stats:subs.map(()=>[0,0]),...newHouse()});loadKid(db.n);showWelcome();Transition119.install();requestAnimationFrame(frame)
 // Mobile rotation sends resize and visualViewport events at different times.
 // Re-read the visible geometry, including the delayed Safari updates, without rebuilding the game.
 const View109=(()=>{
