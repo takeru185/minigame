@@ -4,7 +4,7 @@
 #trip38 .dock38{flex-wrap:wrap}
 #trip38 .dock38 button[onclick^="Trip38.chooseFrame64"]{min-height:42px}
 </style>
-<title>どんぐりの家 Ver.119</title><style id="mission116">
+<title>どんぐりの家 Ver.121</title><style id="mission116">
 #panel article:has(.missions116){width:min(94vw,650px);overflow-x:hidden}
 #panel .missions116{margin:0 auto 1em;padding:clamp(8px,2vmin,15px);background:#fff9e8;border:2px solid #c9995a;border-radius:14px;color:#624222;max-width:560px;text-align:center}
 #panel .missions116 h2{font-size:clamp(17px,3.8vmin,25px);margin:0 0 .3em}
@@ -110,7 +110,11 @@
 #panel #g44 .coin44{font:bold 3.3vmin Georgia;color:#9b5819;padding:0;width:10vmin;aspect-ratio:1;border-radius:50%;border:.7vmin double #bd722a;background:radial-gradient(#fff4b3,#ffcf54);box-shadow:inset 0 0 0 .45vmin #fff1a4,0 .6vmin #bc6a1b}
 #panel #g44 .paid44{opacity:.23;box-shadow:none}
 #fall44{position:absolute;top:76%;left:34%;width:32%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 21%,#ffffffe0 0 6%,transparent 12%),linear-gradient(155deg,var(--t) 49%,#fff9e9 50%);box-shadow:inset -5px -6px 8px #61331f44;opacity:0}
-#fall44.rolling44{animation:fall44 .55s .55s both}
+#fall44.rolling44{animation:fall44 .55s .82s both}
+#panel #g44 #knob44.turning120{animation:turn120 1s cubic-bezier(.25,.7,.25,1) both}
+@keyframes turn120{from{transform:rotate(var(--turnFrom120,0deg))}to{transform:rotate(360deg)}}
+#panel #g44 .opening44 #egg44{pointer-events:none;cursor:default}
+#panel #g44 .opening44 strong{min-height:1.3em}
 @keyframes fall44{0%{transform:translateY(-60%) scale(.3);opacity:0}50%{transform:translateY(24%);opacity:1}75%{transform:translateY(-10%)}100%{transform:translateY(6%) rotate(75deg);opacity:1}}
 #g44 .opening44{min-height:52vh;background:radial-gradient(#ffe78f99,transparent 65%)}
 #panel #g44 #egg44{border:0;background:none;box-shadow:none;position:relative;width:33vmin;aspect-ratio:1;padding:0;animation:shake44 .8s ease-in-out 1}
@@ -278,7 +282,7 @@ body{min-height:100vh;background:radial-gradient(ellipse,#966036,#442817)}main{m
 .cards19 .tc19{position:relative;display:block;aspect-ratio:2/3;width:var(--cw, min(34vmin,52vw));border-radius:6%;box-shadow:0 .5vmin 1vmin #210b064d;overflow:hidden;isolation:isolate;transform:perspective(800px) rotateY(var(--tilt,0deg))}
 .tc19 canvas{display:block;width:100%;height:100%}
 .tc19.shiny19:after{content:'';position:absolute;inset:0;background:linear-gradient(116deg,transparent 25%,#fff6 37%,#fff0 46%,#fff2 58%,transparent 70%);background-size:280% 100%;background-position:var(--shine,50%) center;mix-blend-mode:screen;pointer-events:none}
-.tc19.rank4:after,.tc19.rank3:after{background-image:linear-gradient(125deg,transparent 27%,#ffa3ea88,#9aefff77,#fbfca777,transparent 56%);animation:light19 4s infinite alternate}
+.tc19.rank4:after{background-image:linear-gradient(125deg,transparent 27%,#ffa3ea88,#9aefff77,#fbfca777,transparent 56%);animation:light19 4s infinite alternate}
 @keyframes light19{from{background-position:0% 0}to{background-position:100% 0}}
 .tc19.touch19:after{animation:none}
 .cards19 .deal19{animation:deal19 .43s ease-out}
@@ -432,16 +436,14 @@ body{min-height:100vh;background:radial-gradient(ellipse,#966036,#442817)}main{m
 .cards19 .tc19.rank3{transform:perspective(840px) rotateX(var(--pitch,0deg)) rotateY(var(--tilt,0deg));transition:transform .24s;box-shadow:0 0 0 1px #ffedaa,0 0 0 3px #bb7928,0 4px 11px #652c1280}
 .cards19 .tc19.rank3.touch19{transition:none}
 .cards19 .detail19 .rank3{box-shadow:0 0 0 2px #ffedaa,0 0 0 5px #a36119,0 1vmin 3vmin #6d391f80}
-.cards19 .rank3.shiny19:after{background-image:linear-gradient(118deg,transparent 32%,#f2adff40 38%,#9489fa75 41%,#86eaff95 44%,#c2ff9575 47%,#ffef92aa 50%,#ff907c80 53%,#ffade865 56%,transparent 63%);background-size:280% 100%;animation:light19 4.8s ease-in-out infinite alternate}
-.cards19 .rank3.touch19:after{animation:none;background-position:var(--shine) center}
-.foilGlow30{position:absolute;inset:0;overflow:hidden;border-radius:6%;pointer-events:none;mix-blend-mode:screen;background:repeating-linear-gradient(42deg,#ffe68a2b 0 1px,transparent 1px 6px);box-shadow:inset 0 0 12px #febe31}
-.touch19 .foilGlow30{background:radial-gradient(ellipse 37% 29% at var(--rayX) var(--rayY),#fffdddba,#ffda604a 39%,transparent 99%),repeating-linear-gradient(42deg,#ffea9950 0 1px,transparent 1px 5px)}
-.foilGlow30 i{position:absolute;width:5%;aspect-ratio:1;background:radial-gradient(#fff,#ffdb6c);filter:drop-shadow(0 0 3px #ffe269);animation:drift30 4s linear infinite}
-.theme300 i{border-radius:75% 12% 72% 20%;background:linear-gradient(60deg,#ff928f,#ffeeda);width:4%;animation-direction:reverse}
-.theme301 i{border-radius:100%;background:radial-gradient(circle at 30% 25%,white 0 9%,transparent 18% 48%,#96eeff 66%,#fff)}
-.theme302 i{clip-path:polygon(50% 0,63% 37%,100% 50%,63% 63%,50% 100%,37% 63%,0 50%,37% 37%)}
-@keyframes drift30{0%{opacity:0;transform:translate(-20%,250%) rotate(0)}33%,67%{opacity:1}50%{transform:translate(55%,0) rotate(85deg)}100%{opacity:0;transform:translate(-35%,-290%) rotate(200deg)}}
-@media(prefers-reduced-motion:reduce){.cards19 .tc19.rank3:after,.foilGlow30 i{animation:none}}
+/* V120: UR artwork is never covered by an overlay. The gold border glints only
+   when a card is actually dealt (pack or exchange). The rim glow stays outside the canvas. */
+.cards19 .tc19.rank3.deal19{animation:deal19 .43s ease-out,urReveal120 .95s .38s ease-out 1}
+@keyframes urReveal120{
+ 0%,100%{box-shadow:0 0 0 1px #ffedaa,0 0 0 3px #bb7928,0 4px 11px #652c1280}
+ 24%{box-shadow:0 0 0 2px #fffde0,0 0 0 4px #ffde72,0 0 16px 8px #ffe694b5,0 4px 11px #652c1280}
+ 58%{box-shadow:0 0 0 1px #fff3bb,0 0 0 3px #d8a84c,0 0 20px 3px #ffd98d80,0 4px 11px #652c1280}
+}
 .wall30{display:grid;grid-template-columns:54% 1fr;align-items:center;gap:2vmin;margin:2vmin 0}
 #preview30{display:block;width:100%;height:auto;border-radius:2vmin;box-shadow:0 3px 9px #5a301844;margin-bottom:1vmin}
 .options30{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1vmin;margin:1vmin 0 2vmin}
@@ -1345,7 +1347,8 @@ main.rails110 #topbar{width:min(calc(100% - 2 * var(--rail-space110) - 4px),max(
 #panel .cards19 .revealCard118::before,#panel .cards19 .resultCard118::before{content:"";position:absolute;inset:-3px;border-radius:7%;z-index:-1;pointer-events:none;opacity:0}
 #panel .cards19 .rankReveal118-3::before{background:linear-gradient(115deg,#ad742c 8%,#f8e7a1 24%,#c9933c 47%,#fff4bc 66%,#a9712f 87%);background-size:240% 100%;opacity:1;box-shadow:0 0 10px #ffe5a26b}
 #panel .cards19 .rankReveal118-4::before{background:linear-gradient(115deg,#b7b3fa 8%,#f7daee 25%,#fff1b1 48%,#9fded9 68%,#c4b5f6 89%);background-size:250% 100%;opacity:1;box-shadow:0 0 12px #e6d6f37d}
-#panel .cards19 .revealCard118.rankReveal118-3::before,#panel .cards19 .revealCard118.rankReveal118-4::before{animation:rim118 3.2s ease-in-out infinite alternate}
+#panel .cards19 .revealCard118.rankReveal118-3::before{opacity:0;animation:none}
+#panel .cards19 .revealCard118.rankReveal118-4::before{animation:rim118 3.2s ease-in-out infinite alternate}
 @keyframes rim118{0%{background-position:4% 50%}100%{background-position:96% 50%}}
 #panel .cards19 .revealCard118.rankReveal118-4 .deal19{animation:ssrReveal118 .58s cubic-bezier(.25,.65,.3,1) both}
 @keyframes ssrReveal118{0%{transform:perspective(800px) rotateY(86deg) scale(.9);opacity:.65}76%{transform:perspective(800px) rotateY(-3deg) scale(1.025);opacity:1}100%{transform:perspective(800px) rotateY(0) scale(1);opacity:1}}
@@ -1400,6 +1403,45 @@ main.rails110 #topbar{width:min(calc(100% - 2 * var(--rail-space110) - 4px),max(
 @media(prefers-reduced-motion:reduce){
  #panel .cards19 .revealCard118::before,#panel .cards19 .revealCard118 .first118,#panel .cards19 .revealCard118 .deal19,
  #panel #g44 .win118 .big44,#panel #g44 .completeMedal118 img,#panel #g44 #egg44,#panel #g44 #fall44,#panel #g44 #knob44{animation:none!important;transition:none!important}
+}
+
+</style><style id="sceneFit121">
+/* On short landscape phones, navigation belongs beside the street, not on
+   top of the artwork. The canvas keeps its original 1200 × 820 coordinates. */
+.sceneFit121{display:contents}
+@media(orientation:landscape) and (max-height:550px){
+ main.town121{display:grid;grid-template-columns:clamp(90px,14%,135px) minmax(0,1fr) clamp(100px,15%,145px);grid-template-rows:minmax(0,1fr);gap:4px;padding:4px;align-items:center;justify-items:center}
+ main.town121 #c{grid-area:1 / 2;display:block;width:min(100%,calc((var(--vh) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 8px)*1200/820));height:auto;max-height:100%;object-fit:contain;box-shadow:0 0 0 2px #c58e58,0 0 18px #2d140983}
+ main.town121 #topbar,main.town121 #bar.lane35{position:relative;inset:auto;transform:none;width:100%;max-width:100%;max-height:100%;min-height:0;min-width:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;overscroll-behavior:contain;gap:4px;color:var(--ink);padding:2px}
+ main.town121 #topbar{grid-area:1 / 1;display:flex;flex-direction:column;align-items:stretch;justify-content:safe center}
+ main.town121 #topbar>*{margin:0;max-width:100%;width:100%;min-width:0;min-height:40px;white-space:normal;overflow-wrap:anywhere;font-size:clamp(12px,2.85vmin,16px);padding:3px;line-height:1.18;text-align:center;flex:none}
+ main.town121 #bar.lane35{grid-area:1 / 3;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:safe center;align-items:center}
+ main.town121 #bar.lane35>button{min-height:44px;font-size:clamp(13px,3vmin,17px);padding:3px;white-space:normal}
+ main.town121 #bar.lane35>button[data-lane-dir88="-1"]{grid-area:1 / 1}
+ main.town121 #bar.lane35>button[data-lane-dir88="1"]{grid-area:1 / 2}
+ main.town121 #bar.lane35>button[onclick="goShop(0)"]{grid-area:2 / 1 / 3 / 3}
+ main.town121 #bar.lane35>button[onclick="Lane.map()"]{grid-area:3 / 1 / 4 / 3}
+ main.town121 #bar.lane35 .route88:not([hidden]){grid-area:4 / 1 / 5 / 3;position:static;transform:none;width:100%;max-width:100%;display:flex;flex-direction:column;gap:3px;padding:4px;font-size:12px}
+ main.town121 #bar.lane35 .route88 button{width:100%;white-space:normal;min-width:0;font-size:12px;padding:2px}
+ /* Use the real panel height (already excludes Safari safe insets/bars), not
+    a layout viewport vh guess. The scene and its percentage hotspots share
+    one aspect-preserving frame; the footer gets its own non-obscuring row. */
+ #panel #shop36,#panel #bake35,#panel #office56,#panel #dealer42{height:calc(100% - 8px);max-height:calc(100% - 8px);width:min(98%,calc(var(--vh)*2.08),1040px);display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;align-items:stretch;overflow:hidden}
+ #panel #dealer42{width:min(98%,calc(var(--vh)*1.35),820px)}
+ #panel .sceneFit121{display:grid;place-items:center;min-width:0;min-height:0;container-type:size;overflow:hidden;background:#4e2b21}
+ #panel .sceneFit121>:first-child{width:min(100%,calc((var(--vh) - 100px)*var(--ratio121)));height:auto;min-width:0;min-height:0;max-width:100%;max-height:100%;aspect-ratio:var(--ratio121);position:relative;margin:0;flex:none}
+ @supports(width:1cqh){#panel .sceneFit121>:first-child{width:min(100cqw,calc(100cqh * var(--ratio121)))}}
+ #panel #shop36 .sceneFit121>#room36{aspect-ratio:var(--ratio121)}
+ #panel #room36 .window361{aspect-ratio:var(--ratio121)}
+ #panel #room36.tall121 .window361 .back361{height:100%!important;top:0!important}
+ #panel #shop36 #foot36,#panel #bake35 #ctrl35,#panel #office56 .foot56{min-width:0;min-height:0;max-height:calc(var(--vh)*.45);padding:4px;gap:4px;flex-wrap:wrap;align-items:center;justify-content:center;overflow:auto}
+ #panel #dealer42 .catalog42{min-height:0;max-height:calc(var(--vh)*.50);overflow:auto}
+ #panel #office56 .owl56{top:auto;right:3%;left:auto;bottom:4%;max-width:31%;min-height:32px;padding:3px;font-size:clamp(11px,2.6vmin,16px);margin:0;white-space:normal}
+ #panel #office56 .foot56 button{min-height:40px}
+ #panel #dealer42 .roof42 button,#panel #dealer42 .row42 button,#panel #dealer42 .rail42 button{min-height:36px}
+ #panel #dealer42 .rail42 button{min-width:0}
+ #panel #bake35 .shop35{background-size:100% 100%;background-repeat:no-repeat}
+ #panel #office56 .room56,#panel #dealer42 .hall42{background-size:100% 100%;background-repeat:no-repeat}
 }
 </style><style id="transition119">
 #bar.lane35 .route88{max-width:min(96%,440px);gap:5px 7px;flex-wrap:wrap;justify-content:center;text-align:center}
@@ -1711,6 +1753,7 @@ function sides27(){
  // Make space by sizing the stage instead of silently hiding room navigation.
  const normal=!!(!opening&&!tour&&!street&&!edit&&!meal&&p?.rooms?.length);
  const landscape=normal&&root.width>root.height&&matchMedia('(orientation: landscape)').matches;
+ stage.classList.toggle('town121',!!street&&!tour&&!opening);
  stage.classList.toggle('rails110',landscape);
  stage.classList.toggle('shortRails110',landscape&&root.height<207&&root.width>=500);
  if(!landscape){left.hidden=right.hidden=true;return}
@@ -2909,23 +2952,14 @@ function gold30(c,id){
  c.fillStyle=['#147257','#1763a9','#9b3aa7','#cb385c','#378145','#2283bf'][Math.floor(id/50)];c.beginPath();c.ellipse(180,27,6,9,0,0,pi*2);c.fill()
  c.restore()
 }
-function foil30(id,large){
- let k=Math.floor(id/50),spark=''
- if(large)for(let n=0;n<10;n++){
- let x=n%2?79+(n*7%16):5+(n*9%16)
- spark+='<i style="left:'+x+'%;top:'+(18+(n*23)%65)+'%;animation-delay:-'+(n*.63)+'s;animation-duration:'+(3.5+n%4*.66)+'s"></i>'
- }
- return '<span class="foilGlow30 theme30'+[0,1,2,1,0,2][k]+'" aria-hidden="true">'+spark+'</span>'
-}
 function tilt30(node){
  let style=node.style
  function move(e){
  let box=node.getBoundingClientRect(),u=clamp((e.clientX-box.left)/box.width,0,1),v=clamp((e.clientY-box.top)/box.height,0,1)
  node.classList.add('touch19')
  style.setProperty('--tilt',(u-.5)*21+'deg');style.setProperty('--pitch',(.5-v)*16+'deg')
- style.setProperty('--shine',(100-u*100)+'%');style.setProperty('--rayX',100*u+'%');style.setProperty('--rayY',100*v+'%')
  }
- function reset(){node.classList.remove('touch19');for(let key of ['--tilt','--pitch','--shine','--rayX','--rayY'])style.removeProperty(key)}
+ function reset(){node.classList.remove('touch19');for(let key of ['--tilt','--pitch'])style.removeProperty(key)}
  node.onpointermove=move;node.onpointerdown=e=>{node.setPointerCapture?.(e.pointerId);move(e)}
  node.onpointerup=node.onpointerleave=node.onpointercancel=node.onlostpointercapture=reset
 }
@@ -3005,7 +3039,7 @@ function hang30(remove=false){
  enter(i);bell(remove?3:10);note(remove?'アルバムに しまったよ':'かべに かざったよ！')
 }
 function picture(id,big=false){return '<canvas width="'+(big?540:240)+'" height="'+(big?810:360)+'" data-collect="'+id+'" aria-label="'+titles[id]+'"></canvas>'}
-function card(id,cls=''){let lv=rank(id);return '<span class="tc19 rank'+lv+(lv?' shiny19 ':' ')+cls+'">'+picture(id,!!cls)+(lv===3?foil30(id,!!cls):'')+'</span>'}
+function card(id,cls=''){let lv=rank(id);return '<span class="tc19 rank'+lv+(lv&&lv!==3?' shiny19 ':' ')+cls+'">'+picture(id,!!cls)+'</span>'}
 function pack(k,tear=false){return '<span class="foil19" style="--ink:'+inks[k]+'">'+picture(cover[k],true)+'<strong>'+series[k]+'</strong><i></i>'+(tear?'<span class="tear19">➜</span>':'')+'</span>'}
 function panel(title,body){
  pending20=null
@@ -3136,7 +3170,7 @@ function detail(id,results=false,portrait=false){
  if(!own()[id])return
  if(rank(id)===4&&!portrait)return scene29(id,results)
  let k=Math.floor(id/50)
- panel(series[k],'<div class="scene19"><div class="detail19">'+card(id,'large19')+'</div><div class="side19"><b>'+no(id)+'　'+ranks[rank(id)]+'</b><strong>'+titles[id]+'</strong>'+own()[id]+' まい'+(rank(id)===4?btn('✦ いちまいえ','detail('+[id,results]+')','on'):'')+(rank(id)===3?'<small>ゆびで なぞると にじいろに ひかるよ！</small>':rank(id)?'<small>ゆびで なぞると きらり！</small>':'')+decorMenu(id,results)+btn('アルバム','album('+k+','+Math.floor(id%50/9)+')')+(results?btn('5まいに もどる','result()'):'')+'</div></div>')
+ panel(series[k],'<div class="scene19"><div class="detail19">'+card(id,'large19')+'</div><div class="side19"><b>'+no(id)+'　'+ranks[rank(id)]+'</b><strong>'+titles[id]+'</strong>'+own()[id]+' まい'+(rank(id)===4?btn('✦ いちまいえ','detail('+[id,results]+')','on'):'')+(rank(id)===3?'<small>ゆびで なぞると カードが かたむくよ！</small>':rank(id)?'<small>ゆびで なぞると きらり！</small>':'')+decorMenu(id,results)+btn('アルバム','album('+k+','+Math.floor(id%50/9)+')')+(results?btn('5まいに もどる','result()'):'')+'</div></div>')
  let node=document.querySelectorAll('.detail19 .tc19')[0]
  if(!node)return
  if(rank(id)===3)return tilt30(node)
@@ -4021,16 +4055,26 @@ const G44=(()=>{
  function pay(j){
   if(owner!==p||phase!=='coins'||p.coins<200||!inShop())return
   let el=$('pay44').children[j];if(!el||el.disabled)return
+  const root=$('g44'),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
   let a=el.getBoundingClientRect(),z=$('knob44').parentElement.getBoundingClientRect(),token=el.cloneNode(true)
-  token.removeAttribute('onclick');token.style.cssText='position:fixed;z-index:9;pointer-events:none;left:'+a.left+'px;top:'+a.top+'px'
-  $('g44').appendChild(token)
-  if(token.animate)token.animate([{transform:'none'},{transform:'translate('+(z.left+z.width*(which<4?.834:.825)-a.left-a.width/2)+'px,'+(z.top+z.height*(which<4?.635:.645)-a.top-a.height/2)+'px) scale(.085,.42)'}],{duration:410,easing:'ease-in',fill:'forwards'})
-  setTimeout(()=>token.remove(),420)
+  token.removeAttribute('onclick');token.setAttribute('aria-hidden','true')
+  token.style.cssText='position:fixed;z-index:9;pointer-events:none;margin:0;left:'+a.left+'px;top:'+a.top+'px;width:'+a.width+'px;height:'+a.height+'px'
+  if(!reduced&&token.animate){
+   root.appendChild(token)
+   token.animate([{transform:'none'},{transform:'translate('+(z.left+z.width*(which<4?.834:.825)-a.left-a.width/2)+'px,'+(z.top+z.height*(which<4?.635:.645)-a.top-a.height/2)+'px) scale(.085,.42)'}],{duration:460,easing:'ease-in',fill:'forwards'})
+   setTimeout(()=>token.remove(),470)
+  }
   el.disabled=true;bell(4+j*3);el.classList.add('paid44')
   if(++coins<2){$('step44').textContent='もう １まい！';return}
-  phase='turn';$('knob44').classList.add('ready44')
-  $('step44').textContent='ハンドルを まわしてね'
-  $('pay44').innerHTML=b('まわす　'+coinIcon100()+' 200','spin()','go44')
+  // Let the second coin visibly enter the machine before enabling the handle.
+  phase='deposit';$('step44').textContent='おかねが はいるよ…'
+  const ready=()=>{
+   if(owner!==p||root!==$('g44')||phase!=='deposit'||!inShop())return
+   phase='turn';$('knob44').classList.add('ready44')
+   $('step44').textContent='ハンドルを まわしてね'
+   $('pay44').innerHTML=b('まわす　'+coinIcon100()+' 200','spin()','go44')
+  }
+  if(reduced||!token.animate)ready();else setTimeout(ready,470)
  }
  function spin(){
   if(owner!==p||phase!=='turn'||!inShop()||coins!==2||p.coins<200||!$('knob44'))return
@@ -4041,7 +4085,7 @@ const G44=(()=>{
   if(prize)p.bag.push(gachaId102(medal))
   if(!save()){p.coins=oldCoins;p.bag.splice(oldBag);hud();machine(which);note('ほぞんできなかったよ。おかねも おもちゃも そのまま！');return}
   hud();bell(-3)
-  $('knob44').classList.remove('ready44');$('knob44').style.transition='transform .63s ease-out';$('knob44').style.transform='rotate(360deg)'
+  $('knob44').classList.remove('ready44');$('knob44').style.setProperty('--turnFrom120',Math.min(angle,360)+'deg');$('knob44').classList.add('turning120')
   $('step44').textContent='ガチャ ガチャ …';$('pay44').innerHTML=b('すぐに みる','skip118()','skip118')
   root.querySelector('.head44').innerHTML=wallet()+'<strong>'+names[which]+'</strong><span></span>'
   $('fall44').className='rolling44'
@@ -4049,14 +4093,17 @@ const G44=(()=>{
   const q=pending118={owner:p,k:which,i,fresh,prize,root,done:false}
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return finish118(q)
   const later=(ms,f)=>setTimeout(()=>{if(pending118===q&&!q.done&&q.owner===p&&q.root===$('g44'))f()},ms)
-  later(235,()=>bell(0));later(630,()=>bell(5))
-  later(1130,()=>{
-   show('なにが でるかな？','<div class="opening44"><button id="egg44" aria-label="カプセルを あける"><i></i><i></i></button><strong>カプセルを タッチ！</strong>'+b('すぐに みる','skip118()','skip118')+'</div>','egg')
+  later(300,()=>bell(0));later(1000,()=>bell(5))
+  // Show the turning handle and rolling capsule, then open the capsule automatically.
+  later(1650,()=>{
+   show('なにが でるかな？','<div class="opening44"><div id="egg44" role="img" aria-label="カプセル"><i></i><i></i></div><strong aria-live="polite">なにが はいって いるかな？</strong>'+b('すぐに みる','skip118()','skip118')+'</div>','egg')
    q.root=$('g44')
    q.root.querySelector('.head44 button').remove()
-   let egg=$('egg44')
-   egg.onclick=()=>{if(phase!=='egg'||pending118!==q)return;phase='reveal';egg.classList.add('pop44');bell(9)
-    setTimeout(()=>finish118(q),400)}
+   later(800,()=>{
+    if(phase!=='egg')return
+    phase='reveal';$('egg44').classList.add('pop44');q.root.querySelector('.opening44 strong').textContent='カプセルが あくよ！';bell(9)
+    later(440,()=>finish118(q))
+   })
   })
  }
  function finish118(q){
@@ -5828,20 +5875,26 @@ const Idle117=(()=>{
   const a=((t+offset)%period+period)%period
   return soft(1-Math.abs(a-center)/(width/2))
  }
- function motion(o,t,seated){
+ function motion(o,t,seated,screenH=Infinity){
   const id=Number.isInteger(o?.who32)?o.who32:(o?.bunny?0:1),offset=(id+1)*1373
-  const breathe=(seated?.007:.0048)*Math.sin((t+offset)/(seated?600:720))
-  const blink=pulse(t,4700+id*310,1850,230,offset)
-  const lean=(id%2?-1:1)*(seated?2.1:2.8)*pulse(t,9700+id*570,5200,2100,offset)
-  const ear=(!seated?.044:.026)*(pulse(t,8100,3400,480,offset)-.38*pulse(t,8100,3780,360,offset/1.01))
-  const nod=seated?.012*pulse(t,11300,6700,2100,offset):0
+  // V121: compensate for the actual displayed height, not the 1200x820 source.
+  // On a phone the original breathing often moved less than half a CSS pixel,
+  // and the brief eye/ear movements were easy to miss between walks.
+  // Large characters keep the original timing and amplitude.
+  const small=clamp((165-screenH)/100,0,1)
+  const breathe=(seated?.007+.020*small:.0048+.016*small)*Math.sin((t+offset)/(seated?600:720))
+  const blink=pulse(t,4700+id*310-1100*small,1850-350*small,230+240*small,offset)
+  const lean=(id%2?-1:1)*(seated?2.1+3.0*small:2.8+3.2*small)*pulse(t,9700+id*570-2200*small,5200-1000*small,2100+900*small,offset)
+  const ear=(!seated?.044+.031*small:.026+.026*small)*(pulse(t,8100-1400*small,3400-400*small,480+310*small,offset)-.38*pulse(t,8100-1400*small,3780-280*small,360+160*small,offset/1.01))
+  const nod=seated?(.012+.015*small)*pulse(t,11300-2100*small,6700-1000*small,2100+650*small,offset):0
   return {breathe,blink:blink>.71?2:blink>.11?1:0,lean,ear,nod}
  }
  function draw(c,img,x,y,w,h,who,o,t){
   if(tour||edit||meal||drag?.o===o||o?.route?.length||o?.love>t||reduced?.matches)return dressed(c,img,x,y,w,h,who)
   const look=costume32(who),s=sprite(img,who,look)
   if(!s)return dressed(c,img,x,y,w,h,who)
-  const m=motion(o,t,s.i>=2),src=m.blink?blinkSprite(s,m.blink===2):s.base
+  const screenH=c.canvas===$('c')?h*c.canvas.clientHeight/c.canvas.height:h
+  const m=motion(o,t,s.i>=2,screenH),src=m.blink?blinkSprite(s,m.blink===2):s.base
   c.save();c.translate(x,y);c.scale(h/H,h/H*(1+m.breathe))
   const theta=m.lean*Math.PI/180,headEnd=s.top+H*(neck[s.i]+.11),pivot=s.top+H*neck[s.i]
   const ear=(who===0&&[0,1].includes(s.hair))?m.ear:0,earEnd=s.top+H*.235
@@ -7413,6 +7466,11 @@ function chat54(key,lines){
 }
 function hello54(i){return chat54('hello'+i,['いらっしゃいませ！','ゆっくり みていってね。','きょうは なにに する？','こんにちは！', ['','やさいが そろったよ！','やきたてだよ！','おいしい おにくだよ！','みなとから とどいたよ！','しちゃくしてみてね。','すてきに しようね！','いっしょに あそぼう！','パックを えらぼう！','あまい かおりだよ！'][i]])}
 
+function fitScene121(id,ratio){
+ const root=$(id),scene=root?.firstElementChild;if(!scene)return;
+ const slot=document.createElement('div');slot.className='sceneFit121';slot.style.setProperty('--ratio121',ratio);
+ scene.before(slot);slot.appendChild(scene);
+}
 const Shops36=(()=>{
  const sheets=['v57/580a16b75cbad215f7f6.webp','v57/2b73dada641c26c2026e.webp']
 
@@ -7432,6 +7490,7 @@ const Shops36=(()=>{
  function open(){
  clearTimeout(delay);id=street.shop;data=shops[id];let a=slots.indexOf(id)
  $('panel').innerHTML='<div id="shop36" role="dialog" aria-label="'+data[0]+'"><div id="room36" class="set'+(a>>2)+'" style="background-position:'+a%2*100+'% '+(a%4>>1)*100+'%"><div class="window361"><img alt="" class="back361"></div><div id="play36"></div></div><div id="foot36"></div></div>'
+ fitScene121('shop36',a===4||a===5?1.5:16/9);if(a===4||a===5)$('room36').classList.add('tall121')
  stage=$('play36');ctrl=$('foot36');lobby()
  const photo=$('room36').querySelector('.back361')
  photo.style.left=a%2?'-100%':'0'
@@ -7540,6 +7599,7 @@ function open(next=219,ask=false){
  let e=extras[id],i=stock.indexOf(id),count=p.bag.filter(n=>n===id).length+p.rooms.reduce((n,r)=>n+r.things.filter(o=>o.id===id).length,0)
  let button=(s,f,k='')=>B(s,'Cars42.'+f,k)
  $('panel').innerHTML='<div id="dealer42" role="dialog" aria-label="くるまやさん"><div class="hall42"><div class="roof42">'+button('← しょうてんがい','leave()')+'<b>'+coinIcon100()+' '+p.coins.toLocaleString()+'</b></div><button id="demo42" aria-label="ライトを つける" onclick="Cars42.light()"><canvas width="700" height="460"></canvas></button></div><div class="catalog42"><div class="row42">'+button('◀','open('+stock[(i+8)%9]+')')+'<strong>'+(id>=226?'♛ ':'')+e.name+'　'+coinIcon100()+' '+e.cost.toLocaleString()+'</strong>'+button('▶','open('+stock[(i+1)%9]+')')+'</div><div class="rail42">'+stock.map(n=>button('<canvas width="150" height="98" data-preview="'+n+'" aria-label="'+extras[n].name+'"></canvas>','open('+n+')',n===id?'chosen42':'')).join('')+'</div><div class="row42">'+(ask?button('やめる','open('+id+')')+'<span>かって おにわに おく？</span>'+button('かう！','buy()','yes42'):'<span>'+(count?'もっているよ　'+count+'だい':'くるまを タッチしてね')+'</span>'+(p.coins>=e.cost?button(count?'もう１だい かう':'このくるまを かう','open('+id+',true)','yes42'):'<b>あと '+coinIcon100()+' '+(e.cost-p.coins).toLocaleString()+'</b>'))+'</div></div></div>'
+ fitScene121('dealer42',1122/627)
  previews();paint(false)
 }
 function leave(){confirming=false;home()}
@@ -7697,6 +7757,7 @@ const sum=()=>basket.reduce((n,i)=>n+cost[i],0)
 function open(){
  basket=[];job=null;clearTimeout(delay)
  $('panel').innerHTML='<div id="bake35" role="dialog" aria-label="こむぎのパンや"><div class="shop35"><div class="glow35"></div><div class="steam35"></div><div id="stage35"></div></div><div id="ctrl35"></div></div>'
+ fitScene121('bake35',1672/941)
  scene=$('bake35');stage=$('stage35');lobby()
 }
 function view(body,title,controls=''){
@@ -8990,6 +9051,7 @@ function open(){
  if(!atShop())return
  let s=sync()
  $('panel').innerHTML='<div id="office56" role="dialog" aria-label="どんぐり証券"><div class="room56"><div class="welcome56">どんぐり証券</div>'+b('かぶかの うごき','list()','board56')+b('ふくろうさんと はなす','learn()','owl56')+'</div><div class="foot56">'+B('← まち','home()')+b('かぶを かう','list()','on')+b('うる・もっている かぶ','port()')+b('森の新聞','news()')+b('株主優待','gift()')+wallet()+'</div></div>'
+ fitScene121('office56',1280/641)
  clearTip();let board=$('office56').querySelector('.board56')
  board.innerHTML=[0,1,2,3].map(i=>'<span>'+quote(s,i)+'</span>').join('')
 }
