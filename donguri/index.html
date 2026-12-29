@@ -4,7 +4,7 @@
 #trip38 .dock38{flex-wrap:wrap}
 #trip38 .dock38 button[onclick^="Trip38.chooseFrame64"]{min-height:42px}
 </style>
-<title>どんぐりの家 Ver.121</title><style id="mission116">
+<title>どんぐりの家 Ver.123</title><style id="mission116">
 #panel article:has(.missions116){width:min(94vw,650px);overflow-x:hidden}
 #panel .missions116{margin:0 auto 1em;padding:clamp(8px,2vmin,15px);background:#fff9e8;border:2px solid #c9995a;border-radius:14px;color:#624222;max-width:560px;text-align:center}
 #panel .missions116 h2{font-size:clamp(17px,3.8vmin,25px);margin:0 0 .3em}
@@ -435,8 +435,20 @@ body{min-height:100vh;background:radial-gradient(ellipse,#966036,#442817)}main{m
 
 .cards19 .tc19.rank3{transform:perspective(840px) rotateX(var(--pitch,0deg)) rotateY(var(--tilt,0deg));transition:transform .24s;box-shadow:0 0 0 1px #ffedaa,0 0 0 3px #bb7928,0 4px 11px #652c1280}
 .cards19 .tc19.rank3.touch19{transition:none}
+/* UR foil responds only to active touch/hover in the detail viewer.
+   No effect layer exists on the album/results or while resting. */
+.cards19 .detail19 .tc19.rank3{touch-action:none}
+.cards19 .detail19 .tc19.rank3.touch19::after,.cards19 .detail19 .tc19.rank3.touchFlash122::after{
+ content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;mix-blend-mode:screen;
+ background:radial-gradient(ellipse 35% 24% at var(--rayX,50%) var(--rayY,50%),#fff7d380 0%,#ffdc9945 34%,transparent 100%),
+ linear-gradient(118deg,transparent 29%,#f7ceff28 36%,#80c8ff66 42%,#b4fcdd60 48%,#ffeabf6b 53%,#ff9ebb30 58%,transparent 68%);
+ background-size:100% 100%,280% 100%;background-position:center,var(--shine,50%) center;opacity:.82
+}
+.cards19 .detail19 .tc19.rank3.touchFlash122:not(.touch19)::after{animation:touchFlash122 .44s ease-out both}
+@keyframes touchFlash122{0%{opacity:.82}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.cards19 .detail19 .tc19.rank3{transform:none;transition:none}.cards19 .detail19 .tc19.rank3.touchFlash122:not(.touch19)::after{opacity:0;animation:none}}
 .cards19 .detail19 .rank3{box-shadow:0 0 0 2px #ffedaa,0 0 0 5px #a36119,0 1vmin 3vmin #6d391f80}
-/* V120: UR artwork is never covered by an overlay. The gold border glints only
+/* The resting UR card has no overlay. The gold border glints automatically only
    when a card is actually dealt (pack or exchange). The rim glow stays outside the canvas. */
 .cards19 .tc19.rank3.deal19{animation:deal19 .43s ease-out,urReveal120 .95s .38s ease-out 1}
 @keyframes urReveal120{
@@ -2953,15 +2965,29 @@ function gold30(c,id){
  c.restore()
 }
 function tilt30(node){
- let style=node.style
+ const style=node.style;let timer=0,held=null
+ function clearFlash(){clearTimeout(timer);node.classList.remove('touchFlash122');for(const key of ['--shine','--rayX','--rayY'])style.removeProperty(key)}
  function move(e){
- let box=node.getBoundingClientRect(),u=clamp((e.clientX-box.left)/box.width,0,1),v=clamp((e.clientY-box.top)/box.height,0,1)
+ if(e.pointerType==='touch'&&held!==e.pointerId)return
+ clearFlash()
+ const box=node.getBoundingClientRect(),u=clamp((e.clientX-box.left)/box.width,0,1),v=clamp((e.clientY-box.top)/box.height,0,1)
  node.classList.add('touch19')
  style.setProperty('--tilt',(u-.5)*21+'deg');style.setProperty('--pitch',(.5-v)*16+'deg')
+ style.setProperty('--shine',(1-u)*100+'%');style.setProperty('--rayX',u*100+'%');style.setProperty('--rayY',v*100+'%')
  }
- function reset(){node.classList.remove('touch19');for(let key of ['--tilt','--pitch'])style.removeProperty(key)}
- node.onpointermove=move;node.onpointerdown=e=>{node.setPointerCapture?.(e.pointerId);move(e)}
- node.onpointerup=node.onpointerleave=node.onpointercancel=node.onlostpointercapture=reset
+ function reset(flash=false){
+ const wasActive=node.classList.contains('touch19')
+ held=null;node.classList.remove('touch19');for(const key of ['--tilt','--pitch'])style.removeProperty(key)
+ if(flash&&wasActive&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ node.classList.add('touchFlash122');clearTimeout(timer);timer=setTimeout(clearFlash,460)
+ }else if(!node.classList.contains('touchFlash122'))clearFlash()
+ }
+ node.onpointermove=move
+ node.onpointerdown=e=>{if(!e.isPrimary)return;held=e.pointerId;try{node.setPointerCapture?.(e.pointerId)}catch(_){}move(e)}
+ node.onpointerup=e=>{if(e.pointerId===held)reset(true)}
+ node.onpointerleave=e=>{if(held===null)reset(false)}
+ node.onpointercancel=()=>{clearFlash();reset(false)}
+ node.onlostpointercapture=()=>{if(held!==null)reset(false)}
 }
 const frames30=[['きんいろ','#623114','#c68a36','#ffec9e'],['くるみのき','#351a11','#965835','#dfa869'],['しんじゅ','#866e67','#ebded2','#fffef1'],['よぞら','#1e1b37','#393b69','#d9be79']]
 const indoors30=a=>!!a&&a.kind!==5&&a.kind!==3
@@ -3170,7 +3196,7 @@ function detail(id,results=false,portrait=false){
  if(!own()[id])return
  if(rank(id)===4&&!portrait)return scene29(id,results)
  let k=Math.floor(id/50)
- panel(series[k],'<div class="scene19"><div class="detail19">'+card(id,'large19')+'</div><div class="side19"><b>'+no(id)+'　'+ranks[rank(id)]+'</b><strong>'+titles[id]+'</strong>'+own()[id]+' まい'+(rank(id)===4?btn('✦ いちまいえ','detail('+[id,results]+')','on'):'')+(rank(id)===3?'<small>ゆびで なぞると カードが かたむくよ！</small>':rank(id)?'<small>ゆびで なぞると きらり！</small>':'')+decorMenu(id,results)+btn('アルバム','album('+k+','+Math.floor(id%50/9)+')')+(results?btn('5まいに もどる','result()'):'')+'</div></div>')
+ panel(series[k],'<div class="scene19"><div class="detail19">'+card(id,'large19')+'</div><div class="side19"><b>'+no(id)+'　'+ranks[rank(id)]+'</b><strong>'+titles[id]+'</strong>'+own()[id]+' まい'+(rank(id)===4?btn('✦ いちまいえ','detail('+[id,results]+')','on'):'')+(rank(id)===3?'<small>タッチ・なぞると きらり！</small>':rank(id)?'<small>ゆびで なぞると きらり！</small>':'')+decorMenu(id,results)+btn('アルバム','album('+k+','+Math.floor(id%50/9)+')')+(results?btn('5まいに もどる','result()'):'')+'</div></div>')
  let node=document.querySelectorAll('.detail19 .tc19')[0]
  if(!node)return
  if(rank(id)===3)return tilt30(node)
@@ -4012,7 +4038,7 @@ const G44=(()=>{
  const b=(t,f,c='')=>B(t,'G44.'+f,c)
  const bar=(...x)=>'<div class="line44">'+x.join('')+'</div>'
  const inShop=()=>street?.shop===7&&street.dest===null
- let phase='',owner,which=0,coins=0,angle=0,lobbyGroup=0,pending118=null
+ let phase='',owner,which=0,coins=0,angle=0,lobbyGroup=0,pending118=null,completePending123=null
  function show(title,body,state,back=''){
   phase=state;owner=p;clearTimeout(timer);$('toast').textContent=''
   $('panel').innerHTML='<div id="g44" role="dialog" aria-label="'+title+'" style="--t:'+hue[which]+'"><div class="head44">'+(back?b('‹ もどる',back):wallet())+'<strong>'+title+'</strong>'+(back?wallet():B('とじる','home()'))+'</div><div class="body44">'+body+'</div></div>'
@@ -4108,9 +4134,27 @@ const G44=(()=>{
  }
  function finish118(q){
   if(!q||q!==pending118||q.done||q.owner!==p||q.root!==$('g44')||!['spin','egg','reveal'].includes(phase))return
-  q.done=true;pending118=null;which=q.k;detail(q.i,true,q.fresh,q.prize);bell(q.prize?16:12)
+  q.done=true;pending118=null;which=q.k
+  if(q.prize){finalPrize123(q);bell(12)}
+  else{detail(q.i,true,q.fresh,false);bell(12)}
  }
  function skip118(){finish118(pending118)}
+ // The sixth toy and medal are already saved. Present the toy first, then the
+ // celebration; this is presentation only and cannot grant/debit anything.
+ function finalPrize123(q){
+  show('はじめて ゲット！','<div class="display44 win118 isNew118 finalPrize123"><span class="freshBadge118">はじめて！</span>'+img(q.i,'big44')+'<strong>'+toys[q.i]+'</strong><span>もっている かず　'+qty(q.i)+'こ</span>'+b('つぎへ','complete123()','go44')+'</div>','finalPrize123')
+  q.root=$('g44');completePending123=q
+  const photo=q.root.querySelector('.big44')
+  let started=false
+  const begin=()=>{if(started)return;started=true;setTimeout(()=>complete123(q),1800)}
+  if(!photo||photo.complete)begin()
+  else{photo.addEventListener('load',begin,{once:true});photo.addEventListener('error',begin,{once:true});setTimeout(begin,2200)}
+ }
+ function complete123(q=completePending123){
+  if(!q||q!==completePending123)return
+  if(q.owner!==p||q.root!==$('g44')||phase!=='finalPrize123'){completePending123=null;return}
+  completePending123=null;which=q.k;detail(q.i,true,q.fresh,true);bell(16)
+ }
  function book(k=0){
   if(!safeSeries(k))return
   which=k;lobbyGroup=Math.floor(k/4)
@@ -4165,7 +4209,7 @@ const G44=(()=>{
  if(phase!=='editor'||!r.things.includes(current)||!Number.isInteger(n)||n<0||n>6||i!==-1&&(gachaId102(i)<0||gachaMedal102(i)!==(n===6)||available(i)<1))return
  current.slots45[n]=i;save();bell(7);editor()
  }
- return {lobby,shop,book,visit,album,machine,pay,spin,detail,shelf,openCase,editor,slot,setSlot,toys,skip118}
+ return {lobby,shop,book,visit,album,machine,pay,spin,detail,shelf,openCase,editor,slot,setSlot,toys,skip118,complete123}
 })()
 function migrate45(v){
  for(let a of v.rooms)a.things=a.things.filter(o=>{
