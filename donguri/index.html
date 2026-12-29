@@ -4,7 +4,7 @@
 #trip38 .dock38{flex-wrap:wrap}
 #trip38 .dock38 button[onclick^="Trip38.chooseFrame64"]{min-height:42px}
 </style>
-<title>どんぐりの家 Ver.123</title><style id="mission116">
+<title>どんぐりの家 Ver.126</title><style id="mission116">
 #panel article:has(.missions116){width:min(94vw,650px);overflow-x:hidden}
 #panel .missions116{margin:0 auto 1em;padding:clamp(8px,2vmin,15px);background:#fff9e8;border:2px solid #c9995a;border-radius:14px;color:#624222;max-width:560px;text-align:center}
 #panel .missions116 h2{font-size:clamp(17px,3.8vmin,25px);margin:0 0 .3em}
@@ -313,6 +313,9 @@ body{min-height:100vh;background:radial-gradient(ellipse,#966036,#442817)}main{m
 #panel .cards19 .stage19 .bare19{max-width:none}
 #panel .cards19 .detail19{max-width:50%}
 #panel .cards19 .offer19 .foil19{margin:0}
+#panel .cards19 .milestone125{box-sizing:border-box;border:1px solid #c9a05d;border-radius:9px;background:#fff3c8;color:#724916;padding:.4em .6em;font-size:clamp(11px,2.8vmin,15px);line-height:1.3;font-weight:800;max-width:100%;overflow-wrap:anywhere}
+#panel .cards19 .milestone125[data-done="true"]{background:#f1e8ce;border-color:#d9c69e;color:#745d42;font-weight:600}
+#panel .cards19 .resultSummary118+.milestone125{display:table;margin:0 auto .25em}
 #panel .cards19 .stage19 .scene19{margin:1vmin auto}
 @media(orientation:portrait){#panel .cards19 .scene19 .book19{max-width:100%}}
 
@@ -1417,6 +1420,60 @@ main.rails110 #topbar{width:min(calc(100% - 2 * var(--rail-space110) - 4px),max(
  #panel #g44 .win118 .big44,#panel #g44 .completeMedal118 img,#panel #g44 #egg44,#panel #g44 #fall44,#panel #g44 #knob44{animation:none!important;transition:none!important}
 }
 
+/* The six toys arrive first; the congratulatory banner and medal follow.
+   Reserved space prevents the panel and buttons from jumping during the reveal. */
+#panel #g44 .completion124{position:relative;isolation:isolate;overflow:hidden;gap:clamp(5px,1.7vmin,13px);background:radial-gradient(ellipse at 50% 20%,#fffdf0,#fae9be 75%,#f2d79c)}
+#panel #g44 .completion124 .completeTitle118{position:relative;z-index:2;display:grid;min-width:0;gap:2px;justify-items:center;font-weight:800;line-height:1.16}
+#panel #g44 .completion124 .seriesName124{font-size:clamp(12px,2.6vmin,18px);color:#795223}
+#panel #g44 .completion124 .headline124{display:grid;place-items:center;min-height:1.25em;font-size:clamp(21px,5.3vmin,35px);color:#8b642b;letter-spacing:.04em;text-shadow:0 1px #fff9df}
+#panel #g44 .completion124 .headline124.congrats124{color:#9d591b;text-shadow:0 2px #fff5c4;animation:congrats124 .52s cubic-bezier(.2,.85,.28,1.2) both}
+#panel #g44 .completion124 .completeTile118{position:relative;min-width:0;min-height:0;z-index:1;border:1px dashed #bd9e65;background:#fff8e9a0}
+#panel #g44 .completion124 .completeTile118 img,#panel #g44 .completion124 .completeTile118 small{visibility:hidden}
+#panel #g44 .completion124 .completeTile118.arrived124{border:1px solid #dfc28e;background:#fff8e9;animation:arrive124 .28s ease-out both}
+#panel #g44 .completion124 .completeTile118.arrived124 img,#panel #g44 .completion124 .completeTile118.arrived124 small{visibility:visible}
+#panel #g44 .completion124 .completeTile118.current118.arrived124{border:2px solid #86a46f;background:#f3f7e4;animation:finalToy124 .4s ease-out both}
+#panel #g44 .completion124 .completeMedal118{position:relative;z-index:1;visibility:hidden}
+#panel #g44 .completion124 .completeMedal118.medalShown124{visibility:visible}
+#panel #g44 .completion124 .completeMedal118 img{animation:none}
+#panel #g44 .completion124 .completeMedal118.medalShown124 img{animation:medal124 .75s cubic-bezier(.18,.7,.3,1) both}
+#panel #g44 .completion124 .ribbon124{visibility:hidden;position:absolute;z-index:4;left:50%;top:46%;transform:translate(-50%,-50%);white-space:nowrap;max-width:96%;box-sizing:border-box;padding:.28em .7em;pointer-events:none;background:linear-gradient(#fff9da,#f9dd8f);border:2px solid #bf923e;outline:1px dashed #c69545;outline-offset:-6px;border-radius:12px;box-shadow:0 4px 12px #9865254d;color:#874a16;font-weight:900;font-size:clamp(25px,8vmin,42px);line-height:1.28;text-shadow:0 1px #fff8d7}
+#panel #g44 .completion124 .ribbon124.ribbonShown124{visibility:visible;animation:ribbon124 .92s cubic-bezier(.2,.75,.25,1) both}
+#panel #g44 .completion124 .confetti124{position:absolute;inset:0;z-index:3;overflow:hidden;pointer-events:none;visibility:hidden}
+#panel #g44 .completion124 .confetti124.celebrate124{visibility:visible}
+#panel #g44 .completion124 .confetti124 i{position:absolute;top:-14px;left:var(--l);width:var(--sz);height:calc(var(--sz)*1.5);border-radius:2px;background:var(--color);opacity:0;box-shadow:0 0 2px #b68b4b66}
+#panel #g44 .completion124 .celebrate124 i{animation:confetti124 1.35s var(--d) ease-in both}
+#panel #g44 .completionControls118.wait124{visibility:hidden;pointer-events:none}
+@keyframes arrive124{from{transform:translateY(8px) scale(.86);opacity:.45}to{transform:none;opacity:1}}
+@keyframes finalToy124{0%{transform:scale(.76);opacity:.4}60%{transform:scale(1.035);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes congrats124{0%{transform:scale(.78);opacity:.4}65%{transform:scale(1.035);opacity:1}100%{transform:none;opacity:1}}
+@keyframes ribbon124{0%{transform:translate(-50%,-50%) scale(.72);opacity:0}22%{transform:translate(-50%,-50%) scale(1.025);opacity:1}75%{transform:translate(-50%,-50%) scale(1);opacity:1}100%{transform:translate(-50%,-56%) scale(.96);opacity:0}}
+@keyframes medal124{0%{transform:translateY(7px) rotateY(-105deg) scale(.74);opacity:.2}65%{transform:rotateY(12deg) scale(1.04);opacity:1}100%{transform:none;opacity:1}}
+@keyframes confetti124{0%{transform:translate(0,0) rotate(0);opacity:0}15%{opacity:.88}100%{transform:translate(var(--dx),min(76vmin,420px)) rotate(var(--rot));opacity:0}}
+@media(orientation:landscape) and (max-height:440px){
+ #panel #g44 .completion124 .completeTitle118{gap:0}
+ #panel #g44 .completion124 .completeTile118 img{height:clamp(36px,12vmin,55px)}
+ #panel #g44 .completion124 .completeTile118 small{font-size:10px}
+ #panel #g44 .completion124 .completeMedal118 img{height:clamp(60px,22vmin,90px)}
+ #panel #g44 .completion124 .headline124{font-size:clamp(20px,5vmin,28px)}
+ #panel #g44 .completionControls118 button{min-height:35px}
+ #panel #g44 .finalPrize123 .go44{min-height:40px}
+}
+@media(orientation:landscape) and (max-height:350px){
+ #panel #g44.completionShell124 .head44{padding:4px 7px}
+ #panel #g44.completionShell124 .head44 .wallet{min-height:34px;padding:4px 7px;font-size:12px}
+ #panel #g44.completionShell124 .body44{padding:5px}
+ #panel #g44 .completion124{gap:4px;padding:5px;margin-bottom:5px}
+ #panel #g44 .completion124 .completeTitle118{gap:0}
+ #panel #g44 .completion124 .completePrizes118{gap:3px}
+ #panel #g44 .completion124 .completeTile118{padding:2px}
+ #panel #g44 .completion124 .completeTile118 img{height:33px}
+ #panel #g44 .completion124 .completeTile118 small{font-size:10px;line-height:1.1}
+ #panel #g44 .completion124 .completeMedal118 img{height:60px}
+ #panel #g44 .completion124 .completeMedal118 strong{font-size:12px;line-height:1.1}
+}
+@media(prefers-reduced-motion:reduce){
+ #panel #g44 .completion124 .completeTile118,#panel #g44 .completion124 .headline124,#panel #g44 .completion124 .completeMedal118 img,#panel #g44 .completion124 .confetti124 i{animation:none!important;transition:none!important}
+}
 </style><style id="sceneFit121">
 /* On short landscape phones, navigation belongs beside the street, not on
    top of the artwork. The canvas keeps its original 1200 × 820 coordinates. */
@@ -1664,6 +1721,7 @@ function readBackup(data){
  if(v.cards!==undefined){check(Array.isArray(v.cards)&&[150,300].includes(v.cards.length));z.cards=arr(v.cards,n=>num(n,0,Number.MAX_SAFE_INTEGER))}migrateCards83(z)
  if(v.stock84===true&&z.cards.slice(0,150).filter(n=>n>0).length>=120)z.stock84=true
  z.cardPoints=num(v.cardPoints??0,0,Number.MAX_SAFE_INTEGER)
+ if(v.cardPacks125!==undefined)z.cardPacks125=arr(v.cardPacks125,n=>num(n,0,10),6)
  z.favorites=arr(v.favorites??[],id=>{num(id,0,299);check(z.cards?.[id]>0);return id})
  check(new Set(z.favorites).size===z.favorites.length)
  for(let room of z.rooms){
@@ -1978,6 +2036,12 @@ function migrateCards83(v){
  if(v.cards==null)v.cards=Array(300).fill(0)
  if(Array.isArray(v.cards)&&v.cards.length===150)v.cards=v.cards.concat(Array(150).fill(0))
  return v.cards
+}
+// A one-time purchase milestone per home and pack type. Old saves did not
+// record purchase totals; start tracking at zero without changing their cards.
+function cardPacks125(v){
+ const a=v.cardPacks125
+ return Array.isArray(a)&&a.length===6&&a.every(n=>Number.isInteger(n)&&n>=0&&n<=10)?a:Array(6).fill(0)
 }
 function isCar42(id){return Number.isInteger(id)&&id>=219&&id<=227}
 function lamps42(id){return [
@@ -2896,10 +2960,14 @@ const cardSheets83=[21,22,23,24,25,26,500,501,502,503,504,505]
 const sheet83=id=>cardSheets83[Math.floor(id/25)]
 const wideSheets83=[506,507,508]
 limits.push([25,35,42,47,50],[25,35,42,47,50],[25,35,42,47,50])
-const odds1={normal:[650,900,960,990,1000],guaranteed:[0,750,930,980,1000]}
+const odds1={normal:[650,900,960,990,1000],guaranteed:[0,710,910,970,1000]}
 
 
 function oddsText82(cuts){return cuts.map((n,i)=>ranks[i]+' '+((n-(cuts[i-1]||0))/10)+'%').join(' ・ ')}
+function milestone125(k){
+ const n=cardPacks125(p)[k]
+ return '<div class="milestone125" data-done="'+(n===10)+'">'+(n===10?'10パックめの SSR かくていは おわったよ':n===9?'つぎは SSR かくてい！':'10パックめの SSR かくていまで あと '+(10-n)+' パック')+'</div>'
+}
 
 
 
@@ -3087,12 +3155,12 @@ function progress84(){
 function shop(){
  if(due84())return Shops36.open()
  if(p.unsealing)return resume()
- panel('カードやさん',(unlocked84()?'':progress84())+'<b>ひとつ えらんでね　・　5まい いり</b><div class="rack19">'+series.map((s,k)=>!available84(50*k)?'<button disabled class="lock84"><span class="pack83">第2弾</span>'+pack(k)+'🔒<small>第1弾 120種から</small></button>':btn('<span class="pack83">第'+(k<3?1:2)+'弾</span>'+pack(k)+''+coinIcon100()+' 100<small>'+count(k)+' / 50 しゅるい</small>','offer('+k+')')).join('')+'</div><b>⭐ かならず 1まいは レアいじょう！</b>'+row(btn('アルバム　'+total()+' / 300','album()','on')+btn('こうかん','exchange()')+B('もどる','home()'))+'<details><summary>カードの でる わりあい</summary>1〜4まいめ　'+oddsText82(odds1.normal)+'<br>5まいめ　'+oddsText82(odds1.guaranteed)+'<br>おなじ カードが でることも あるよ。ゲームの コインだけで あそべます。</details>')
+ panel('カードやさん',(unlocked84()?'':progress84())+'<b>ひとつ えらんでね　・　5まい いり</b><div class="rack19">'+series.map((s,k)=>!available84(50*k)?'<button disabled class="lock84"><span class="pack83">第2弾</span>'+pack(k)+'🔒<small>第1弾 120種から</small></button>':btn('<span class="pack83">第'+(k<3?1:2)+'弾</span>'+pack(k)+''+coinIcon100()+' 100<small>'+count(k)+' / 50 しゅるい</small>','offer('+k+')')).join('')+'</div><b>⭐ かならず 1まいは レアいじょう！</b>'+row(btn('アルバム　'+total()+' / 300','album()','on')+btn('こうかん','exchange()')+B('もどる','home()'))+'<details><summary>カードの でる わりあい</summary>1〜4まいめ　'+oddsText82(odds1.normal)+'<br>5まいめ　'+oddsText82(odds1.guaranteed)+'<br>それぞれの パックの はじめての 10パックめは、5まいめが SSR かくていだよ（1かいだけ）。<br>おなじ カードが でることも あるよ。ゲームの コインだけで あそべます。</details>')
 }
 function offer(k){
  if(!available84(k*50))return shop()
  if(p.unsealing)return resume()
- panel(series[k],'<div class="scene19 offer19">'+pack(k)+'<div class="side19"><strong>5まい いり　'+coinIcon100()+' 100</strong>レアいじょう 1まい かくてい'+balance(100)+(p.coins>=100?btn('100 で かう','buy('+k+')','on'):B('おうちへ','goShop(0)'))+btn('もどる','shop()')+'</div></div>')
+ panel(series[k],'<div class="scene19 offer19">'+pack(k)+'<div class="side19"><strong>5まい いり　'+coinIcon100()+' 100</strong>レアいじょう 1まい かくてい'+milestone125(k)+balance(100)+(p.coins>=100?btn('100 で かう','buy('+k+')','on'):B('おうちへ','goShop(0)'))+btn('もどる','shop()')+'</div></div>')
 }
 function roll(k,guarantee){
  let lim=limits[k],odds=odds1
@@ -3102,9 +3170,22 @@ function roll(k,guarantee){
 }
 function buy(k){
  if(!street||street.shop!==8||p.unsealing||p.coins<100||!Number.isInteger(k)||k<0||k>=series.length||!available84(50*k))return
- let ids=Array.from({length:5},(_,i)=>roll(k,i===4)),fresh=ids.map((id,i)=>!own()[id]&&ids.indexOf(id)===i)
- p.coins-=100;ids.forEach(id=>own()[id]++)
- p.unsealing={ids,fresh,step:0};save();hud();resume()
+ const progress=cardPacks125(p),n=progress[k],guaranteed=n===9,lim=limits[k],a=own()
+ const ids=Array.from({length:5},(_,i)=>i===4&&guaranteed?k*50+lim[3]+rnd(lim[4]-lim[3]):roll(k,i===4))
+ const fresh=ids.map((id,i)=>!a[id]&&ids.indexOf(id)===i)
+ const before=new Map(ids.map(id=>[id,a[id]])),oldCoins=p.coins,oldPacks=p.cardPacks125
+ if(ids.some(id=>a[id]>Number.MAX_SAFE_INTEGER-ids.filter(x=>x===id).length))return note('カードが いっぱいだよ')
+ const nextPacks=progress.slice();nextPacks[k]=Math.min(10,n+1)
+ p.coins-=100;ids.forEach(id=>a[id]++);p.cardPacks125=nextPacks
+ p.unsealing={ids,fresh,step:0}
+ // Charge, cards, and the one-time milestone commit together. Resuming
+ // or skipping the opening never spends another coin or advances the count.
+ if(!save()){
+  p.coins=oldCoins;for(const [id,value] of before)a[id]=value
+  if(oldPacks===undefined)delete p.cardPacks125;else p.cardPacks125=oldPacks
+  delete p.unsealing;hud();offer(k);return note('ほぞんできなかったよ。コインと カードは そのまま！')
+ }
+ hud();resume()
 }
 function swipe(el,fn,threshold){const swallow=e=>{e.preventDefault();e.stopImmediatePropagation()};
  if(!el)return
@@ -3142,7 +3223,7 @@ function result(){
  if(p.unsealing){last={owner:p,...p.unsealing};delete p.unsealing;save()}
  if(!last||last.owner!==p)return album()
  let k=Math.floor(last.ids[0]/50)
- panel('アルバムに いれたよ！','<div class="results19 resultCards118">'+last.ids.map((id,i)=>{const lv=rank(id);return btn(card(id)+freshBadge118(last.fresh[i])+rankTag118(lv),'detail('+id+',true)','bare19 resultCard118 rankReveal118-'+lv)}).join('')+'</div><div class="resultSummary118"><b>あたらしい カード　'+last.fresh.filter(Boolean).length+'まい</b></div><p>'+series[k]+'　'+count(k)+' / 50</p>'+row((street?.shop===8&&available84(k*50)?(p.coins>=100?btn('おなじパックを かう　'+coinIcon100()+' 100','buy('+k+')','on'):'<small>あと '+(100-p.coins)+'円で もう１パック</small>'):'')+btn('アルバム','album('+k+','+Math.floor(last.ids[0]%50/9)+')')+(street?btn('おみせへ','shop()'):'')+B('とじる','home()')))
+ panel('アルバムに いれたよ！','<div class="results19 resultCards118">'+last.ids.map((id,i)=>{const lv=rank(id);return btn(card(id)+freshBadge118(last.fresh[i])+rankTag118(lv),'detail('+id+',true)','bare19 resultCard118 rankReveal118-'+lv)}).join('')+'</div><div class="resultSummary118"><b>あたらしい カード　'+last.fresh.filter(Boolean).length+'まい</b></div>'+milestone125(k)+'<p>'+series[k]+'　'+count(k)+' / 50</p>'+row((street?.shop===8&&available84(k*50)?(p.coins>=100?btn('おなじパックを かう　'+coinIcon100()+' 100','buy('+k+')','on'):'<small>あと '+(100-p.coins)+'円で もう１パック</small>'):'')+btn('アルバム','album('+k+','+Math.floor(last.ids[0]%50/9)+')')+(street?btn('おみせへ','shop()'):'')+B('とじる','home()')))
 }
 let current=0,page=0
 function album(k=0,j=0){
@@ -4144,16 +4225,44 @@ const G44=(()=>{
  function finalPrize123(q){
   show('はじめて ゲット！','<div class="display44 win118 isNew118 finalPrize123"><span class="freshBadge118">はじめて！</span>'+img(q.i,'big44')+'<strong>'+toys[q.i]+'</strong><span>もっている かず　'+qty(q.i)+'こ</span>'+b('つぎへ','complete123()','go44')+'</div>','finalPrize123')
   q.root=$('g44');completePending123=q
-  const photo=q.root.querySelector('.big44')
-  let started=false
-  const begin=()=>{if(started)return;started=true;setTimeout(()=>complete123(q),1800)}
-  if(!photo||photo.complete)begin()
-  else{photo.addEventListener('load',begin,{once:true});photo.addEventListener('error',begin,{once:true});setTimeout(begin,2200)}
+  // Only an explicit tap on つぎへ can leave this prize screen.
  }
  function complete123(q=completePending123){
   if(!q||q!==completePending123)return
   if(q.owner!==p||q.root!==$('g44')||phase!=='finalPrize123'){completePending123=null;return}
-  completePending123=null;which=q.k;detail(q.i,true,q.fresh,true);bell(16)
+  completePending123=null;which=q.k;celebrate124(q)
+ }
+ function celebrate124(q){
+  const medal=gachaMedalSlot102(q.k),order=range(6).map(j=>gachaPrizeSlot102(q.k,j)).filter(slot=>slot!==q.i).concat(q.i)
+  const tiles=range(6).map(j=>{const slot=gachaPrizeSlot102(q.k,j);return '<div class="completeTile118'+(slot===q.i?' current118':'')+'" data-slot124="'+slot+'" aria-hidden="true">'+img(slot)+'<small>'+toys[slot]+'</small></div>'}).join('')
+  const colors=['#e8b952','#d69839','#f5da8c','#d5bb7e','#a6bd92']
+  const confetti=range(26).map(j=>'<i style="--l:'+((j*37+8)%100)+'%;--sz:'+(5+j%5)+'px;--d:'+((j%7)*.035)+'s;--dx:'+((j%9-4)*10)+'px;--rot:'+((j%2?1:-1)*(180+j*13))+'deg;--color:'+colors[j%colors.length]+'"></i>').join('')
+  const again=inShop()?(p.coins>=200?b('もういっかい　'+coinIcon100()+' 200','machine('+q.k+')','go44'):'<small>あと '+(200-p.coins)+'えんで もういっかい</small>'):''
+  show('あつめた おもちゃ','<div class="completion118 completion124"><h2 class="completeTitle118"><span class="seriesName124">'+names[q.k]+'</span><span class="headline124" aria-live="polite">0 / 6</span></h2><div class="completePrizes118">'+tiles+'</div><div class="completeMedal118" aria-hidden="true">'+img(medal)+'<strong>きねんの メダル<br>ゲット！</strong></div><div class="confetti124" aria-hidden="true">'+confetti+'</div><div class="ribbon124" aria-hidden="true">コンプリート！</div></div><div class="line44 completionControls118 wait124" aria-hidden="true" inert>'+b('メダルを みる','shelf('+q.k+')','gold44')+b('コレクション','book('+q.k+')')+again+'</div>','completion124','lobby()')
+  const root=$('g44'),headline=root.querySelector('.headline124'),medalEl=root.querySelector('.completeMedal118'),controls=root.querySelector('.completionControls118'),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+  root.classList.add('completionShell124')
+  const valid=()=>q.owner===p&&root===$('g44')&&phase==='completion124'&&which===q.k
+  const later=(ms,f)=>setTimeout(()=>{if(valid())f()},ms)
+  let started=false
+  const start=()=>{
+   if(started||!valid())return;started=true
+   order.forEach((slot,j)=>later((reduced?70:160)*j,()=>{
+    const tile=root.querySelector('[data-slot124="'+slot+'"]')
+    tile.classList.add('arrived124');tile.removeAttribute('aria-hidden');headline.textContent=(j+1)+' / 6'
+   }))
+   later(reduced?500:1160,()=>{
+    headline.textContent='コンプリート！';headline.classList.add('congrats124');root.querySelector('.seriesName124').textContent=names[q.k]+'　6 / 6'
+    if(!reduced){root.querySelector('.confetti124').classList.add('celebrate124');root.querySelector('.ribbon124').classList.add('ribbonShown124')}
+    bell(16)
+   })
+   later(reduced?950:2100,()=>{root.querySelector('.ribbon124').classList.remove('ribbonShown124');medalEl.classList.add('medalShown124');medalEl.removeAttribute('aria-hidden');bell(12)})
+   later(reduced?1150:3000,()=>{controls.classList.remove('wait124');controls.removeAttribute('aria-hidden');controls.removeAttribute('inert');phase='detail'})
+  }
+  // Give cached prize artwork a chance to decode before beginning. Never block
+  // indefinitely on a failed/slow image, and cancel stale callbacks on exit.
+  const images=Array.from(root.querySelectorAll('.completion124 img'))
+  if(images.every(a=>a.complete))start()
+  else{Promise.all(images.map(a=>a.complete?Promise.resolve():new Promise(resolve=>{a.addEventListener('load',resolve,{once:true});a.addEventListener('error',resolve,{once:true})}))).then(start);later(1200,start)}
  }
  function book(k=0){
   if(!safeSeries(k))return
