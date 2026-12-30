@@ -4,7 +4,7 @@
 #trip38 .dock38{flex-wrap:wrap}
 #trip38 .dock38 button[onclick^="Trip38.chooseFrame64"]{min-height:42px}
 </style>
-<title>どんぐりの家 Ver.126</title><style id="mission116">
+<title>どんぐりの家 Ver.130</title><style id="mission116">
 #panel article:has(.missions116){width:min(94vw,650px);overflow-x:hidden}
 #panel .missions116{margin:0 auto 1em;padding:clamp(8px,2vmin,15px);background:#fff9e8;border:2px solid #c9995a;border-radius:14px;color:#624222;max-width:560px;text-align:center}
 #panel .missions116 h2{font-size:clamp(17px,3.8vmin,25px);margin:0 0 .3em}
@@ -438,9 +438,20 @@ body{min-height:100vh;background:radial-gradient(ellipse,#966036,#442817)}main{m
 
 .cards19 .tc19.rank3{transform:perspective(840px) rotateX(var(--pitch,0deg)) rotateY(var(--tilt,0deg));transition:transform .24s;box-shadow:0 0 0 1px #ffedaa,0 0 0 3px #bb7928,0 4px 11px #652c1280}
 .cards19 .tc19.rank3.touch19{transition:none}
-/* UR foil responds only to active touch/hover in the detail viewer.
-   No effect layer exists on the album/results or while resting. */
+/* UR foil sparkles gently like the SSR when viewed alone; the interactive
+   shimmer takes priority when touched. Album/result art stays overlay-free. */
 .cards19 .detail19 .tc19.rank3{touch-action:none}
+.cards19 .detail19 .tc19.rank3:not(.touch19):not(.touchFlash122)::after{
+ content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;mix-blend-mode:screen;
+ background:linear-gradient(125deg,transparent 27%,#ffe5a855 35%,#fff9dca0 43%,#a6e6ff66 49%,#ffc0e45c 54%,transparent 63%);
+ background-size:280% 100%;animation:urDetail127 4.2s ease-in-out infinite;
+}
+@keyframes urDetail127{
+ 0%,14%{background-position:100% 0;opacity:0}
+ 24%{opacity:.8} 58%{opacity:.8}
+ 78%,100%{background-position:0% 0;opacity:0}
+}
+@media(prefers-reduced-motion:reduce){.cards19 .detail19 .tc19.rank3:not(.touch19):not(.touchFlash122)::after{content:none;animation:none}}
 .cards19 .detail19 .tc19.rank3.touch19::after,.cards19 .detail19 .tc19.rank3.touchFlash122::after{
  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;mix-blend-mode:screen;
  background:radial-gradient(ellipse 35% 24% at var(--rayX,50%) var(--rayY,50%),#fff7d380 0%,#ffdc9945 34%,transparent 100%),
@@ -1094,6 +1105,39 @@ input{-webkit-user-select:text;user-select:text;font-size:max(16px,2.5vmin)}
 #panel .studySub77 .breadEntry71{min-height:55px}
 #panel .studyJobs77 .breadEntry71{min-height:67px}
 @media(orientation:portrait) and (max-width:520px){.studyChoices77{grid-template-columns:1fr}}
+
+#panel article:has(.notebook129){width:min(94vw,740px)}
+#panel .notebookEntry129{width:100%;min-height:48px;margin:9px 0 0;display:flex;align-items:center;justify-content:center;gap:9px;text-align:center;border-radius:13px;background:#fffaf0;border:2px solid #b48b51;color:#674526}
+#panel .notebookEntry129 svg{width:28px;height:28px;flex:none}
+#panel .notebookEntry129 span{font-weight:850}
+#panel .notebookEntry129 small{color:#80613b;font-size:clamp(11px,3vmin,14px)}
+.notebook129{color:#674526;text-align:center}
+.notebook129>p{margin:5px 0 8px;font-size:clamp(13px,3.4vmin,16px);line-height:1.4}
+.notebook129 .nbIntro129{font-size:clamp(13px,3.3vmin,16px);margin:4px 0 9px}
+.nbGrid129{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;text-align:left;margin-bottom:8px}
+.nbCard129{min-width:0;display:grid;gap:6px;padding:9px;border:1px solid #d4bd96;border-top:4px solid var(--nb-color,#a8b17b);border-radius:12px;background:#fffdf4;box-shadow:0 2px 3px #68451e16}
+.nbHead129{display:flex;justify-content:space-between;align-items:center;gap:4px;flex-wrap:wrap}
+.nbHead129 strong{font-size:clamp(15px,3.9vmin,20px)}
+.nbHead129 small{font-size:clamp(11px,2.9vmin,14px);color:#7c5833}
+.nbStamps129{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.nbStamp129{display:grid;justify-items:center;gap:3px;text-align:center;font-weight:700;font-size:clamp(10px,2.65vmin,13px);line-height:1.2;overflow-wrap:anywhere;color:#947959}
+.nbSeal129{width:clamp(31px,9vmin,45px);height:clamp(31px,9vmin,45px);display:grid;place-items:center;border:2px dashed #cbb89c;border-radius:50%;color:#957b58;background:#f8f0de;font-size:20px;font-weight:800}
+.nbStamp129.earned{color:#704823}
+.nbStamp129.earned .nbSeal129{background:#ffe6a9;border:2px solid #ad7c32;box-shadow:inset 0 0 0 2px #fff2c9,0 1px 3px #996d3a2a;transform:rotate(-8deg)}
+.nbSeal129 svg{width:72%;height:72%}
+.nbReview129{background:#f3f7e5;border:1px solid #b5c493;border-radius:12px;padding:7px;margin:5px 0 8px;display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap}
+#panel .nbReview129 button,#panel .nbCard129 button{min-height:44px;margin:0;padding:5px 10px;color:#40552e}
+#panel .nbCard129 button{width:100%;font-size:clamp(12px,3vmin,15px)}
+.nbReview129 span{font-size:clamp(12px,3.1vmin,15px);flex:1 1 150px}
+@media (min-width:560px) and (orientation:landscape){.nbGrid129{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:360px) and (orientation:portrait){.nbGrid129{grid-template-columns:1fr}}
+@media (max-height:380px) and (orientation:landscape){
+ #panel .notebookEntry129{margin-top:5px}
+ .nbCard129{padding:5px;gap:4px}
+ .nbSeal129{width:30px;height:30px}
+ .nbGrid129{gap:5px}
+}
+
 </style>
 <style>
 #panel .a21pick{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -1365,8 +1409,60 @@ main.rails110 #topbar{width:min(calc(100% - 2 * var(--rail-space110) - 4px),max(
 #panel .cards19 .revealCard118.rankReveal118-3::before{opacity:0;animation:none}
 #panel .cards19 .revealCard118.rankReveal118-4::before{animation:rim118 3.2s ease-in-out infinite alternate}
 @keyframes rim118{0%{background-position:4% 50%}100%{background-position:96% 50%}}
-#panel .cards19 .revealCard118.rankReveal118-4 .deal19{animation:ssrReveal118 .58s cubic-bezier(.25,.65,.3,1) both}
-@keyframes ssrReveal118{0%{transform:perspective(800px) rotateY(86deg) scale(.9);opacity:.65}76%{transform:perspective(800px) rotateY(-3deg) scale(1.025);opacity:1}100%{transform:perspective(800px) rotateY(0) scale(1);opacity:1}}
+/* SSR pack reveal: an actual back, anticipation, flip, then a short
+   perimeter burst. Artwork is never veiled by a continuous shine here. */
+#panel .cards19 .opening118.ssrStage128{background:radial-gradient(ellipse at 50% 38%,#585074,#302c49 58%,#222335);isolation:isolate}
+#panel .cards19 .ssrStage128 .scene19{position:relative;z-index:2}
+#panel .cards19 .ssrStage128 .revealCard118::before{display:none;animation:none}
+#panel .cards19 .ssrStage128 .revealCard118 .first118{animation:none}
+#panel .cards19 .book19 .tc19.rank4::after,#panel .cards19 .resultCard118 .tc19.rank4::after{content:none;animation:none}
+#panel .cards19 .ssrFlip128{position:relative;display:block;width:var(--cw,min(34vmin,52vw));aspect-ratio:2/3;isolation:isolate}
+#panel .cards19 .ssrBack128,#panel .cards19 .ssrFace128{position:absolute;inset:0;display:block;border-radius:6%;transform-origin:center;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#panel .cards19 .ssrBack128{
+ display:grid;place-items:center;padding:7%;box-sizing:border-box;
+ background:linear-gradient(140deg,#f8cddb,#e6ce8b,#bce9da,#c7c4fa,#f4c7df);
+ box-shadow:0 0 0 2px #fff1c8,0 0 15px #c3a8ef80;animation:ssrBack128 1.5s ease-in-out both;
+}
+#panel .cards19 .ssrBack128::before{content:"";position:absolute;inset:3%;border:1px solid #fdf2c9;border-radius:5%;pointer-events:none}
+#panel .cards19 .ssrBackInner128{box-sizing:border-box;display:grid;align-content:center;justify-items:center;gap:.5em;width:100%;height:100%;border-radius:4%;border:2px solid #bfab79;background:repeating-linear-gradient(45deg,#fff0cc0a 0 1px,transparent 1px 7px),radial-gradient(ellipse,#494664,#28243f);color:#f8e8c2;font:bold clamp(10px,2.5vmin,15px)/1.3 system-ui;text-shadow:0 1px 2px #151226;white-space:nowrap}
+#panel .cards19 .ssrEmblem128{display:grid;place-items:center;width:42%;aspect-ratio:1;transform:rotate(45deg);border:2px solid #e7d6a7;border-radius:22%;box-shadow:inset 0 0 0 4px #36304f,0 0 0 2px #c5a473;color:#ffefbb}
+#panel .cards19 .ssrEmblem128 i{display:block;transform:rotate(-45deg);font:normal clamp(22px,6vmin,40px)/1 system-ui}
+#panel .cards19 .ssrFace128{animation:ssrFace128 1.5s ease-out both}
+#panel .cards19 .ssrFace128 .tc19{width:100%;transform:none;animation:none}
+#panel .cards19 .ssrFace128 .tc19::after{content:none;animation:none}
+@keyframes ssrBack128{
+ 0%{visibility:visible;transform:perspective(850px) rotateY(0) scale(.94);box-shadow:0 0 0 2px #b7abdf,0 0 8px #c2adea66}
+ 25%{transform:perspective(850px) rotateY(0) scale(1);box-shadow:0 0 0 3px #efd8fb,0 0 20px 4px #c5b0ee99}
+ 40%{transform:perspective(850px) rotateY(0) scale(1.035);box-shadow:0 0 0 3px #fff1ce,0 0 28px 8px #dfb8ffac}
+ 51%{visibility:visible;transform:perspective(850px) rotateY(90deg) scale(1.035)}
+ 51.1%,100%{visibility:hidden;transform:perspective(850px) rotateY(90deg) scale(1.035)}
+}
+@keyframes ssrFace128{
+ 0%,51%{visibility:hidden;transform:perspective(850px) rotateY(-90deg) scale(1.035)}
+ 51.1%{visibility:visible;transform:perspective(850px) rotateY(-90deg) scale(1.035)}
+ 67%{visibility:visible;transform:perspective(850px) rotateY(0) scale(1.055);box-shadow:0 0 0 2px #fff5ca,0 0 17px 5px #d4acfbd9,0 0 33px 9px #a9e9e080}
+ 82%{transform:perspective(850px) rotateY(0) scale(1);box-shadow:0 0 0 1px #fff5ca80,0 0 9px 3px #d4acfb70}
+ 100%{transform:none;box-shadow:none}
+}
+#panel .cards19 .ssrBurst128{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden;border-radius:inherit}
+#panel .cards19 .ssrBurst128::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,#fff1c873 0%,#d4b9ff66 27%,#b9e8f14d 42%,transparent 72%);animation:ssrHalo128 1.5s ease-out both}
+@keyframes ssrHalo128{0%,32%{opacity:0;transform:scale(.6)}50%{opacity:.45}65%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.35)}}
+#panel .cards19 .ssrStar128{position:absolute;left:50%;top:43%;width:var(--size);height:var(--size);background:var(--color);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);animation:ssrStar128 1.5s ease-out both;transform-origin:center}
+@keyframes ssrStar128{0%,48%{opacity:0;transform:translate(-50%,-50%) scale(.1)}61%{opacity:1;transform:translate(calc(-50% + var(--dx)*.55),calc(-50% + var(--dy)*.55)) scale(1.1)}80%{opacity:.9;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.9)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)*1.15),calc(-50% + var(--dy)*1.15)) scale(.45)}}
+#panel .cards19 .ssrStage128 .revealName118{position:relative;z-index:2;min-height:1.5em}
+#panel .cards19 .ssrName128{display:inline-flex;gap:.4em;align-items:center;justify-content:center;flex-wrap:wrap;animation:ssrName128 1.5s ease-out both}
+#panel .cards19 .ssrName128 .rankTag118{font-size:clamp(14px,3.8vmin,22px);letter-spacing:.09em;border-color:#fff3c7;box-shadow:0 0 6px #e3c4ff80}
+#panel .cards19 .ssrHint128{position:absolute;inset:0;display:grid;place-items:center;color:#f5e6bf;animation:ssrHint128 1.5s ease-out both;pointer-events:none}
+@keyframes ssrHint128{0%,44%{opacity:1;visibility:visible}50%,100%{opacity:0;visibility:hidden}}
+@keyframes ssrName128{0%,60%{visibility:hidden;opacity:0;transform:translateY(3px)}61%{visibility:visible}77%,100%{opacity:1;transform:none}}
+@media(orientation:landscape) and (max-height:350px){
+ #panel .cards19 .ssrStage128 .ssrFlip128{width:max(52px,min(26vmin,calc((100vh - 195px)*.6667)))}
+ #panel .cards19 .ssrStage128 .scene19{padding:2px;margin:2px auto 3px}
+ #panel .cards19 .ssrStage128 .revealName118{margin:0 auto;min-height:1.3em}
+}
+#panel .cards19 .ssrStage128.ssrSettled128 .ssrBack128,#panel .cards19 .ssrStage128.ssrSettled128 .ssrBurst128,#panel .cards19 .ssrStage128.ssrSettled128 .ssrHint128{display:none;animation:none}
+#panel .cards19 .ssrStage128.ssrSettled128 .ssrFace128,#panel .cards19 .ssrStage128.ssrSettled128 .ssrName128{visibility:visible;opacity:1;transform:none;animation:none}
+@media(prefers-reduced-motion:reduce){#panel .cards19 .ssrStage128 .ssrBack128,#panel .cards19 .ssrStage128 .ssrBurst128,#panel .cards19 .ssrStage128 .ssrHint128{display:none!important}#panel .cards19 .ssrStage128 .ssrFace128,#panel .cards19 .ssrStage128 .ssrName128{visibility:visible;opacity:1;transform:none}}
 #panel .cards19 .first118{display:inline-flex;align-items:center;justify-content:center;position:absolute;z-index:4;pointer-events:none;top:-.45em;right:-.6em;min-height:0;padding:.27em .55em;background:#f7e6af;color:#65461f;border:1px solid #fff2cd;border-radius:1em;box-shadow:0 2px 4px #32230957;font:bold clamp(10px,2.7vmin,15px)/1.2 system-ui;white-space:nowrap}
 #panel .cards19 .revealCard118 .first118{animation:first118 .28s .05s ease-out both}
 @keyframes first118{from{transform:translateY(-5px) scale(.92);opacity:0}to{transform:none;opacity:1}}
@@ -1518,6 +1614,209 @@ main.rails110 #topbar{width:min(calc(100% - 2 * var(--rail-space110) - 4px),max(
 #bar.lane35 .route88 .skipRoute119{background:#e0edb7;color:#324b29;border-color:#9ebd82;box-shadow:0 2px #719851;min-height:34px}
 #bar.lane35 .route88 button[hidden]{display:none!important}
 @media(max-width:375px){#bar.lane35 .route88{font-size:12px;padding:3px 5px;gap:4px}#bar.lane35 .route88 button{padding:4px 6px}}
+</style><style>
+/* Ver.129: hands-on lessons and visual answers */
+#panel .activity129{display:grid;gap:clamp(4px,1vmin,10px);max-width:650px;margin:0 auto;min-width:0;color:#613b25;line-height:1.25}
+#panel .activity129 [hidden]{display:none!important}
+#panel .activity129 h1{margin:2px 0;font-size:clamp(17px,3.8vmin,28px);line-height:1.25}
+#panel .activity129 h1 .cards32{margin:3px auto}
+#panel .activity129 h1 .cards32 svg{width:min(16vmin,96px)}
+#panel .activity129 .actPrompt129{white-space:normal;overflow-wrap:anywhere}
+#panel .activity129 .actActions129{display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap}
+#panel .activity129 button{touch-action:manipulation;margin:0;min-height:42px;min-width:42px;padding:.3em .55em;font-size:clamp(14px,3vmin,20px);line-height:1.15;white-space:normal}
+#panel .activity129 button:disabled{opacity:.53;cursor:default}
+#panel .activity129 .actMessage129{min-height:1.25em;line-height:1.3;font-size:clamp(13px,2.8vmin,19px);margin:0}
+#panel .actClock129{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,1fr);align-items:center;gap:clamp(4px,2vmin,14px);padding:6px 5px;background:#fff8e8;border:2px solid #e5c38f;border-radius:14px}
+#panel .actClock129 .dial33{display:block;width:min(100%,34vmin,196px);height:auto;margin:auto;aspect-ratio:1}
+#panel .actClock129 .dial33 path,#panel .actClock129 .dial33 text{pointer-events:none}
+#panel .actClockCtrl129{min-width:0;display:grid;gap:7px;align-items:center;justify-content:center}
+#panel .actHand129{display:grid;grid-template-columns:minmax(38px,1fr) minmax(38px,1fr);gap:4px;text-align:center}
+#panel .actHand129 strong{grid-column:1/-1;font-size:clamp(13px,2.7vmin,17px)}
+#panel .actHand129 strong.hour129{color:#8f3829}
+#panel .actHand129 strong.minute129{color:#146f95}
+#panel .actSlots129,#panel .actTiles129{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:5px;min-width:0}
+#panel .actSlots129{min-height:50px;padding:5px;background:#f6e4c3;border-radius:12px}
+#panel .activity129 .actTile129{font-size:clamp(19px,4.6vmin,29px);font-weight:bold;flex:none;min-width:44px;min-height:44px;padding:4px 8px}
+#panel .actTiles129 .actTile129[aria-pressed=true]{background:#e3e7d4;color:#486939;box-shadow:inset 0 0 0 1px #7c9466;opacity:.78}
+#panel .actSlot129{min-width:34px;min-height:39px;display:grid;place-items:center;border:2px dashed #b78d5e;background:#fffdf3;border-radius:8px;font-weight:bold;font-size:clamp(20px,4vmin,28px)}
+#panel .actSlot129.filled129{border-style:solid;background:#fdf7e8;border-color:#bb8d5e}
+#panel .actShapes129{display:grid;grid-template-columns:minmax(100px,1fr) minmax(0,2fr);gap:7px;align-items:center;background:#fff8e8;padding:5px;border-radius:14px;border:2px solid #e5c38f}
+#panel .actShapes129 svg{display:block;height:auto;margin:auto;max-width:100%;pointer-events:none}
+#panel .actShapeBoard129 svg{width:min(29vmin,155px)}
+#panel .actShapeBoard129 small{font-weight:bold;display:block}
+#panel .actShapeTiles129{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:5px}
+#panel .activity129 .actPiece129{min-width:0;padding:3px;min-height:55px}
+#panel .actPiece129 svg{width:min(100%,19vmin,96px);max-height:80px}
+#panel .actPiece129[aria-pressed=true]{background:#dce9c9!important;box-shadow:inset 0 0 0 2px #739963}
+#panel .mathExplain129{margin:5px auto 2px;padding:4px 5px;background:#fff9e8;border:2px solid #e8c996;border-radius:12px;max-width:430px;color:#613b25;font-size:clamp(14px,3.2vmin,19px);line-height:1.2}
+#panel .mathExplain129 svg{display:block;width:min(100%,330px);height:auto;margin:3px auto 0}
+#panel .mathExplain129 .move129{animation:acornMove129 .58s cubic-bezier(.25,.8,.25,1) both;animation-delay:var(--delay)}
+@keyframes acornMove129{0%{transform:translate(0,0)}100%{transform:translate(var(--dx),var(--dy))}}
+#panel .mathExplain129 .mathLabels129{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+#panel .mathExplain129 .mathLabels129 b:last-child{color:#82664a}
+@media (orientation:landscape) and (max-height:400px){
+ #panel .activity129{gap:3px}
+ #panel .activity129 h1{font-size:clamp(15px,4.6vmin,20px)}
+ #panel .activity129 .actClock129{padding:2px 4px}
+ #panel .actClock129 .dial33{width:min(100%,37vmin,152px)}
+ #panel .activity129 .actHand129{gap:2px}
+ #panel .activity129 .actClockCtrl129{gap:3px}
+ #panel .activity129 button{min-height:37px;padding:.2em .42em}
+ #panel .activity129 .actTile129{min-height:40px;min-width:40px}
+ #panel .actSlots129{min-height:38px;padding:3px}
+ #panel .actSlot129{min-height:33px}
+ #panel .actShapes129{padding:3px;gap:4px}
+ #panel .actShapeBoard129 svg{width:min(29vmin,115px)}
+ #panel .actPiece129 svg{width:min(100%,18vmin,75px)}
+ #panel .mathExplain129{margin:3px auto;padding:2px 3px}
+ #panel .mathExplain129 svg{width:min(100%,250px)}
+}
+@media (max-width:350px){#panel .actClock129{grid-template-columns:minmax(0,1fr) minmax(115px,1fr)}#panel .actHand129{grid-template-columns:repeat(2,minmax(0,1fr))}#panel .activity129 .actTile129{min-width:37px}}
+@media (prefers-reduced-motion:reduce){#panel .mathExplain129 .move129{animation:none;transform:translate(var(--dx),var(--dy))}}
+/* Once a correct arithmetic choice is made, use the same dialog space for the explanation. */
+#panel .lesson.mathShowing129>.answers,#panel .lesson.mathShowing129>h1,#panel .lesson.mathShowing129>button{display:none}
+#panel .lesson.mathShowing129 #feedback{margin:2px auto}
+
+/* Ver.130: life-skills math hub and common quiz shell */
+#panel .practicalEntry130{background:#e8efd6;color:#365332;border-color:#9aaa73}
+#panel .practicalEntry130 small{color:#52683a}
+#panel .practicalMenu130{color:#684527;text-align:center;line-height:1.4;max-width:700px;margin:auto}
+#panel .practicalMenu130>p{margin:5px 0 9px;font-size:clamp(12px,3vmin,16px)}
+#panel .practicalCards130{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
+#panel .practicalCard130{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;white-space:normal;gap:4px;min-height:94px;padding:8px;background:#fffaf0;color:#6a4527;border-color:#c4a26e;margin:0}
+#panel .practicalCard130 svg{width:min(20vmin,80px);height:auto;flex:none}
+#panel .practicalCard130 span{display:grid;gap:4px}
+#panel .practicalCard130 strong{font-size:clamp(14px,3.7vmin,20px)}
+#panel .practicalCard130 small{color:#806243;font-size:clamp(11px,2.9vmin,14px);line-height:1.25}
+#panel .practical130{display:grid;gap:5px;max-width:640px;margin:0 auto;min-width:0;line-height:1.25;color:#634225}
+#panel .practical130 .dots{margin:0}
+#panel .practical130 h1{font-size:clamp(16px,4vmin,24px);line-height:1.2;margin:3px 0}
+#panel .practicalBody130{min-width:0;display:grid;gap:5px}
+#panel .practicalFeedback130{min-height:1.3em;margin:0 auto;font-size:clamp(13px,3vmin,17px);font-weight:700;line-height:1.25;text-align:center;overflow-wrap:anywhere}
+#panel .practicalActions130{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+#panel .practicalActions130 button{margin:0;min-height:44px;touch-action:manipulation}
+#panel .practicalBody130 button{touch-action:manipulation}
+#panel .practicalResult130{line-height:1.35;text-align:center}
+@media(orientation:portrait) and (max-width:500px){#panel .practicalCards130{grid-template-columns:1fr}#panel .practicalCard130{min-height:76px;flex-direction:row;text-align:left;justify-content:flex-start}#panel .practicalCard130 svg{width:min(19vmin,76px)}}
+@media(orientation:landscape) and (max-height:400px){#panel .practical130{gap:3px}#panel .practicalBody130{gap:3px}#panel .practicalActions130 button{min-height:37px;padding:4px 10px}#panel .practicalFeedback130{min-height:1.16em}#panel .practical130 h1{font-size:clamp(14px,4.1vmin,19px);margin:1px 0}#panel .practicalMenu130>p{margin:3px 0 6px}#panel .practicalCard130{padding:5px}}
+/* Wide but shallow phone layouts: use the horizontal space for the tools. */
+#panel .practicalMenu130 p{word-break:normal;overflow-wrap:normal}
+#panel .practical130 small{display:inline}
+#panel .money130Receipt strong{white-space:nowrap}
+@media(orientation:landscape){
+ #panel article:has(.practical130),#panel article:has(.practicalMenu130){width:min(94vw,720px);max-width:94vw}
+ #panel .m130weight{width:100%;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;column-gap:7px}
+ #panel .m130weight h1{grid-column:1/-1}
+ #panel .m130weight .m130balance{grid-column:1;grid-row:2/4;width:100%;max-width:330px}
+ #panel .m130weight .m130scaleinfo{grid-column:2;grid-row:2;justify-content:center;gap:3px}
+ #panel .m130weight .m130weightBank{grid-column:2;grid-row:3;grid-template-columns:repeat(3,minmax(0,1fr));max-width:250px}
+ #panel .m130weight .m130weightShape{font-size:clamp(12px,3.1vmin,16px)}
+ #panel .m130weight .m130weightBtn{min-width:37px}
+}
+@media(orientation:landscape) and (max-height:335px){
+ #panel .practical130{gap:2px}
+ #panel .money130Board{padding:3px;min-height:78px}
+ #panel .m130weight .m130scaleinfo{font-size:12px}
+ #panel .m130weight .m130scaleinfo b{padding:1px 3px}
+ #panel .m130weight .m130weightUndo .m130btn{min-height:32px;font-size:11px;padding:2px 4px}
+ #panel .m130weight .m130weightBtn{min-height:35px}
+}
+#panel .m130scaleinfo .m130sum{background:#f1e1bb;border:1px solid #dbc394;border-radius:8px;font-weight:750;color:#76502e;white-space:nowrap;padding:4px 7px;line-height:1.2}
+@media(orientation:landscape) and (max-height:335px){
+ #panel .m130weight .m130scaleinfo .m130sum{padding:2px 4px;font-size:12px}
+ #panel .m130weight .m130scaleinfo .m130clear{min-height:29px;font-size:11px;padding:2px 4px}
+ #panel .m130weight .m130weightBank{gap:3px}
+ #panel .m130weight .m130weightBtn{min-height:35px;padding:1px}
+ #panel .m130weight .m130weightShape{padding:2px 3px 1px;line-height:1.05;font-size:12px}
+}
+@media(orientation:landscape) and (max-height:335px){
+ #panel .practical130>.dots{display:none}
+ #panel .m130length{width:100%;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);align-items:start;gap:3px 6px}
+ #panel .m130length h1,#panel .m130length .m130ruler{grid-column:1/-1}
+ #panel .m130length .m130lengthcontrol,#panel .m130length .m130lengthanswer{grid-template-columns:1fr;gap:3px}
+ #panel .m130length .m130btn{min-height:36px}
+ #panel .m130length .m130number{min-width:42px;padding:3px 5px}
+}
+
+/* V130 practical payment: real, separate coins and a stable tappable tray. */
+#panel .money130Lesson{--money130-size:clamp(42px,10.5vmin,54px);display:grid;gap:clamp(6px,1.8vmin,10px);min-width:0;text-align:center;color:#5b3f29}
+#panel .money130Prompt{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+#panel .money130Receipt{display:flex;align-items:center;justify-content:center;gap:7px;padding:4px 12px;background:#fffdf3;border:1px dashed #ba9a67;border-radius:10px;box-shadow:0 2px 0 #ba9a6730;color:#704b2a}
+#panel .money130Receipt span{font-weight:700;font-size:clamp(13px,3.1vmin,19px)}
+#panel .money130Receipt strong{font-weight:900;font-size:clamp(24px,5vmin,32px);line-height:1.15;color:#784a24}
+#panel .money130Receipt small{font-size:.55em;margin-left:2px}
+#panel .money130Ask{font-size:clamp(14px,3vmin,20px);font-weight:800;line-height:1.25}
+#panel .money130Boards{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;min-width:0}
+#panel .money130Board{margin:0;padding:6px;border:2px solid;border-radius:12px;min-width:0;box-sizing:border-box;box-shadow:inset 0 1px 4px #765b301a}
+#panel .money130Purse{background:#eee0c5;border-color:#c5a67a}
+#panel .money130Tray{background:#e3eed8;border-color:#9caf85}
+#panel .money130Label{font-size:clamp(13px,3vmin,17px);font-weight:900;line-height:1.25;margin:0 0 5px;color:#573a22}
+#panel .money130Tray .money130Label{color:#395837}
+#panel .money130Label small{font-size:clamp(10px,2.6vmin,14px);font-weight:600;display:inline-block;margin-left:4px;opacity:.85}
+#panel .money130Coins{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px;min-height:var(--money130-size);min-width:0;box-sizing:border-box}
+#panel .money130Coins .money130Coin,#panel .money130Coins .money130Slot{position:relative;flex:0 0 var(--money130-size);display:grid;place-items:center;box-sizing:border-box;width:var(--money130-size);height:var(--money130-size);min-width:var(--money130-size);min-height:var(--money130-size);padding:0;margin:0;border-radius:50%;line-height:1}
+#panel .money130Coins .money130Coin{border:0;background:transparent;box-shadow:none;touch-action:manipulation;cursor:pointer}
+#panel .money130Coins .money130Coin:focus-visible{outline:3px solid #789e55;outline-offset:1px}
+#panel .money130Coins .money130Slot{border:1px dashed #a88961;background:#f5e9d4}
+#panel .money130Coins .yen.mini{pointer-events:none;box-sizing:border-box;display:grid;place-items:center;width:calc(var(--money130-size) - 4px);height:calc(var(--money130-size) - 4px);padding:0;border:3px double #9da49f;border-radius:50%;color:#484d49;background:radial-gradient(ellipse at 32% 20%,#fff,#c2ced3);font:bold clamp(14px,3.4vmin,20px)/1 system-ui;box-shadow:0 2px #898678;text-shadow:0 1px white}
+#panel .money130Coins .yen.y10{background:linear-gradient(135deg,#ffd2a2,#ce8045);border-color:#af642c;color:#753d21}
+#panel .money130Coins .yen.y5,#panel .money130Coins .yen.y500{background:linear-gradient(135deg,#fff9b6,#f0bf57);border-color:#bd8c31;color:#835412}
+#panel .money130Coins .yen.y50{border-style:double;border-width:3px}
+#panel .money130Empty{font-size:clamp(12px,2.9vmin,16px);font-weight:700;color:#486748;padding:5px 3px;line-height:1.25}
+@media(orientation:landscape){#panel .money130Boards{grid-template-columns:repeat(2,minmax(0,1fr))}#panel .money130Board{min-height:104px}}
+@media(orientation:landscape) and (max-height:440px){#panel .money130Lesson{--money130-size:42px;gap:4px}#panel .money130Prompt{gap:6px}#panel .money130Receipt{padding:2px 8px}#panel .money130Receipt strong{font-size:23px}#panel .money130Boards{gap:6px}#panel .money130Board{padding:4px;min-height:104px}#panel .money130Label{margin-bottom:2px}#panel .money130Coins{gap:3px}#panel .money130Coins .yen.mini{font-size:15px}}
+
+/* Ver.130: measurement mini-lessons. Scales are proportionate simulation coordinates. */
+#panel .m130measure {
+  color:#674529; text-align:center; min-width:0; display:grid;
+  justify-items:center; gap:clamp(5px,1vmin,10px); margin:0 auto; max-width:590px;
+}
+#panel .m130measure h1 {font-size:clamp(18px,4vmin,27px);line-height:1.25;margin:1px 0}
+#panel .m130measure .m130diagram {display:block;width:min(100%,510px);height:auto;margin:auto;max-width:100%;aspect-ratio:auto}
+#panel .m130measure .m130row {display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap}
+#panel .m130measure .m130btn {min-width:42px;min-height:44px;font-size:clamp(14px,3vmin,20px);padding:.4em .55em;margin:0;line-height:1.15;white-space:nowrap;touch-action:manipulation}
+#panel .m130measure .m130btn[aria-pressed=true] {background:#dbe9c1;color:#425c30;border-color:#758e57;box-shadow:inset 0 0 0 1px #718d54,0 2px 0 #b8a67e}
+#panel .m130measure .m130btn:disabled {opacity:.5}
+#panel .m130lengthcontrol,#panel .m130lengthanswer {display:grid;justify-content:center;align-items:center;gap:4px;width:100%;text-align:center;min-width:0}
+#panel .m130lengthcontrol>span,#panel .m130lengthanswer>span {font-size:clamp(13px,2.6vmin,17px);font-weight:800}
+#panel .m130measure .m130number {font-weight:850;min-width:49px}
+#panel .m130measure .m130number small {font-size:.64em;margin-left:1px;font-weight:700}
+#panel .m130scaleinfo {display:flex;justify-content:center;align-items:center;gap:7px;flex-wrap:wrap;font-size:clamp(13px,3vmin,19px);line-height:1.25;width:100%;min-width:0}
+#panel .m130scaleinfo b {padding:.25em .5em;background:#f1e1bb;border-radius:8px;color:#7a522f;white-space:nowrap}
+#panel .m130weightStatus {font-weight:800}
+#panel .m130weightStatus.m130balanced {color:#487238}
+#panel .m130weightBank {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;width:min(100%,470px);min-width:0}
+#panel .m130measure .m130weightBtn {display:grid;place-items:center;min-width:0;padding:3px 2px}
+#panel .m130weightShape {display:flex;position:relative;align-items:baseline;justify-content:center;background:#ddd8bd;border:1px solid #978469;border-radius:5px 5px 3px 3px;box-shadow:inset 0 1px 1px #fff5d5;color:#625642;padding:4px 4px 2px;margin-top:5px;font-size:clamp(13px,2.8vmin,18px);font-weight:850;white-space:nowrap;min-width:0}
+#panel .m130weightShape::before {content:'';position:absolute;top:-6px;left:50%;width:8px;height:6px;border:2px solid #8f7b60;border-bottom:0;border-radius:6px 6px 0 0;transform:translateX(-50%)}
+#panel .m130weightShape small {font-size:.7em}
+#panel .m130weightBtn[aria-pressed=true] .m130weightShape {opacity:.66}
+#panel .m130weightUndo{display:flex;justify-content:center}
+@media(min-width:480px) {
+ #panel .m130lengthcontrol,#panel .m130lengthanswer {grid-template-columns:auto minmax(0,auto);gap:10px}
+}
+@media(max-width:355px) {
+ #panel .m130weightBank {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(orientation:landscape) and (max-height:400px) {
+ #panel .m130measure {gap:3px}
+ #panel .m130measure h1 {font-size:clamp(15px,4.4vmin,19px)}
+ #panel .m130measure .m130diagram {width:min(100%,370px)}
+ #panel .m130measure .m130balance {width:min(100%,320px)}
+ #panel .m130measure .m130btn {min-height:39px;font-size:clamp(13px,3.2vmin,17px);padding:3px 7px}
+ #panel .m130measure .m130weightBtn {padding:3px 1px;min-height:40px}
+ #panel .m130scaleinfo {gap:5px;font-size:13px}
+ #panel .m130scaleinfo b {padding:1px 6px}
+ #panel .m130weightUndo .m130btn {min-height:36px}
+ #panel .m130weightShape {font-size:13px;padding:3px 3px 1px}
+}
+#panel .m130measure .m130clear{min-height:37px;font-size:clamp(12px,2.4vmin,16px)}
+@media(orientation:landscape) and (max-height:400px){
+ #panel .m130measure .m130clear{min-height:34px;font-size:12px;padding:2px 5px}
+ #panel .m130measure .m130diagram {width:min(100%,340px)}
+ #panel .m130measure .m130balance {width:min(100%,285px)}
+}
+
 </style><script>
 const $=s=>document.getElementById(s),ctx=$('c').getContext('2d'),pi=Math.PI,
 themes=['森のコテージ','いちごミルク','星あかり'],colors=[['#9eb572','#597540','#fff2cc'],['#ffa4ac','#be5267','#fff0de'],['#8689ce','#474881','#ffdf82']],
@@ -3211,11 +3510,43 @@ function tear(){
 }
 const freshBadge118=fresh=>fresh?'<span class="first118">はじめて！</span>':''
  const rankTag118=lv=>'<span class="rankTag118" data-rank="'+lv+'">'+ranks[lv]+'</span>'
+ function ssrStars128(){
+ const colors=['#fff1bd','#d1c4ff','#b9e9f5','#ffcbe3']
+ return Array.from({length:16},(_,j)=>{
+  const a=j*Math.PI/8+(j%2?.08:0),x=Math.cos(a)*(j%2?27:38),y=Math.sin(a)*(j%2?23:31)
+  return '<i class="ssrStar128" style="--dx:'+x.toFixed(1)+'vmin;--dy:'+y.toFixed(1)+'vmin;--size:'+([3.1,4.8,3.6,2.5][j%4])+'vmin;--color:'+colors[j%4]+'"></i>'
+ }).join('')
+ }
+ let finishSSR128=null
+ function tapSSR128(i){
+ const root=document.querySelector('.ssrStage128')
+ if(root&&!root.classList.contains('ssrSettled128')&&finishSSR128){finishSSR128(true);return}
+ next(i)
+ }
  function reveal(){
  let q=p.unsealing;if(!q||q.step<1||q.step>5)return
  let i=q.step-1,id=q.ids[i],lv=rank(id)
- panel('カードを めくろう　'+(i+1)+' / 5','<div class="stage19 opening118" data-rank="'+lv+'"><div class="scene19">'+btn(card(id,'deal19')+freshBadge118(q.fresh[i]),'next('+i+')','bare19 revealCard118 rankReveal118-'+lv)+'</div><div class="revealName118">'+rankTag118(lv)+'<span>'+titles[id]+'</span></div></div>'+row(btn(i===4?'5まいを みる':'つぎの カード ▶','next('+i+')','on')+btn('まとめて みる','result()')))
- bell([1,4,7,9,12][lv]);if(lv>=2)[7,12,16].slice(0,lv-1).forEach((n,j)=>setTimeout(()=>{if(p.unsealing===q&&q.step===i+1)bell(n)},(j+1)*145))
+ const controls=row(btn(i===4?'5まいを みる':'つぎの カード ▶','next('+i+')','on')+btn('まとめて みる','result()'))
+ if(lv!==4){
+  panel('カードを めくろう　'+(i+1)+' / 5','<div class="stage19 opening118" data-rank="'+lv+'"><div class="scene19">'+btn(card(id,'deal19')+freshBadge118(q.fresh[i]),'next('+i+')','bare19 revealCard118 rankReveal118-'+lv)+'</div><div class="revealName118">'+rankTag118(lv)+'<span>'+titles[id]+'</span></div></div>'+controls)
+  bell([1,4,7,9][lv]);const root=document.querySelector('.opening118')
+  if(lv>=2)[7,12].slice(0,lv-1).forEach((n,j)=>setTimeout(()=>{if(root?.isConnected&&p.unsealing===q&&q.step===i+1)bell(n)},(j+1)*145))
+  return
+ }
+ const flip='<span class="ssrFlip128"><span class="ssrBack128" aria-hidden="true"><span class="ssrBackInner128"><span class="ssrEmblem128"><i>✦</i></span><span>どんぐりの家</span></span></span><span class="ssrFace128">'+card(id,'large19')+freshBadge118(q.fresh[i])+'</span></span>'
+ panel('カードを めくろう　'+(i+1)+' / 5','<div class="stage19 opening118 ssrStage128" data-rank="4"><div class="ssrBurst128" aria-hidden="true">'+ssrStars128()+'</div><div class="scene19">'+btn(flip,'tapSSR128('+i+')','bare19 revealCard118 rankReveal118-4')+'</div><div class="revealName118"><span class="ssrHint128" aria-hidden="true">…？</span><span class="ssrName128">'+rankTag118(lv)+'<span>'+titles[id]+'</span></span></div></div>'+controls)
+ const root=document.querySelector('.ssrStage128'),owner=p
+ const current=()=>root?.isConnected&&p===owner&&p.unsealing===q&&q.step===i+1
+ let sounded=false
+ const announce=()=>{if(!current()||sounded)return;sounded=true;bell(16)}
+ const finish=skip=>{if(!current())return;if(skip)announce();root.classList.add('ssrSettled128');if(finishSSR128===finish)finishSSR128=null}
+ finishSSR128=finish
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){announce();finish(false);return}
+ bell(3)
+ setTimeout(()=>{if(current()&&!root.classList.contains('ssrSettled128'))bell(10)},390)
+ setTimeout(announce,795)
+ setTimeout(()=>{if(current()&&!root.classList.contains('ssrSettled128'))bell(21)},1000)
+ setTimeout(()=>finish(false),1500)
 }
 function next(i){let q=p.unsealing;if(!q||q.step!==i+1)return;if(i===4)return result();q.step++;save();reveal()}
 let last=null
@@ -3486,7 +3817,7 @@ function stall(x){
  rect(-175,550,350,24,'#b56d39');rect(-185,574,370,16,'#794225')
  g.restore()
 }
-return {arrival84,hit31,wall30,hang30,painting30,scene29,exchange,browse,confirm20,give,want,friends,bulk101,accept,favorite,display,frameCard,shop,offer,buy,resume,tear,next,result,album,flip,detail,visit,stall,rank,roll,draw,titles}
+return {arrival84,hit31,wall30,hang30,painting30,scene29,exchange,browse,confirm20,give,want,friends,bulk101,accept,favorite,display,frameCard,shop,offer,buy,resume,tear,tapSSR128,next,result,album,flip,detail,visit,stall,rank,roll,draw,titles}
 })()
 
 
@@ -7014,19 +7345,269 @@ const BreadLesson71=(()=>{
 function studyGrid77(){
  return '<div class="grid studySubjectGrid111">'+subs.map((s,i)=>B('<span class="subjectTitle111">'+s+'</span><span class="subjectLevel111">Lv.'+p.levels[i]+'</span><span class="subjectTopic111">'+topics[i][p.levels[i]-1]+'</span>','level('+i+')','studySubject111')).join('')+'</div>'
 }
+function notebook129Entry(){
+ const n=notebook129Read(p?.notebook129).length
+ return B(icon('book')+'<span>まなびノート</span><small>'+(n?'おさらい '+n+'もん':'できたことを みよう')+'</small>','notebook129Menu()','notebookEntry129')
+}
 function study(){
  if(edit)animals.forEach(seat);edit=false;sel=null;hud()
  if(tour)return modal('まなぶ',studyGrid77())
  modal('まなぶ','<div class="studyHub77"><p>きょうは なにを やってみる？</p><div class="studyChoices77">'+
  B('<span class="studyIcon108">'+icon('book')+'</span><span><strong>きょうかから えらぶ</strong><small>かず・ことば・えいご など</small></span>','studySubjects77()','studyRoute77 subjects77')+
  B('<i class="roll35" style="background-position:50% 0" aria-hidden="true"></i><span><strong>おみせで あそぶ</strong><small>パンや・やおやの おてつだい</small></span>','studyShops77()','studyRoute77 shops77')+
- '</div></div>')
+ '</div>'+notebook129Entry()+'</div>')
 }
+// V130: individual mixed-denomination coins, with an exact-payment tray.
+// The exercise owns only its virtual coins. It never modifies wallet or save data.
+const Money130=(()=>{
+ const items=[['パン','りんご','にんじん'],['ジュース','おやつ','ノート'],['あめ','クッキー','シール'],['えんぴつ','ハンカチ','みかん'],['ぬいぐるみ','えほん','おもちゃ']];
+ const names=['1','5','10','50','100','500'];
+ function makeCoins(index,r){
+  // One unique price range per round; the first part of every purse is a
+  // demonstrably valid payment, with additional real coins as distractions.
+  let answer=[],extra=[];
+  if(index===0){const t=1+r(3);answer=[100,...Array(t).fill(10)];extra=[100,10,50]}
+  else if(index===1){const t=1+r(4);answer=[50,...Array(t).fill(10)];extra=[100,50,10]}
+  else if(index===2){const t=1+r(3);answer=[10,5,...Array(t).fill(1)];extra=[10,5,1]}
+  else if(index===3){const t=1+r(2);answer=[100,50,10,5,...Array(t).fill(1)];extra=[100,10]}
+  else{const t=1+r(3);answer=[500,...Array(t).fill(100),50];extra=[100,50,10]}
+  const price=answer.reduce((a,b)=>a+b,0);
+  return {price,coins:mix33([...answer,...extra],r)};
+ }
+ function create(seed,index){
+  index=Number.isInteger(index)?Math.max(0,Math.min(4,index)):0;
+  const random=rng33((Number(seed)>>>0)^Math.imul(index+1,0x45d9f3b));
+  const {coins,price}=makeCoins(index,random);
+  const item=items[index][random(items[index].length)];
+  const selected=[];
+  const denomination=coin=>`${coin}円だま`;
+  const coinButton=(i,placed)=>`<button type="button" class="money130Coin" aria-label="${denomination(coins[i])}を ${placed?'もどす':'おく'}" onclick="Practical130.act('${placed?'remove':'add'}',${i})">${money(coins[i])}</button>`;
+  const total=()=>selected.reduce((sum,i)=>sum+coins[i],0);
+  return {
+   price, coins:coins.slice(),
+   render(){
+    return `<div class="money130Lesson"><div class="money130Prompt"><div class="money130Receipt"><span>${item} の ねだん</span><strong>${price}<small>円</small></strong></div><div class="money130Ask">ぴったりの おかねを おこう</div></div><div class="money130Boards"><div class="money130Board money130Purse"><div class="money130Label">おさいふ <small>おかねを タップ</small></div><div class="money130Coins" role="group" aria-label="おさいふの おかね">${coins.map((coin,i)=>selected.includes(i)?'<span class="money130Slot" aria-hidden="true"></span>':coinButton(i,false)).join('')}</div></div><div class="money130Board money130Tray"><div class="money130Label">おしはらい <small>タップで もどせるよ</small></div><div class="money130Coins" role="group" aria-label="おしはらいの おかね">${selected.length?selected.map(i=>coinButton(i,true)).join(''):'<span class="money130Empty">ここに おかねを おこう</span>'}</div></div></div></div>`;
+   },
+   action(name,arg){
+    if(!Number.isInteger(arg)||arg<0||arg>=coins.length)return;
+    const pos=selected.indexOf(arg);
+    if(name==='add'&&pos===-1)selected.push(arg);
+    if(name==='remove'&&pos>=0)selected.splice(pos,1);
+   },
+   check(){
+    if(!selected.length)return {ready:false,correct:false,hint:'まず おかねを おいてみよう。',success:''};
+    const sum=total();
+    return {ready:true,correct:sum===price,hint:sum<price?'もうすこし おかねが いるよ。':sum>price?'おかねが おおいよ。いちまい もどしてみよう。':'',success:`ぴったり ${price}円！`};
+   },
+   hint(){return 'おおきい おかねから かぞえて、ねだんと おなじに しよう。'}
+  };
+ }
+ return {create};
+})();
+
+// Ver.130: virtual ruler and balance scale, shared scene units (not physical screen centimetres).
+const Measure130=(()=>{
+ function order(pool,seed){
+  const a=pool.slice();let x=(Number(seed)>>>0)||2166136261
+  for(let i=a.length-1;i>0;i--){x=(Math.imul(x,1664525)+1013904223)>>>0;const j=x%(i+1);[a[i],a[j]]=[a[j],a[i]]}
+  return a
+ }
+ function btn(text,action,arg,cls='',extra=''){
+  return '<button type="button" class="m130btn '+cls+'" onclick="Practical130.act(\''+action+'\','+arg+')" '+extra+'>'+text+'</button>'
+ }
+ function chooseValues(value,low,high,seed){
+  const candidates=Array.from({length:high-low+1},(_,i)=>low+i).filter(v=>v!==value&&Math.abs(v-value)<=3)
+  return order([value,...order(candidates,seed^0x944c92).slice(0,3)],seed^0x1c74)
+ }
+ return {order,btn,chooseValues}
+})()
+const Length130={
+ create(seed,index){
+  const length=Measure130.order([2,3,4,5,6,7,8,9,10],seed^0x51eb11)[index%9]
+  const color=['#d38b86','#9bb58b','#d7b35e','#9ba8ca','#b190bc'][((seed>>>0)%5+index)%5]
+  const options=Measure130.chooseValues(length,1,12,(seed+Math.imul(index+1,0x2a17))>>>0)
+  let offset=Measure130.order([-2,-1,1,2],seed^0x37a8)[index%4],selected=null
+  function diagram(){
+   const base=90,step=19,zero=base+offset*step,end=base+length*step
+   let ticks=''
+   for(let j=0;j<=100;j++){
+    const x=zero+j*step/10
+    ticks+='<path d="M'+x+' 48v'+(j%10===0?13:j%5===0?9:4)+'" stroke="'+(j===0?'#a84430':'#765236')+'" stroke-width="'+(j%10===0?1.7:.7)+'"/>'
+    if(j%10===0)ticks+='<text x="'+x+'" y="72" text-anchor="middle" font-size="10" font-weight="700" fill="'+(j===0?'#a84430':'#6f4b2d')+'">'+j/10+'</text>'
+   }
+   return '<svg viewBox="0 0 360 89" class="m130diagram m130ruler" role="img" aria-label="リボンと ものさし。0の せんを リボンの はしに あわせよう。">'+
+    '<defs><pattern id="m130rib" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 1h4" stroke="#fff8ed" stroke-opacity=".25" stroke-width=".8"/></pattern><linearGradient id="m130wood" x2="0" y2="1"><stop stop-color="#fce4ae"/><stop offset="1" stop-color="#edc77d"/></linearGradient></defs>'+
+    '<rect x="3" y="3" width="354" height="82" rx="8" fill="#fff9e8" stroke="#e0c69b" stroke-width="1.5"/>'+
+    '<path d="M'+base+' 9H'+end+'V34H'+base+'Z" fill="'+color+'" stroke="#a98565" stroke-width="1"/>'+
+    '<path d="M'+base+' 9H'+end+'V34H'+base+'Z" fill="url(#m130rib)"/>'+
+    '<path d="M'+(base+2)+' 12H'+(end-2)+'M'+(base+2)+' 31H'+(end-2)+'" stroke="#fdf2e4" stroke-width="1.6" stroke-dasharray="2.5 2.5" opacity=".88"/>'+
+    '<path d="M'+base+' 5V46M'+end+' 5V46" fill="none" stroke="#86684f" stroke-width="1.5" stroke-dasharray="3 2"/>'+
+    '<rect x="'+(zero-12)+'" y="46" width="214" height="33" rx="4" fill="url(#m130wood)" stroke="#a87739" stroke-width="1.35"/>'+
+    ticks+'<text x="'+(zero+194)+'" y="57" font-size="8" font-weight="700" fill="#875b32">cm</text>'+
+    '<path d="M'+zero+' 43v-5" stroke="#a84430" stroke-width="1.8"/><path d="M'+(zero-3)+' 40l3-4 3 4" fill="#a84430"/>'+
+    '</svg>'
+  }
+  function render(){
+   return '<div class="m130measure m130length"><h1>リボンは なんcm？</h1>'+diagram()+
+    '<div class="m130lengthcontrol"><span>ものさしを うごかす</span>'+
+    '<div class="m130row">'+Measure130.btn('← ひだり','move',-1,'','aria-label="ものさしを ひだりへ" '+(offset<=-2?'disabled':''))+
+    Measure130.btn('みぎ →','move',1,'','aria-label="ものさしを みぎへ" '+(offset>=2?'disabled':''))+'</div></div>'+
+    '<div class="m130lengthanswer"><span>ながさを えらぶ</span><div class="m130row" role="group" aria-label="ながさ">'+options.map(value=>Measure130.btn(value+'<small>cm</small>','length',value,'m130number','aria-pressed="'+(selected===value)+'"')).join('')+'</div></div>'+
+    '</div>'
+  }
+  return {
+   render,
+   action(name,arg){
+    if(name==='move'&&(arg===-1||arg===1))offset=Math.max(-2,Math.min(2,offset+arg))
+    else if(name==='length'&&options.includes(arg))selected=arg
+   },
+   check(){
+    if(selected===null)return {ready:false,correct:false,hint:'なんcmか えらんでね。'}
+    if(offset!==0)return {ready:true,correct:false,hint:'まず 0の せんを リボンの はしに あわせよう。'}
+    if(selected!==length)return {ready:true,correct:false,hint:'0から みぎの はしまで、ものさしの すうじを よもう。'}
+    return {ready:true,correct:true,hint:'',success:'0から '+length+'cm。ぴったり はかれたね！'}
+   },
+   hint(){return offset!==0?'あかい 0の せんを、リボンの ひだりの はしに あわせよう。':'0から みぎの はしまで、ものさしの すうじを よもう。'},
+   snapshot(){return {target:length,offset,selected,options:options.slice()}}
+  }
+ }
+}
+const Weight130={
+ create(seed,index){
+  // Multiple valid combinations of reusable tools; the target always has a solution.
+  const target=Measure130.order([100,150,200,250,300,350,400,450,500],seed^0x3e917)[index%9]
+  const color=['#c7a07c','#a6b18b','#d49e9b','#ac9ac4','#9faec7'][((seed>>>0)%5+index)%5]
+  const bank=[50,50,100,100,200,200]
+  let selected=[]
+  const total=()=>selected.reduce((n,i)=>n+bank[i],0)
+  function diagram(){
+   const sum=total()
+   // Heavier pan sits lower: positive rotation means right pan lower.
+   const angle=sum===target?0:Math.max(-12,Math.min(12,(sum-target)/20))
+   const a=angle*Math.PI/180
+   const left={x:180-109*Math.cos(a),y:24-109*Math.sin(a)}
+   const right={x:180+109*Math.cos(a),y:24+109*Math.sin(a)}
+   const pan=(point,contents)=>'<g transform="translate('+point.x.toFixed(2)+' '+point.y.toFixed(2)+')"><path d="M0 0L-55 47M0 0L55 47" stroke="#957b62" stroke-width="1.6" fill="none" stroke-linecap="round"/>'+contents+'<path d="M-59 47H59Q52 58 0 58Q-52 58-59 47Z" fill="#d6b47a" stroke="#9e713f" stroke-width="1.6"/><path d="M-57 47H57" stroke="#fff3c6" stroke-width="2.1"/></g>'
+   const pouch='<path d="M-27 23Q-19 14-10 15L-15 5Q0 0 15 5L10 15Q19 14 27 23L33 42Q33 47 18 47H-18Q-34 47-33 42Z" fill="'+color+'" stroke="#8d6d55" stroke-width="1.5"/><path d="M-18 41Q-22 32-14 23M18 41Q23 30 13 23" fill="none" stroke="#f8ebd8" stroke-width="1.3" stroke-dasharray="2.5 2.5"/><path d="M-12 14Q0 18 12 14" stroke="#815e42" stroke-width="2.6" fill="none"/><text x="0" y="36" text-anchor="middle" font-size="18" fill="#67462f" font-weight="800">?</text>'
+   const weights=selected.map((id,n)=>{
+    const col=n%3,row=Math.floor(n/3),count=Math.min(selected.length-row*3,3),x=(col-(count-1)/2)*34,y=45-row*20
+    return '<g transform="translate('+x+' '+y+')"><path d="M-5-17q0-5 5-5t5 5" fill="none" stroke="#8c6c46" stroke-width="2.2"/><path d="M-13-16H13L16 0H-16Z" fill="'+(bank[id]===200?'#aebbb1':bank[id]===100?'#c2cbba':'#e3d8b9')+'" stroke="#877864" stroke-width="1.1"/><text x="0" y="-5" text-anchor="middle" font-size="8" font-weight="700" fill="#4b4c42">'+bank[id]+'g</text></g>'
+   }).join('')
+   const label=sum===target?'つりあった！':sum>target?'おもりの ほうが おもい':'ふくろの ほうが おもい'
+   return '<svg viewBox="0 0 360 113" class="m130diagram m130balance" role="img" aria-label="'+label+'">'+
+    '<rect x="3" y="3" width="354" height="107" rx="8" fill="#fff9e8" stroke="#e0c69b" stroke-width="1.5"/>'+
+    '<path d="M154 99H206L191 87H169Z" stroke="#8f6847" stroke-width="1.5" fill="#c99b64"/><path d="M176 24H184L188 87H172Z" fill="#c6a16d" stroke="#8f6847" stroke-width="1.7"/>'+
+    '<path d="M'+left.x+' '+left.y+'L'+right.x+' '+right.y+'" stroke="#88643f" stroke-width="5" stroke-linecap="round"/>'+
+    pan(left,pouch)+pan(right,weights)+'<circle cx="180" cy="24" r="6" fill="#edcf94" stroke="#8f6847" stroke-width="1.6"/>'+
+    '<path d="M180 30l-3 13h6z" fill="#a15b45"/><path d="M180 47v6" stroke="#807454" stroke-width="1.4"/>'+
+    '</svg>'
+  }
+  function render(){
+   const sum=total(),status=sum===target?'つりあった！':sum>target?'おもりの ほうが おもい':'ふくろの ほうが おもい'
+   return '<div class="m130measure m130weight"><h1>ふくろは なんg？</h1>'+diagram()+
+    '<div class="m130scaleinfo"><span class="m130weightStatus '+(sum===target?'m130balanced':'')+'">'+status+'</span><span class="m130sum">おもり '+sum+'g</span>'+Measure130.btn('ぜんぶ おろす','clear',0,'m130clear','aria-label="ぜんぶの おもりを おろす" '+(!selected.length?'disabled':''))+'</div>'+
+    '<div class="m130weightBank" role="group" aria-label="おもり。おすと のせる・おろす">'+bank.map((g,id)=>Measure130.btn('<span class="m130weightShape">'+g+'<small>g</small></span>','weight',id,'m130weightBtn','aria-label="'+g+'g の おもり '+(id%2+1)+'。'+(selected.includes(id)?'おろす':'のせる')+'" aria-pressed="'+selected.includes(id)+'"')).join('')+'</div>'+
+    '</div>'
+  }
+  return {
+   render,
+   action(name,arg){
+    if(name==='weight'&&Number.isInteger(arg)&&arg>=0&&arg<bank.length){
+     selected=selected.includes(arg)?selected.filter(v=>v!==arg):selected.concat(arg)
+    }else if(name==='clear')selected=[]
+   },
+   check(){
+    const sum=total()
+    if(!selected.length)return {ready:false,correct:false,hint:'おもりを のせてみよう。'}
+    if(sum<target)return {ready:true,correct:false,hint:'ふくろが おもいよ。おもりを たそう。'}
+    if(sum>target)return {ready:true,correct:false,hint:'おもりが おもいよ。すこし おろそう。'}
+    return {ready:true,correct:true,hint:'',success:'おもりと ふくろが つりあったね！ '+target+'g だよ。'}
+   },
+   hint(){const sum=total();return sum===target?'つりあったときの おもりの ごうけいが、ふくろの おもさだよ。':sum<target?'ふくろが したに あるよ。おもりを たそう。':'おもりが したに あるよ。おもりを へらそう。'},
+   snapshot(){return {target,bank:bank.slice(),selected:selected.slice(),total:total()}}
+  }
+ }
+}
+
+// V130: life-skills practice. Separate from existing indexed question bank so old
+// lessons, history, recommendations and the per-house notebook remain intact.
+const Practical130=(()=>{
+ const names=['おかねを はらう','ながさを はかる','おもさを はかる'];
+ const descriptions=['コインを ならべて ぴったり はらう','ものさしの 0を あわせて はかる','はかりに おもりを のせて はかる'];
+ let session=null,sequence=0;
+ const roots=()=>[Money130,Length130,Weight130];
+ const button=(label,call,cls='')=>B(label,call,cls);
+ const root=()=>{const s=session,el=document.querySelector('#panel .practical130');return s&&s.owner===p&&el?.dataset.run130===String(s.id)&&!tour?el:null};
+ function entry(){return B('<span class="studyIcon108">'+icon('coin')+'</span><span><strong>くらしの さんすう</strong><small>おかね・ながさ・おもさを はかる</small></span>','Practical130.menu()','breadEntry71 practicalEntry130')}
+ function illustration(i){
+  const a=['<circle cx="31" cy="31" r="22" fill="#d9dce0" stroke="#886c4e" stroke-width="2"/><circle cx="31" cy="31" r="17" fill="none" stroke="#a2957b"/><text x="31" y="38" text-anchor="middle" font-size="17" font-weight="bold" fill="#634323">100</text><circle cx="59" cy="48" r="17" fill="#d7a25f" stroke="#886c4e" stroke-width="2"/><text x="59" y="53" text-anchor="middle" font-size="13" font-weight="bold" fill="#634323">10</text>',
+  '<rect x="8" y="19" width="68" height="17" rx="5" fill="#c88979" stroke="#95614e" stroke-width="2"/><rect x="5" y="40" width="78" height="20" rx="3" fill="#eac273" stroke="#966940" stroke-width="2"/>'+Array.from({length:10},(_,j)=>'<path d="M'+(11+j*7)+' 40v'+(j%5?7:13)+'" stroke="#7e573a" stroke-width="1.5"/>').join(''),
+  '<path d="M42 15v48M19 64h46M14 27h56" fill="none" stroke="#91643d" stroke-width="4" stroke-linecap="round"/><path d="M14 27l-10 23h20Z M70 27L60 50h20Z" fill="#dbb57b" stroke="#91643d" stroke-width="2"/><circle cx="42" cy="20" r="6" fill="#eac273" stroke="#91643d" stroke-width="2"/>'][i];
+  return '<svg viewBox="0 0 88 76" aria-hidden="true">'+a+'</svg>'
+ }
+ function menu(){
+  if(tour)return study();cancel();quiz=null;
+  modal('くらしの さんすう','<div class="practicalMenu130"><p>てを うごかして、くらしの なかの さんすうを まなぼう。</p><div class="practicalCards130">'+names.map((n,i)=>button(illustration(i)+'<span><strong>'+n+'</strong><small>'+descriptions[i]+'</small></span>','Practical130.start('+i+')','practicalCard130')).join('')+'</div><p>1かい 5もん。クリアで 50円、いっぱつ せいかい 1もん ＋5円。<br>おすすめレベルは かわらないよ。</p>'+button('← きょうか','studySubjects77()')+'</div>');
+ }
+ function cancel(){if(session?.timer)clearTimeout(session.timer);session=null}
+ function start(kind){
+  if(tour||!Number.isInteger(kind)||kind<0||kind>2)return;
+  cancel();quiz=null;session={owner:p,id:++sequence,kind,seed:rnd(1e9),n:0,ok:0,miss:false,done:false,paid:false,timer:null};show();
+ }
+ function show(){
+  const s=session;if(!s||s.owner!==p||tour)return;
+  s.miss=false;s.done=false;s.question=roots()[s.kind].create(s.seed,s.n);
+  modal(quizHeading107(names[s.kind],s.n+1,5),'<div class="lesson practical130" data-run130="'+s.id+'"><div class="dots">'+Array.from({length:5},(_,j)=>j<s.n?'●':j===s.n?'◆':'○').join('　')+'</div><div class="practicalBody130">'+s.question.render()+'</div><div class="practicalFeedback130" role="status" aria-live="polite"></div><div class="practicalActions130">'+button('たしかめる','Practical130.check()','on')+button('ヒント','Practical130.hint()')+'</div></div>');
+ }
+ function say(el,value){el.querySelector('.practicalFeedback130').textContent=value}
+ function act(name,arg){
+  const el=root(),s=session;if(!el||!s||s.done)return;
+  const focused=document.activeElement, call=focused?.getAttribute('onclick');
+  s.question.action(name,arg);el.querySelector('.practicalBody130').innerHTML=s.question.render();
+  if(call&&focused?.tagName==='BUTTON'){
+   const match=Array.from(el.querySelectorAll('.practicalBody130 button')).find(b=>b.getAttribute('onclick')===call&&!b.disabled);if(match)match.focus({preventScroll:true});
+  }
+  say(el,'');
+ }
+ function hint(){const el=root(),s=session;if(!el||s.done)return;say(el,s.question.hint())}
+ function check(){
+  const el=root(),s=session;if(!el||s.done)return;
+  const result=s.question.check();
+  if(!result.ready){say(el,result.hint||'じゅんびが できたら たしかめよう');return}
+  if(!result.correct){s.miss=true;bell(-4);say(el,'もういちど！　'+(result.hint||'よく みてみよう'));return}
+  s.done=true;if(!s.miss)s.ok++;bell(7);say(el,'せいかい！　'+(result.success||''));
+  el.querySelectorAll('.practicalBody130 button').forEach(b=>b.disabled=true);
+  el.querySelector('.practicalActions130').innerHTML=button(s.n===4?'けっかを みる':'つぎへ','Practical130.next()','on');
+  if(s.n===4&&!award(s)){say(el,'ほぞん できなかったよ。もういちど おしてね。');return}
+  s.timer=setTimeout(()=>{if(session===s&&root())next()},1550);
+ }
+ function next(){
+  const el=root(),s=session;if(!el||!s.done)return;
+  if(s.timer)clearTimeout(s.timer);s.timer=null;
+  if(s.n<4){s.n++;show();return}finish();
+ }
+ function award(s){
+  if(s.paid)return true;
+  const gain=50+s.ok*5,stats=p.stats[0];
+  if(!Number.isSafeInteger(p.coins+gain)||!Number.isSafeInteger(stats[0]+s.ok)||stats[1]>1e9-5)return false;
+  s.paid=true;p.coins+=gain;stats[0]+=s.ok;stats[1]+=5;
+  if(!missionSave116({quiz0:1})){p.coins-=gain;stats[0]-=s.ok;stats[1]-=5;s.paid=false;return false}
+  s.gain=gain;hud();return true;
+ }
+ function finish(){
+  const s=session,el=root();if(!el||!s||!s.done||s.n!==4)return;
+  if(!award(s)){say(el,'ほぞん できなかったよ。もういちど おしてね。');return}
+  const kind=s.kind,ok=s.ok,gain=s.gain;session=null;
+  modal('できたね！','<div class="practicalResult130"><h1>'+coinIcon100()+' ＋'+gain+'</h1><p>いっぱつ せいかい　'+ok+' / 5</p><p>かずの まなびノートに きろくしたよ</p>'+button('もういちど','Practical130.start('+kind+')')+' '+button('くらしの さんすう','Practical130.menu()','on')+' '+button('まなびノート','notebook129Menu()')+'</div>');
+ }
+ return {entry,menu,start,act,hint,check,next};
+})();
+
 function studySubjects77(){
  if(tour)return study()
  modal('きょうかから えらぶ','<div class="studySub77">'+studyGrid77()+
  B('<span><strong>えいご：きいて さがす</strong><small>ことばや かずを きいて、えから えらぶ</small></span>','EnglishListen72.menu()','breadEntry71 listenEntry72')+
- Adult.entry()+'<div class="studyBack77">'+B('← まなぶ','study()')+'</div></div>')
+ Practical130.entry()+Adult.entry()+'<div class="studyBack77">'+B('← まなぶ','study()')+'</div></div>')
 }
 function studyShops77(){
  if(tour)return study()
@@ -7234,7 +7815,86 @@ function prompt33(card){
  }
  return t
 }
+
+// V129: per-house review queue. The question fingerprint prevents a stale bank ID
+// from silently turning into a different question following a future bank update.
+const notebook129Limit=48,notebook129Version=1
+function notebook129Key(e){return [e.i,e.l,e.id].join(':')}
+function notebook129Sig(c){
+ const v=JSON.stringify([c.s,c.v,c.mem??null,c.clock??null,c.reverse??false])
+ let hash=2166136261
+ for(let i=0;i<v.length;i++)hash=Math.imul(hash^v.charCodeAt(i),16777619)
+ return hash>>>0
+}
+function notebook129Card(e){
+ return card33(e.i,e.l,e.id,e.seed)
+}
+function notebook129Read(data){
+ if(!data||data.version!==notebook129Version||!Array.isArray(data.items))return []
+ const items=[],used=new Set()
+ for(let j=0;j<Math.min(data.items.length,notebook129Limit);j++){
+  const e=data.items[j]
+  if(!e||!Number.isInteger(e.i)||e.i<0||e.i>=amounts33.length||!Number.isInteger(e.l)||e.l<1||e.l>5||!Number.isInteger(e.id)||e.id<0||e.id>=amounts33[e.i][e.l-1]||!Number.isInteger(e.seed)||e.seed<0||e.seed>=1e9||!Number.isInteger(e.sig)||e.sig<0||e.sig>0xffffffff)continue
+  const k=notebook129Key(e)
+  if(used.has(k))continue
+  const clean={i:e.i,l:e.l,id:e.id,seed:e.seed,sig:e.sig}
+  try{if(notebook129Sig(notebook129Card(clean))!==clean.sig)continue}catch{continue}
+  used.add(k);items.push(clean)
+ }
+ return items
+}
+function notebook129Finish(q){
+ if(tour||!p||q.review||!Array.isArray(q.ids33)||q.ids33.length!==5||!Array.isArray(q.wrong)||q.cards.length!==5||q.n!==5)return
+ let items=notebook129Read(p.notebook129)
+ for(let n=0;n<5;n++){
+  let ref={i:q.i,l:q.l,id:q.ids33[n],seed:q.seed}
+  if(!Number.isInteger(ref.id))continue
+  let sig
+  try{sig=notebook129Sig(notebook129Card(ref))}catch{continue}
+  ref.sig=sig
+  const k=notebook129Key(ref)
+  items=items.filter(o=>notebook129Key(o)!==k)
+  if(q.wrong.includes(n))items.push(ref)
+ }
+ p.notebook129={version:notebook129Version,items:items.slice(-notebook129Limit)}
+}
+function notebook129Resolve(q){
+ if(!q.notebook129||q.notebook129.owner!==p||tour||!q.review)return
+ const e=q.notebook129.refs[q.n-1]
+ if(!e||q.miss)return
+ const old=p.notebook129
+ const items=notebook129Read(old)
+ const at=items.findIndex(o=>notebook129Key(o)===notebook129Key(e)&&o.sig===e.sig&&o.seed===e.seed)
+ if(at<0)return
+ items.splice(at,1)
+ p.notebook129={version:notebook129Version,items}
+ if(!save()){
+  p.notebook129=old
+  note('ノートを ほぞんできなかったよ')
+ }
+}
+function notebook129Menu(){
+ if(tour)return study()
+ const items=notebook129Read(p.notebook129)
+ const colors=['#c58d56','#d99598','#7fb2a8','#9995c7','#b5ac6b','#7f9fbe']
+ const stamps=(total,correct)=>[[total>=5,'1かい','クリア'],[correct>=10,'10もん','いっぱつ'],[correct>=25,'25もん','いっぱつ']].map(([done,n,label])=>'<div class="nbStamp129'+(done?' earned':'')+'"><span class="nbSeal129" aria-label="'+(done?'できた！':'これから')+'">'+(done?icon('star'):'・')+'</span><span>'+n+'<br>'+label+'</span></div>').join('')
+ const cards=subs.map((s,i)=>{
+  const [correct,total]=p.stats[i],n=items.filter(e=>e.i===i).length
+  return '<div class="nbCard129" style="--nb-color:'+colors[i]+'"><div class="nbHead129"><strong>'+s+'</strong><small>いっぱつ '+correct+' / '+total+'もん</small></div><div class="nbStamps129">'+stamps(total,correct)+'</div>'+(n?B('おさらい '+n+'もん','notebook129Start('+i+')'):'')+'</div>'
+ }).join('')
+ modal('まなびノート','<div class="notebook129"><p class="nbIntro129">すこしずつ スタンプを あつめよう！</p>'+(items.length?'<div class="nbReview129"><span>また やってみたい もんだいが '+items.length+'もん</span>'+B('つぎに おさらい','notebook129Start()','on')+'</div>':'<p>いまは おさらいする もんだいが ないよ</p>')+'<div class="nbGrid129">'+cards+'</div><p>おさらいは 1かい 3もんまで。コインや レベルは かわらないよ。</p>'+B('← まなぶ','study()')+'</div>')
+}
+function notebook129Start(subject){
+ if(tour||!p)return
+ const items=notebook129Read(p.notebook129).filter(e=>subject===undefined||e.i===subject)
+ if(!items.length)return notebook129Menu()
+ const first=items[0],refs=items.filter(e=>e.i===first.i&&e.l===first.l).slice(0,3)
+ quiz={i:first.i,l:first.l,n:0,ok:0,review:true,notebook129:{owner:p,refs},cards:refs.map(e=>{let c=notebook129Card(e);return {...c,a:shuffle(c.a.slice())}})}
+ question()
+}
+
 function read33(v,z,arr,num,check){
+ if(v.notebook129!==undefined)z.notebook129={version:notebook129Version,items:notebook129Read(v.notebook129)}
  z.learn34=v.learn34===true
  z.history33={}
  for(let k=0;k<30;k++){
@@ -7318,11 +7978,141 @@ function helpCard(){
  $('feedback').textContent=c.hint
 }
 function quizHeading107(subject,n,total,lv=null){return '<span class="quizHeading107"><span class="quizSubject107">'+safe(subject)+(lv===null?'':'<span class="quizLevel107">Lv.'+lv+'</span>')+'</span><span class="quizProgress107" aria-label="'+n+'問目 全'+total+'問">'+n+' / '+total+'</span></span>'}
+// V129: change presentation of a deterministic subset of existing indexed cards.
+// Question identity, deal order, first-attempt scoring, and review use the same card33 data.
+function hash129(s){let h=2166136261;for(let c of s){h=Math.imul(h^c.codePointAt(0),16777619)}return h>>>0}
+function actSpec129(q,c){
+ if(tour)return null
+ const h=hash129(c.s+'|'+c.v)
+ if(q.i===5&&q.l<=3&&(c.reverse||h%3===0)){
+  const [hour,minute]=c.v.split(':').map(Number)
+  if(!Number.isInteger(hour)||!Number.isInteger(minute))return null
+  return {kind:'clock',hour,minute,start:(hour+((h%7)+1))%12*60+(q.l===1?0:q.l===2?(h%2)*30:(h%12)*5),step:q.l===2?30:5}
+ }
+ if(q.i===1&&q.l<=3&&h%3!==1&&/^[ぁ-ゖァ-ヺー]+$/.test(c.v)&&Array.from(c.v).length>=2&&Array.from(c.v).length<=7){
+  const chars=Array.from(c.v),pool=q.l===2?'カキクケコサシスセソタチツテトナニヌネノラリルレロ':'あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほ'
+  const decoys=mix33(Array.from(pool).filter(x=>!chars.includes(x)),rng33(h^0x6b5)).slice(0,chars.length<=4?2:1)
+  const tiles=mix33(chars.concat(decoys),rng33(h^0x7ed))
+  return {kind:'word',chars,tiles,prompt:c.s.split('\n')[0]}
+ }
+ if(q.i===3&&q.l===2){
+  const types={'●':'circle','まる':'circle','■':'square','ましかく':'square','▰':'rect','ちょうほうけい':'rect'},kind=types[c.v]
+  if(kind)return shapeSpec129(kind,h)
+ }
+ return null
+}
+function shapeSpec129(kind,h){
+ const variants={
+  circle:[
+   ['M50 10A40 40 0 0 0 50 90L50 10Z','M50 10A40 40 0 0 1 50 90L50 10Z'],
+   ['M10 50A40 40 0 0 1 90 50Z','M10 50A40 40 0 0 0 90 50Z']
+  ],
+  square:[
+   ['M12 12H88L12 88Z','M88 12V88H12Z'],
+   ['M12 12H88V88Z','M12 12V88H88Z']
+  ],
+  rect:[
+   ['M6 28H50V72H6Z','M50 28H94V72H50Z'],
+   ['M28 6H72V50H28Z','M28 50H72V94H28Z']
+  ]
+ }
+ const i=h%2,pair=variants[kind][i],target=kind==='circle'?'M50 10A40 40 0 1 0 50 90A40 40 0 1 0 50 10Z':kind==='square'?'M12 12H88V88H12Z':i?'M28 6H72V94H28Z':'M6 28H94V72H6Z'
+ const decoyKind=kind==='circle'?'square':kind==='square'?'rect':'circle'
+ const decoy=variants[decoyKind][(h>>>1)%2][(h>>>2)%2]
+ const names={circle:'まる',square:'ましかく',rect:'ちょうほうけい'}
+ let tiles=mix33([{path:pair[0],ok:true,name:kind==='circle'?'はんえん':kind==='square'?'さんかく':'ましかく'},{path:pair[1],ok:true,name:kind==='circle'?'はんえん':kind==='square'?'さんかく':'ましかく'},{path:decoy,ok:false,name:decoyKind==='circle'?'はんえん':decoyKind==='square'?'さんかく':'ましかく'}],rng33(h))
+ return {kind:'shape',target,shapeName:names[kind],tiles}
+}
+function shapeArt129(target,paths){
+ const ink=paths.map((d,i)=>'<path d="'+d+'" fill="'+(i%2?'#8dc2a5':'#f5c570')+'" stroke="#9a693f" stroke-width="1.5" stroke-linejoin="round"/>').join('')
+ return '<svg viewBox="0 0 100 100" aria-hidden="true">'+(target?'<path d="'+target+'" fill="#f2e3ca" stroke="#996c44" stroke-width="2" stroke-dasharray="4 3"/>':'')+ink+'</svg>'
+}
+function actButton129(label,fn,classes='',aria=''){
+ return '<button type="button" class="'+classes+'" onclick="'+fn+'"'+(aria?' aria-label="'+aria+'"':'')+'>'+label+'</button>'
+}
+function actRender129(q,c,spec){
+ const now={spec,clock:spec.start||0,pick:[]};q.act129=now
+ const shell='<div class="lesson"><div class="dots">'+q.cards.map((_,j)=>j<q.n?'●':j===q.n?'◆':'○').join('　')+'</div><div class="activity129"><div class="actPrompt129">'
+ let task=''
+ if(spec.kind==='clock'){
+  task='<h1>'+spec.hour+'じ'+(spec.minute===30&&q.l===2?' はん':spec.minute?' '+spec.minute+'ふん':'')+' に あわせよう</h1></div><div class="actClock129"><div class="actDial129"></div><div class="actClockCtrl129"><div class="actHand129"><strong class="hour129">みじかい はり</strong>'+actButton129('−','actMove129(-60)','','じかんを 1 もどす')+actButton129('＋','actMove129(60)','','じかんを 1 すすめる')+'</div>'+(q.l>1?'<div class="actHand129"><strong class="minute129">ながい はり（'+spec.step+'ふん）</strong>'+actButton129('−','actMove129(-'+spec.step+')','','ふんを '+spec.step+' もどす')+actButton129('＋','actMove129('+spec.step+')','','ふんを '+spec.step+' すすめる')+'</div>':'')+'</div></div>'
+ }else if(spec.kind==='word'){
+  task='<h1>'+panel32(spec.prompt)+'<span class="ask33">もじを ならべよう</span></h1></div><div class="actSlots129" role="group" aria-label="ことばの ならび"></div><div class="actTiles129" role="group" aria-label="もじカード">'+spec.tiles.map((ch,i)=>'<button type="button" data-tile129="'+i+'" class="actTile129" aria-pressed="false" onclick="actPick129('+i+')">'+safe(ch)+'</button>').join('')+'</div>'
+ }else{
+  task='<h1>かけらを あわせて '+spec.shapeName+' を つくろう</h1></div><div class="actShapes129"><div class="actShapeBoard129" aria-label="みほんに かけらを はめる"><small>ここに つくる</small><div class="actBoard129"></div></div><div class="actShapeTiles129" role="group" aria-label="かけらを えらぶ">'+spec.tiles.map((t,i)=>'<button type="button" data-tile129="'+i+'" class="actPiece129" aria-pressed="false" aria-label="'+t.name+' '+(i+1)+'" onclick="actPick129('+i+')">'+shapeArt129(null,[t.path])+'</button>').join('')+'</div></div>'
+ }
+ modal(quizHeading107(q.review?'おさらい':subs[q.i],q.n+1,q.cards.length,q.l),shell+task+'<div class="actMessage129" id="feedback" role="status" aria-live="polite"></div><div class="actActions129">'+actButton129('たしかめる','actCheck129(this)','on')+(spec.kind==='clock'?'':actButton129('ひとつ もどす','actUndo129()'))+actButton129('ヒント','actHint129()')+'</div></div></div>')
+ actRefresh129(q)
+}
+function actLive129(q){return q&&quiz===q&&!q.done&&q.act129&&document.querySelector('#panel .activity129')}
+function actRefresh129(q){
+ const root=actLive129(q);if(!root)return
+ const a=q.act129,s=a.spec
+ if(s.kind==='clock'){
+  const hour=Math.floor(a.clock/60)||12,minute=a.clock%60
+  root.querySelector('.actDial129').innerHTML=clock33(hour+':'+minute)
+ }else{
+  root.querySelectorAll('[data-tile129]').forEach(btn=>btn.setAttribute('aria-pressed',String(a.pick.includes(+btn.dataset.tile129))))
+  if(s.kind==='word')root.querySelector('.actSlots129').innerHTML=s.chars.map((_,i)=>'<span class="actSlot129'+(i<a.pick.length?' filled129':'')+'">'+(i<a.pick.length?safe(s.tiles[a.pick[i]]):'')+'</span>').join('')
+  else root.querySelector('.actBoard129').innerHTML=shapeArt129(s.target,a.pick.map(i=>s.tiles[i].path))
+ }
+}
+function actMove129(delta){
+ let q=quiz;if(!actLive129(q)||q.act129.spec.kind!=='clock')return
+ q.act129.clock=(q.act129.clock+delta+720)%720;$('feedback').textContent='';actRefresh129(q)
+}
+function actPick129(i){
+ let q=quiz;if(!actLive129(q))return
+ const a=q.act129,s=a.spec;if(!s.tiles||!Number.isInteger(i)||i<0||i>=s.tiles.length)return
+ if(a.pick.includes(i))a.pick=a.pick.filter(j=>j!==i)
+ else if(a.pick.length<(s.kind==='word'?s.chars.length:2))a.pick.push(i)
+ else {$('feedback').textContent='ひとつ もどしてから えらぼう';return}
+ $('feedback').textContent='';actRefresh129(q)
+}
+function actUndo129(){let q=quiz;if(!actLive129(q))return;q.act129.pick.pop();$('feedback').textContent='';actRefresh129(q)}
+function actHint129(){
+ let q=quiz;if(!actLive129(q))return
+ const s=q.act129.spec
+ $('feedback').textContent=s.kind==='clock'?'みじかい はりは じかん。ながい はりは ふん。':s.kind==='word'?'「'+s.chars[0]+'」から はじまるよ':'みほんの せんに ぴったり あう かけらを さがそう'
+}
+function actCheck129(btn){
+ const q=quiz;if(!actLive129(q))return
+ const a=q.act129,s=a.spec
+ if(s.kind!=='clock'&&a.pick.length!==(s.kind==='word'?s.chars.length:2)){$('feedback').textContent='ぜんぶ えらんでから たしかめよう';return}
+ const correct=s.kind==='clock'?a.clock===(s.hour%12)*60+s.minute:s.kind==='word'?a.pick.map(i=>s.tiles[i]).join('')===q.cards[q.n].v:a.pick.every(i=>s.tiles[i].ok)
+ if(!correct){q.miss=true;bell(-4);$('feedback').textContent='もういちど！　'+(s.kind==='clock'?'はりを よく みてね':s.kind==='word'?'もじの じゅんばんを みてね':'みほんと くらべてみよう');return}
+ document.querySelectorAll('#panel .activity129 button').forEach(b=>b.disabled=true)
+ answer(q.ans,btn)
+}
+function math129(c){
+ const m=c?.s.match(/^(\d+) ([＋−]) (\d+) ＝ ？$/)
+ if(!m)return null
+ const a=+m[1],b=+m[3],minus=m[2]==='−',total=minus?a:a+b,result=minus?a-b:total
+ if(total>10||result<1||!Number.isInteger(result))return null
+ return {a,b,minus,total,result,op:m[2]}
+}
+function mathExplain129(m){
+ const pos=i=>[16+(i%5)*29,8+Math.floor(i/5)*30],right=i=>[200+(i%5)*29,8+Math.floor(i/5)*30]
+ let nuts=''
+ for(let i=0;i<m.total;i++){
+  let move=m.minus?i>=m.result:i>=m.a,from=m.minus||!move?pos(i):right(i-m.a),to=m.minus&&move?right(i-m.result):pos(i)
+  const glyph='<path d="M14 7C2 7 1 20 9 25L14 29L19 25C27 20 26 7 14 7Z" fill="#ce8b4e" stroke="#8b5838" stroke-width="1.5"/><path d="M4 12Q1 9 5 5Q14 -1 23 5Q27 9 24 12Z" fill="#a77542" stroke="#805135" stroke-width="1.5"/><path d="M14 5L16 1" stroke="#805135" stroke-width="2" stroke-linecap="round"/>'
+  nuts+='<g transform="translate('+from.join(' ')+')"><g'+(move?' class="move129" style="--dx:'+(to[0]-from[0])+'px;--dy:'+(to[1]-from[1])+'px;--delay:'+(80+(i%8)*24)+'ms"':'')+'>'+glyph+'</g></g>'
+ }
+ const arrow=m.minus?'M168 30H188L182 24M188 30L182 36':'M188 30H168L174 24M168 30L174 36'
+ return '<div class="mathExplain129"><b>'+m.a+' '+m.op+' '+m.b+' ＝ '+m.result+'</b><svg viewBox="0 0 350 70" aria-hidden="true"><rect x="4" y="3" width="160" height="64" rx="9" fill="#f9edcb" stroke="#d6ad6d" stroke-width="1.5"/><rect x="192" y="3" width="155" height="64" rx="9" fill="#e5ecd5" stroke="#a1b17c" stroke-width="1.5"/><path d="'+arrow+'" stroke="#97794c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'+nuts+'</svg><div class="mathLabels129"><b>'+(m.minus?'のこり ':'あわせて ')+m.result+'こ</b><b>'+(m.minus?'とった ':'たす ')+m.b+'こ</b></div></div>'
+}
+function mathNext129(q){
+ if(quiz!==q||!q.done||q.n>=q.cards.length)return
+ clearTimeout(q.mathTimer129);q.mathTimer129=null;question()
+}
+
 function question(missed=false){
- let q=quiz;q.miss=missed;q.done=false
+ let q=quiz;q.miss=missed;q.done=false;q.act129=null
  if(!q.review){q.seed=q.seed??rnd(1e9);q.wrong=q.wrong||[];q.cards=q.cards||(q.ids33?q.ids33.map(id=>card33(q.i,q.l,id,q.seed)):deck(q.i,q.l,q.seed))}
  let card=q.cards[q.n],{s,v,a,mem,clock}=card,[h,m]=clock||[]
  q.ans=a.indexOf(v);q.a=a;q.s=s
+ const act129=actSpec129(q,card);if(act129){actRender129(q,card,act129);return}
  let render=()=>{
  if(quiz!==q||q.cards[q.n]!==card)return
  modal(quizHeading107(q.review?'おさらい':subs[q.i],q.n+1,q.cards.length,q.l),'<div class="lesson"><div class="dots">'+q.cards.map((_,j)=>j<q.n?'●':j===q.n?'◆':'○').join('　')+'</div>'+(h?'<canvas id=clock width=210 height=210></canvas>':'')+'<h1>'+prompt33(card)+'</h1>'+studyTender104(card.shopHint64)+'<div class="answers cols'+a.length+(mem||q.i===3&&q.l<=3||card.reverse?' graphic33':'')+'">'+a.map((z,j)=>B(card.reverse?clock33(z):panel32(z),'answer('+j+',this)')).join('')+'</div><div id=feedback aria-live=polite></div>'+B(mem?'もういちど':'ヒント','helpCard()')+(card.voice&&typeof window!=='undefined'&&window.speechSynthesis?' '+B('きく','speakCard()'):'')+'</div>')
@@ -7345,16 +8135,26 @@ function answer(j,btn){
  }
  q.done=true;btn.className='on';bell(7)
  if(!q.miss)q.ok++;else if(!q.review)q.wrong.push(q.n)
+ const explanation129=!tour&&q.i===0&&q.l===2?math129(q.cards[q.n]):null
  q.n++;$('feedback').textContent='せいかい！'
- if(q.n<q.cards.length){q.miss=false;setTimeout(()=>{if(quiz===q)question()},550);return}
+ notebook129Resolve(q)
+ if(q.n<q.cards.length){q.miss=false
+  if(explanation129){
+   document.querySelector('#panel .lesson')?.classList.add('mathShowing129')
+   $('feedback').innerHTML='せいかい！'+mathExplain129(explanation129)+actButton129('つぎへ','mathNext129(quiz)','on')
+   q.mathTimer129=setTimeout(()=>mathNext129(q),1350)
+  }else setTimeout(()=>{if(quiz===q)question()},550)
+  return
+ }
  quiz=null
- if(q.review){modal('おさらい できたね！','<h1>'+q.n+'もん できたよ</h1>'+B('まなぶ','study()')+' '+B('おへやへ','home()'));return}
+ if(q.review){modal('おさらい できたね！','<h1>'+q.n+'もん できたよ</h1>'+(explanation129?mathExplain129(explanation129):'')+(q.notebook129?B('まなびノート','notebook129Menu()','on')+' ':'')+B('まなぶ','study()')+' '+B('おへやへ','home()'));return}
  let i=q.i,gain=50+q.ok*5+(q.auto?25:0)
  p.coins+=gain;p.stats[i][0]+=q.ok;p.stats[i][1]+=5
  if(q.auto)p.levels[i]=clamp(q.l+(q.ok>=4?1:q.ok<=1?-1:0),1,5)
+ notebook129Finish(q)
  recap={i,l:q.l,cards:q.wrong.map(n=>q.cards[n])}
  missionSave116({['quiz'+i]:1});hud()
- modal('できたね！','<h1>'+coinIcon100()+' ＋'+gain+'</h1>いっぱつ せいかい　'+q.ok+' / 5'+(q.auto?'　⭐ ＋25円 ふくむ':'')+'<p>つぎの おすすめ　Lv.'+p.levels[i]+'　'+topics[i][p.levels[i]-1]+'</p>'+(q.wrong.length?'<p>'+B('まちがえた '+q.wrong.length+'もんを おさらい','review()','on')+'</p>':'')+B('やること','journal()')+' '+B('かぐや','shop(0)')+' '+B('まなぶ','study()'))
+ modal('できたね！','<h1>'+coinIcon100()+' ＋'+gain+'</h1>いっぱつ せいかい　'+q.ok+' / 5'+(q.auto?'　⭐ ＋25円 ふくむ':'')+'<p>つぎの おすすめ　Lv.'+p.levels[i]+'　'+topics[i][p.levels[i]-1]+'</p>'+(explanation129?mathExplain129(explanation129):'')+(q.wrong.length?'<p>'+B('まちがえた '+q.wrong.length+'もんを おさらい','review()','on')+'</p>':'')+B('やること','journal()')+' '+B('かぐや','shop(0)')+' '+B('まなぶ','study()'))
 }
 let tour=null,opening=false
 const chapters=['あるく','まなぶ','かぐを おく','おかいもの']
